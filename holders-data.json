@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-11-28T23:02:26.162Z",
-  "sourceUpdatedAt": "2026-11-28T18:21:03.000Z",
+  "lastUpdated": "2026-11-29T04:18:01.790Z",
+  "sourceUpdatedAt": "2026-11-29T00:41:47.000Z",
   "totalHolders": 1626,
   "source": "Binplorer public freekey API",
   "contractAddress": "0xBebe4ea7aA4037CeF5D0bc25a10f9dcA16120Dfa",
   "chainId": 56,
-  "indexedThroughBlock": 136314989,
-  "totalSupplyRaw": "8191976344375850757195",
-  "transfersCount": 3513,
-  "transactionsCount": 3084
+  "indexedThroughBlock": 136357057,
+  "totalSupplyRaw": "8192105488658653788881",
+  "transfersCount": 3514,
+  "transactionsCount": 3085
 }
