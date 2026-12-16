@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T16:57:29.889Z",
+  "lastUpdated": "2026-12-16T23:55:03.484Z",
   "totalVolume": 58242.73,
   "dailyVolume": 160.01,
   "scanInfo": {
@@ -9,8 +9,8 @@
     "newOwners": 691,
     "reserve": 63541.91,
     "deltaNewOwners": 0,
-    "deltaReserve": -127.92,
-    "deltaVolume": -127.92,
+    "deltaReserve": 0,
+    "deltaVolume": 0,
     "volumeIncrease": 0,
     "perOwnerIncoming": 22
   },
