@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   createRackState, canPlaceCueBall, placeCueBall, simulateShot,
-  applyShotOutcome, ballsRemaining, POCKETS
+  applyShotOutcome, ballsRemaining, isSettled, POCKETS
 } from "./eight-ball-engine.js";
 
 test("rack creates one cue ball and fifteen numbered object balls", () => {
@@ -32,11 +32,13 @@ test("cue ball placement rejects rails, pockets and occupied spots", () => {
 test("shot simulation is deterministic and rejects malformed shots", () => {
   const state = createRackState();
   assert.equal(simulateShot(state, { angle: 0, power: 2 }).ok, false);
-  const first = simulateShot(state, { angle: 0, power: 0.55 });
-  const second = simulateShot(state, { angle: 0, power: 0.55 });
+  const first = simulateShot(state, { angle: 0, power: 0.8 });
+  const second = simulateShot(state, { angle: 0, power: 0.8 });
   assert.equal(first.ok, true);
   assert.deepEqual(first.state.balls, second.state.balls);
-  assert.ok(first.ticks > 0 && first.ticks <= 210);
+  assert.ok(first.ticks > 0 && first.ticks <= 600);
+  assert.notEqual(first.firstContact, null, "A strong break must contact the rack.");
+  assert.equal(isSettled(first.state), true, "The shot must complete only after the balls settle.");
   assert.ok(Array.isArray(first.potted));
 });
 
