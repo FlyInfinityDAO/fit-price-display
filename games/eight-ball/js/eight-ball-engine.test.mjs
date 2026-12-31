@@ -17,7 +17,7 @@ test("rack creates one cue ball and fifteen numbered object balls", () => {
 test("cue ball placement rejects rails, pockets and occupied spots", () => {
   const state = createRackState();
   assert.equal(canPlaceCueBall(state, 20, 20), false);
-  assert.equal(canPlaceCueBall(state, 500, 250), false);
+  assert.equal(canPlaceCueBall(state, 695, 250), false);
   assert.equal(canPlaceCueBall(state, 245, 250), false);
   assert.equal(canPlaceCueBall(state, 300, 250), true);
   state.ballInHand = true;
