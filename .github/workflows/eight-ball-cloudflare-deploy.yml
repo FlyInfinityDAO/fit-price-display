@@ -52,6 +52,7 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Add repository secret CLOUDFLARE_API_TOKEN."; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Add repository variable CLOUDFLARE_ACCOUNT_ID."; exit 1; }
           grep -q 'name = "fly-eight-ball-api"' wrangler.toml
+          grep -Fq 'FRONTEND_ORIGINS = "https://flyinfinityverse.github.io,https://fly-hokm-preview.pages.dev"' wrangler.toml
           grep -q 'database_name = "fly-eight-ball-db"' wrangler.toml
           grep -q 'database_id = "053cd22a-3375-40f9-a719-bb2c06eee032"' wrangler.toml
           grep -q 'name = "EIGHT_BALL_ROOMS"' wrangler.toml
