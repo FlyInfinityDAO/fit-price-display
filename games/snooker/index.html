@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#092b1b">
+  <meta name="theme-color" content="#0F0F0F">
   <meta name="description" content="Play classic snooker with 15 reds, six colours, frame scoring and local two-player practice.">
   <meta property="og:title" content="Fly Infinity Snooker">
   <meta property="og:description" content="A classic snooker table with green baize, traditional colours and frame scoring.">
@@ -14,8 +14,8 @@
   <link rel="icon" href="../../logo.png">
   <link rel="apple-touch-icon" href="../../logo.png">
   <link rel="stylesheet" href="../fi-neon-games.css?v=fly-snooker-1">
-  <link rel="stylesheet" href="../fi-snakes-ui-theme.css?v=20261115-snooker1">
-  <link rel="stylesheet" href="./css/snooker.css?v=snooker-1">
+  <link rel="stylesheet" href="../fi-snakes-ui-theme.css?v=20261231-glass-audio-1">
+  <link rel="stylesheet" href="./css/snooker.css?v=20261231-glass-audio-1">
   <link rel="manifest" href="../../manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Fly Infinity">
@@ -24,14 +24,14 @@
   <script src="../../pwa-offline.js" defer></script>
   <script src="../../global-bottom-nav.js?v=20261128-menu-layering-v1" defer></script>
 </head>
-<body class="fi-snooker">
-<main class="snooker-app">
-  <header class="snooker-topbar">
-    <a class="snooker-brand" href="../../index.html" aria-label="Fly Infinity home">
-      <img src="../../logo.png" alt="">
-      <span>FLY INFINITY <small>GAMES</small></span>
+<body class="fi-snooker fi-snakes-ui">
+<main class="arena snooker-app">
+  <header class="topbar snooker-topbar">
+    <a class="brand snooker-brand" href="../../index.html" aria-label="Fly Infinity home">
+      <img class="brand-logo" src="../../logo.png" alt="">
+      <span class="brand-name">FLY INFINITY <small>GAMES</small></span>
     </a>
-    <div class="snooker-top-actions">
+    <div class="topbar-actions snooker-top-actions">
       <div class="language-control fi-game-language">
         <button id="languageButton" class="language-button" type="button" aria-label="Change language" aria-haspopup="true" aria-expanded="false">🌐</button>
         <div id="languageMenu" class="language-menu" role="menu" aria-label="Choose language"></div>
@@ -39,32 +39,34 @@
           <option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="es">Español</option><option value="pt">Português</option>
         </select>
       </div>
-      <a class="snooker-dashboard" href="../index.html">← <span data-i="dashboard">Games</span></a>
+      <span class="network"><i></i> LOCAL PRACTICE</span>
+      <a class="dashboard-link snooker-dashboard" href="../../index.html">← <span data-i="dashboard">Games</span></a>
     </div>
   </header>
 
-  <section class="snooker-hero">
-    <div class="snooker-eyebrow" data-i="eyebrow">FLY INFINITY GAME 07 · SUNDAY</div>
-    <h1 data-i="title">Snooker</h1>
+  <section class="hero snooker-hero">
+    <div class="eyebrow snooker-eyebrow" data-i="eyebrow">FLY INFINITY GAME 07 · SUNDAY</div>
+    <h1 data-i="title">Fly Infinity Snooker</h1>
     <p data-i="subtitle">A classic frame on rich green baize. Build your break, alternate reds and colours, then clear the table.</p>
     <div class="snooker-hero-meta"><span>🔴</span><span data-i="format">15 reds · 6 colours · 2 players · Frame scoring</span></div>
   </section>
 
-  <section class="snooker-game-panel panel" id="snookerPanel">
+  <section class="snooker-game-panel game-panel panel" id="snookerPanel">
     <div class="snooker-game-heading">
       <div>
-        <div class="snooker-eyebrow" data-i="localMode">LOCAL PRACTICE</div>
+        <div class="eyebrow snooker-eyebrow" data-i="localMode">LOCAL PRACTICE</div>
         <h2 id="frameTitle" data-i="frameOne">Frame 1</h2>
         <p class="snooker-mode-note" data-i="modeNote">Pass &amp; play on one device. Each player takes turns at the same table.</p>
       </div>
       <div class="snooker-game-actions">
-        <button id="newFrameBtn" class="snooker-btn snooker-btn-secondary" type="button" data-i="newFrame">New frame</button>
-        <a class="snooker-btn snooker-btn-ghost" href="../index.html" data-i="backToGames">Games hub</a>
+        <button id="soundToggle" class="snooker-btn snooker-btn-secondary secondary-btn small-btn" type="button" aria-pressed="true">♫ Sound on</button>
+        <button id="newFrameBtn" class="snooker-btn snooker-btn-secondary secondary-btn" type="button" data-i="newFrame">New frame</button>
+        <a class="snooker-btn snooker-btn-ghost secondary-btn" href="../index.html" data-i="backToGames">Games hub</a>
       </div>
     </div>
 
-    <div class="snooker-scoreboard">
-      <article class="snooker-player active" id="playerCard0">
+    <div class="snooker-scoreboard players">
+      <article class="snooker-player player active" id="playerCard0">
         <div class="snooker-player-main">
           <span class="snooker-player-marker">P1</span>
           <div><small data-i="playerOne">Player 1</small><strong id="score0">0</strong></div>
@@ -72,7 +74,7 @@
         <span class="snooker-player-tag" id="playerTag0" data-i="atTable">AT THE TABLE</span>
       </article>
       <div class="snooker-vs">VS</div>
-      <article class="snooker-player" id="playerCard1">
+      <article class="snooker-player player" id="playerCard1">
         <div class="snooker-player-main">
           <span class="snooker-player-marker player-two">P2</span>
           <div><small data-i="playerTwo">Player 2</small><strong id="score1">0</strong></div>
@@ -119,20 +121,20 @@
       </div>
 
       <div class="snooker-action-controls">
-        <button id="shootBtn" class="snooker-btn snooker-btn-primary" type="button" data-i="shoot">Shoot</button>
-        <button id="placeCueBtn" class="snooker-btn snooker-btn-secondary" type="button" data-i="placeCue" hidden>Place cue ball in D</button>
+        <button id="shootBtn" class="snooker-btn snooker-btn-primary primary-btn" type="button" data-i="shoot">Shoot</button>
+        <button id="placeCueBtn" class="snooker-btn snooker-btn-secondary secondary-btn" type="button" data-i="placeCue" hidden>Place cue ball in D</button>
       </div>
     </div>
 
-    <div id="gameMessage" class="snooker-game-message" role="status" aria-live="polite">
+    <div id="gameMessage" class="snooker-game-message game-status" role="status" aria-live="polite">
       <span class="message-mark">●</span><span id="gameMessageText">Player 1 to break. Aim and shoot.</span>
     </div>
     <p class="snooker-rules-note" data-i="rulesNote">Reds and colours alternate. Colours are re-spotted until the reds are gone; then clear yellow through black. Fouls award at least four points to the opponent.</p>
   </section>
 
-  <section class="snooker-info-grid">
+  <section class="snooker-info-grid features">
     <article class="snooker-info-card">
-      <div class="snooker-eyebrow" data-i="scoringTitle">BALL VALUES</div>
+      <div class="eyebrow snooker-eyebrow" data-i="scoringTitle">BALL VALUES</div>
       <h3 data-i="scoringHeading">Know your colours</h3>
       <div class="snooker-ball-values">
         <span><i class="ball-dot red"></i><b data-i="red">Red</b><strong>1</strong></span>
@@ -145,7 +147,7 @@
       </div>
     </article>
     <article class="snooker-info-card">
-      <div class="snooker-eyebrow" data-i="frameFlow">FRAME FLOW</div>
+      <div class="eyebrow snooker-eyebrow" data-i="frameFlow">FRAME FLOW</div>
       <h3 data-i="howToPlay">How a frame works</h3>
       <ol class="snooker-steps">
         <li data-i="stepOne">Pot a red, then choose a colour.</li>
