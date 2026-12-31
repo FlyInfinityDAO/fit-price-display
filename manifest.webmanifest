@@ -20,5 +20,20 @@
       "purpose": "any"
     }
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Fly Infinity Eight Ball",
+      "short_name": "Eight Ball",
+      "description": "Play 8-ball pool on the green velvet table.",
+      "url": "/games/eight-ball/",
+      "icons": [
+        {
+          "src": "logo.png",
+          "sizes": "240x240",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

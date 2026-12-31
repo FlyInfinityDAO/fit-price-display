@@ -1,0 +1,96 @@
+name: Fly Infinity Eight Ball Validation
+
+on:
+  pull_request:
+    paths:
+      - "games/eight-ball/**"
+      - "games/index.html"
+      - "sw.js"
+      - ".github/workflows/eight-ball-validation.yml"
+      - ".github/workflows/hokm-github-pages-publish.yml"
+  push:
+    branches: [main, "feature/**"]
+    paths:
+      - "games/eight-ball/**"
+      - "games/index.html"
+      - "sw.js"
+      - ".github/workflows/eight-ball-validation.yml"
+      - ".github/workflows/hokm-github-pages-publish.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-frontend:
+    name: Validate Eight Ball frontend and rules engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check ES module syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module --check < games/eight-ball/js/eight-ball-engine.js
+          node --input-type=module --check < games/eight-ball/js/eight-ball.js
+          node --check games/eight-ball/worker/src/index.js
+          node --check games/eight-ball/worker/src/eight-ball-room.js
+          node --check games/eight-ball/worker/src/security.js
+          node --check sw.js
+      - name: Test rules, physics, groups and 8-ball finish conditions
+        run: node --test games/eight-ball/js/eight-ball-engine.test.mjs
+      - name: Verify the six-game hub and offline cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const hub = fs.readFileSync("games/index.html", "utf8");
+          const sw = fs.readFileSync("sw.js", "utf8");
+          const cards = [...hub.matchAll(/<article class="game-card">/g)].length;
+          if (cards !== 6) throw new Error("Expected six game cards, found " + cards);
+          for (const language of ["en", "fa", "ar", "tr", "ru", "zh", "es", "pt"]) {
+            if (!hub.includes("eightBallTitle:")) throw new Error("Eight Ball localization dictionary missing.");
+          }
+          if (!hub.includes('href="./eight-ball/"')) throw new Error("Eight Ball hub link missing.");
+          for (const asset of [
+            "./games/eight-ball/index.html",
+            "./games/eight-ball/css/eight-ball.css",
+            "./games/eight-ball/js/eight-ball-engine.js",
+            "./games/eight-ball/js/eight-ball.js"
+          ]) {
+            if (!sw.includes(asset)) throw new Error("Eight Ball PWA precache missing " + asset);
+          }
+          if (!/CACHE_VERSION = "v21"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
+          const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+          if (!manifest.shortcuts?.some(item => item.url === "/games/eight-ball/")) {
+            throw new Error("Eight Ball PWA shortcut is missing.");
+          }
+          console.log("Six-game hub, Eight Ball offline cache and PWA shortcut validated.");
+          NODE
+
+  validate-worker:
+    name: Validate isolated Eight Ball Worker and D1 schema
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: games/eight-ball/worker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: games/eight-ball/worker/package.json
+      - name: Install Eight Ball Worker dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check Worker and frontend source
+        run: npm run check
+      - name: Run Eight Ball engine and Worker contract tests
+        run: npm test
