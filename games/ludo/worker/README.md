@@ -9,7 +9,7 @@ Standalone Cloudflare Worker for Fly Infinity Ludo. It is intentionally isolated
 - Durable Object: `LudoRoom`
 - D1 binding: `DB`
 - Durable Object binding: `LUDO_ROOMS`
-- Frontend: `https://flyinfinitydao.github.io/fit-price-display/games/ludo/`
+- Frontend: `https://flyinfinityverse.github.io/games/ludo/`
 - API: `https://fly-ludo-api.flyinfinityplatform.workers.dev`
 
 ## Access rules
@@ -31,7 +31,7 @@ Standalone Cloudflare Worker for Fly Infinity Ludo. It is intentionally isolated
 1. The dedicated D1 database `fly-ludo-db` is created and its UUID is configured in `wrangler.toml`.
 2. The initial schema is stored in `migrations/0001_initial.sql`; the deployment workflow applies it remotely and safely.
 3. The Production secret `SESSION_SECRET` is configured in Cloudflare (96-character random value; never commit it).
-4. The Cloudflare Worker project is connected to `FlyInfinityDAO/fit-price-display`, branch `main`, root `/games/ludo/worker`.
+4. The Cloudflare Worker project is connected to `FlyInfinityVerse/flyinfinityverse.github.io`, branch `main`, root `/games/ludo/worker`.
 5. `.github/workflows/ludo-cloudflare-deploy.yml` validates the Worker, runs the engine/room tests, applies D1 migrations, deploys with Wrangler, and verifies the production health endpoint.
 6. All development and deployments use the repository `main` branch only.
 

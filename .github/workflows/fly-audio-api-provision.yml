@@ -27,7 +27,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       AUDIO_D1_NAME: fly-infinity-audio-db
       AUDIO_WORKER_URL: https://fly-infinity-audio-api.flyinfinityplatform.workers.dev
-      APP_ORIGIN: https://flyinfinitydao.github.io
+      APP_ORIGIN: https://flyinfinityverse.github.io
     steps:
       - uses: actions/checkout@v4
         with:

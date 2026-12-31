@@ -22,11 +22,11 @@ test('public Social images can be embedded from the separate GitHub Pages site',
 
 test('health endpoint identifies Social API v2 and sets strict CORS headers', async () => {
   const request = new Request('https://social.example/api/health', {
-    headers: { Origin: 'https://flyinfinitydao.github.io' }
+    headers: { Origin: 'https://flyinfinityverse.github.io' }
   });
-  const response = await worker.fetch(request, { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+  const response = await worker.fetch(request, { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get('access-control-allow-origin'), 'https://flyinfinitydao.github.io');
+  assert.equal(response.headers.get('access-control-allow-origin'), 'https://flyinfinityverse.github.io');
   assert.deepEqual(await response.json(), { ok: true, service: 'Fly Infinity Social API', version: '2.0.0' });
 });
 
@@ -34,7 +34,7 @@ test('requests from an unapproved browser origin are rejected', async () => {
   const request = new Request('https://social.example/api/health', {
     headers: { Origin: 'https://malicious.example' }
   });
-  const response = await worker.fetch(request, { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+  const response = await worker.fetch(request, { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
   assert.equal(response.status, 403);
   assert.deepEqual(await response.json(), { error: 'Origin not allowed' });
 });
@@ -54,8 +54,8 @@ test('Social discovery, profile, follow and notification routes are exposed behi
   for (const [method, path] of requests) {
     const response = await worker.fetch(new Request('https://social.example' + path, {
       method,
-      headers: { Origin: 'https://flyinfinitydao.github.io' }
-    }), { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+      headers: { Origin: 'https://flyinfinityverse.github.io' }
+    }), { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
     assert.equal(response.status, 401, method + ' ' + path + ' should require a session, not return 404');
     assert.deepEqual(await response.json(), { error: 'Connect your Fly Infinity wallet to continue' });
   }
@@ -70,17 +70,17 @@ test('old audio, challenge, profile listing and comment-style routes are no long
   ];
   for (const path of paths) {
     const response = await worker.fetch(new Request('https://social.example' + path, {
-      headers: { Origin: 'https://flyinfinitydao.github.io' }
-    }), { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+      headers: { Origin: 'https://flyinfinityverse.github.io' }
+    }), { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
     assert.equal(response.status, 404, path + ' should be disabled');
   }
 });
 
 test('unknown routes return a structured 404 without requiring D1 or B2', async () => {
   const request = new Request('https://social.example/api/not-a-route', {
-    headers: { Origin: 'https://flyinfinitydao.github.io' }
+    headers: { Origin: 'https://flyinfinityverse.github.io' }
   });
-  const response = await worker.fetch(request, { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+  const response = await worker.fetch(request, { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
   assert.equal(response.status, 404);
   assert.deepEqual(await response.json(), { error: 'Not found' });
 });
@@ -88,9 +88,9 @@ test('unknown routes return a structured 404 without requiring D1 or B2', async 
 test('preflight returns allowed methods and authorization headers', async () => {
   const request = new Request('https://social.example/api/posts', {
     method: 'OPTIONS',
-    headers: { Origin: 'https://flyinfinitydao.github.io' }
+    headers: { Origin: 'https://flyinfinityverse.github.io' }
   });
-  const response = await worker.fetch(request, { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+  const response = await worker.fetch(request, { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
   assert.equal(response.status, 204);
   assert.match(response.headers.get('access-control-allow-methods'), /POST/);
   assert.match(response.headers.get('access-control-allow-methods'), /DELETE/);
@@ -108,8 +108,8 @@ test('Owner Profile routes are wired and reject unauthenticated profile access',
   for (const [method, path] of requests) {
     const response = await worker.fetch(new Request('https://social.example' + path, {
       method,
-      headers: { Origin: 'https://flyinfinitydao.github.io' }
-    }), { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+      headers: { Origin: 'https://flyinfinityverse.github.io' }
+    }), { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
     assert.equal(response.status, 401, method + ' ' + path + ' must require an Owner Profile session');
   }
 });
@@ -118,11 +118,11 @@ test('Owner Profile add-wallet route requires an authenticated profile session',
   const response = await worker.fetch(new Request('https://social.example/api/owner-profile/wallets', {
     method: 'POST',
     headers: {
-      Origin: 'https://flyinfinitydao.github.io',
+      Origin: 'https://flyinfinityverse.github.io',
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({ proofToken: 'untrusted-proof-token' })
-  }), { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+  }), { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
   assert.equal(response.status, 401);
 });
 
@@ -130,11 +130,11 @@ test('Owner Profile wallet challenge validates addresses before database access'
   const response = await worker.fetch(new Request('https://social.example/api/owner-profile/auth/challenge', {
     method: 'POST',
     headers: {
-      Origin: 'https://flyinfinitydao.github.io',
+      Origin: 'https://flyinfinityverse.github.io',
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({ address: 'not-a-wallet' })
-  }), { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+  }), { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
   assert.equal(response.status, 400);
   assert.match((await response.json()).error, /wallet address/i);
 });
@@ -143,10 +143,10 @@ test('Owner Profile login validates username and password before database access
   const response = await worker.fetch(new Request('https://social.example/api/owner-profile/login', {
     method: 'POST',
     headers: {
-      Origin: 'https://flyinfinitydao.github.io',
+      Origin: 'https://flyinfinityverse.github.io',
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({ username: 'x', password: 'tiny' })
-  }), { APP_ORIGIN: 'https://flyinfinitydao.github.io' });
+  }), { APP_ORIGIN: 'https://flyinfinityverse.github.io' });
   assert.equal(response.status, 400);
 });

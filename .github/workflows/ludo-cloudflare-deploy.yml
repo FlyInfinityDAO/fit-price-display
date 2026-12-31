@@ -97,7 +97,7 @@ jobs:
           set -euo pipefail
           node --input-type=module <<'NODE'
           const base = "https://fly-ludo-api.flyinfinityplatform.workers.dev";
-          const origin = "https://flyinfinitydao.github.io";
+          const origin = "https://flyinfinityverse.github.io";
           const address = "0x1111111111111111111111111111111111111111";
           const challengeResponse = await fetch(base + "/api/auth/challenge", {
             method: "POST",

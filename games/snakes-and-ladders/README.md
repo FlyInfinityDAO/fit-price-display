@@ -3,7 +3,7 @@
 The game is isolated under `games/snakes-and-ladders/`. All changes are made directly on `main`.
 
 ## Live page and services
-- Frontend: https://flyinfinitydao.github.io/fit-price-display/games/snakes-and-ladders/
+- Frontend: https://flyinfinityverse.github.io/games/snakes-and-ladders/
 - Dedicated Worker: https://fly-snakes-and-ladders-api.flyinfinityplatform.workers.dev/
 - Health: https://fly-snakes-and-ladders-api.flyinfinityplatform.workers.dev/api/health
 - Worker: `fly-snakes-and-ladders-api`

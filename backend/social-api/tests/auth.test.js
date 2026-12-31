@@ -10,7 +10,7 @@ import {
 test('Social sign-in challenge binds origin, wallet, BSC chain and non-transaction scope', () => {
   const wallet = Wallet.createRandom();
   const message = buildChallengeMessage({
-    origin: 'https://flyinfinitydao.github.io',
+    origin: 'https://flyinfinityverse.github.io',
     address: wallet.address,
     nonce: 'single-use-test-nonce',
     issuedAt: '2026-11-22T12:00:00.000Z',
@@ -26,7 +26,7 @@ test('Social sign-in challenge binds origin, wallet, BSC chain and non-transacti
 test('password recovery challenge explicitly scopes a free signature to password reset', () => {
   const wallet = Wallet.createRandom();
   const message = buildPasswordRecoveryMessage({
-    origin: 'https://flyinfinitydao.github.io',
+    origin: 'https://flyinfinityverse.github.io',
     address: wallet.address,
     nonce: 'recovery-nonce',
     issuedAt: '2026-11-22T12:00:00.000Z',
@@ -42,7 +42,7 @@ test('wallet signature verification accepts the signer and rejects a different w
   const other = Wallet.createRandom();
   const address = normalizeAddress(wallet.address);
   const message = buildChallengeMessage({
-    origin: 'https://flyinfinitydao.github.io',
+    origin: 'https://flyinfinityverse.github.io',
     address: wallet.address,
     nonce: 'nonce-123',
     issuedAt: new Date().toISOString(),
@@ -95,7 +95,7 @@ test('Owner Profile challenge verifies wallet control without an on-chain transa
   const wallet = Wallet.createRandom();
   const other = Wallet.createRandom();
   const message = buildOwnerProfileChallengeMessage({
-    origin: 'https://flyinfinitydao.github.io',
+    origin: 'https://flyinfinityverse.github.io',
     address: wallet.address,
     nonce: 'owner-profile-nonce',
     issuedAt: '2026-11-25T00:00:00.000Z',

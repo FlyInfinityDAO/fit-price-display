@@ -9,7 +9,7 @@ Native Android companion for the existing Fly Infinity website.
 
 ## Source of truth
 The existing website remains the product source of truth:
-https://flyinfinitydao.github.io/fit-price-display/
+https://flyinfinityverse.github.io/
 
 The Android project is isolated under `android-app/`. Do not move, rewrite, or modify existing website pages or Cloudflare Workers as part of Android-only work unless a separately reviewed integration change is required.
 

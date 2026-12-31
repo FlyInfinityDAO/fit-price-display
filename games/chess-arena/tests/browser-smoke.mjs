@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
-const baseURL = process.env.CHESS_TEST_URL || "https://flyinfinitydao.github.io/fit-price-display/games/chess-arena/";
+const baseURL = process.env.CHESS_TEST_URL || "https://flyinfinityverse.github.io/games/chess-arena/";
 const browser = await chromium.launch({ headless: true });
 const errors = [];
 const failedRequests = [];

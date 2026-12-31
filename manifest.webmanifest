@@ -1,10 +1,10 @@
 {
-  "id": "/fit-price-display/",
+  "id": "/",
   "name": "Fly Infinity DAO",
   "short_name": "Fly Infinity DAO",
   "description": "The Fly Infinity DAO connected ecosystem.",
-  "start_url": "/fit-price-display/index.html?source=pwa",
-  "scope": "/fit-price-display/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
   "display_override": [
     "standalone"

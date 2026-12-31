@@ -6,7 +6,7 @@ import { buildChallengeMessage, verifyWalletSignature, createOpaqueSessionToken,
 test('audio challenge binds origin, wallet, BSC chain and a non-transaction disclaimer', () => {
   const wallet = Wallet.createRandom();
   const message = buildChallengeMessage({
-    origin: 'https://flyinfinitydao.github.io', address: wallet.address,
+    origin: 'https://flyinfinityverse.github.io', address: wallet.address,
     nonce: 'audio-nonce', issuedAt: '2026-11-21T10:00:00.000Z',
     expiresAt: '2026-11-21T10:05:00.000Z'
   });
@@ -20,7 +20,7 @@ test('audio challenge binds origin, wallet, BSC chain and a non-transaction disc
 test('only the wallet signing the exact audio challenge is accepted', async () => {
   const wallet = Wallet.createRandom(), other = Wallet.createRandom();
   const message = buildChallengeMessage({
-    origin: 'https://flyinfinitydao.github.io', address: wallet.address,
+    origin: 'https://flyinfinityverse.github.io', address: wallet.address,
     nonce: 'one-use', issuedAt: new Date().toISOString(),
     expiresAt: new Date(Date.now() + 300000).toISOString()
   });

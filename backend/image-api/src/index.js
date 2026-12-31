@@ -4,7 +4,7 @@ import { reserveImageQuota, releaseImageQuota } from '../../src/image-quota.js';
 import { buildChallengeMessage, verifyWalletSignature, createOpaqueSessionToken, hashSessionToken } from './auth.js';
 const ABI_NETWORK=['function Owner_Exists(address owner) view returns (bool)'];
 const ABI_FIT=['function balanceOf(address account) view returns (uint256)'];
-const DEFAULT_APP_ORIGIN='https://flyinfinitydao.github.io';
+const DEFAULT_APP_ORIGIN='https://flyinfinityverse.github.io';
 const now=()=>Math.floor(Date.now()/1000);
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers}});
 function corsHeaders(env){return {'Access-Control-Allow-Origin':env.APP_ORIGIN||DEFAULT_APP_ORIGIN,'Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Expose-Headers':'X-Image-Model,X-Image-Width,X-Image-Height,X-Image-Quota-Remaining,X-Image-Global-Quota-Remaining,X-Image-Seed','Vary':'Origin'}}

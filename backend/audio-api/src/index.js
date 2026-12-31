@@ -4,7 +4,7 @@ import { reserveAudioQuota, releaseAudioQuota } from '../../src/audio-quota.js';
 
 const ABI_NETWORK = ['function Owner_Exists(address owner) view returns (bool)'];
 const ABI_FIT = ['function balanceOf(address account) view returns (uint256)'];
-const DEFAULT_APP_ORIGIN = 'https://flyinfinitydao.github.io';
+const DEFAULT_APP_ORIGIN = 'https://flyinfinityverse.github.io';
 const now = () => Math.floor(Date.now() / 1000);
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers }
