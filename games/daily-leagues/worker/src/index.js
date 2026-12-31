@@ -150,6 +150,10 @@ function normalizedResultPayload(body) {
   }
   const recipientOne = body.recipientOne;
   const recipientTwo = body.recipientTwo;
+  if (recipientOne.toLowerCase() === ZeroAddress.toLowerCase() ||
+      recipientTwo.toLowerCase() === ZeroAddress.toLowerCase()) {
+    throw new Error("Prize recipient addresses cannot be the zero address.");
+  }
   if (recipientOne.toLowerCase() === recipientTwo.toLowerCase()) {
     throw new Error("The two prize recipients must be different wallets.");
   }
