@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111c35">
+  <meta name="description" content="Fly Infinity Daily Leagues: on-chain registration, league status, selected players and prize claims across seven games.">
+  <meta property="og:title" content="Fly Infinity Daily Leagues">
+  <meta property="og:description" content="Seven games. One daily league schedule. On-chain player registration and prize claims.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flyinfinityverse.github.io/games/daily-leagues/">
+  <link rel="canonical" href="https://flyinfinityverse.github.io/games/daily-leagues/">
+  <title>Fly Infinity · Daily Leagues</title>
+  <link rel="icon" href="../../logo.png">
+  <link rel="stylesheet" href="../fi-neon-games.css?v=daily-leagues-1">
+  <link rel="stylesheet" href="../fi-snakes-ui-theme.css?v=daily-leagues-1">
+  <link rel="stylesheet" href="./daily-leagues.css?v=daily-leagues-1">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="../../walletconnect-bridge.js?v=daily-leagues-1"></script>
+  <script src="./contract-abi.js?v=daily-leagues-1"></script>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fly Infinity">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="../../pwa-shell.css?v=20261116-safe-area-r4">
+  <script src="../../pwa-offline.js" defer></script>
+  <script src="../../global-bottom-nav.js?v=20261128-menu-layering-v1" defer></script>
+</head>
+<body class="fi-snakes-ui fi-daily-leagues">
+<main class="arena daily-leagues-app">
+  <header class="topbar daily-leagues-topbar">
+    <a class="brand" href="../index.html" aria-label="Fly Infinity Games">
+      <img class="brand-logo" src="../../logo.png" alt="">
+      <span class="brand-name">FLY INFINITY <small>DAILY LEAGUES</small></span>
+    </a>
+    <div class="topbar-actions">
+      <div class="language-control fi-game-language">
+        <button id="languageButton" class="language-button" type="button" aria-label="Change language" aria-haspopup="true" aria-expanded="false">🌐</button>
+        <div id="languageMenu" class="language-menu" role="menu" aria-label="Choose language"></div>
+        <select id="languageSelect" class="fi-game-language-select" aria-hidden="true" tabindex="-1">
+          <option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="es">Español</option><option value="pt">Português</option>
+        </select>
+      </div>
+      <a class="dashboard-link" href="../index.html">← <span>Games</span></a>
+      <button id="connectWalletBtn" class="league-btn league-btn-primary" type="button" data-t="connect">Connect wallet</button>
+    </div>
+  </header>
+
+  <section class="hero daily-leagues-hero">
+    <div class="eyebrow">FLY INFINITY · SEVEN GAMES · ONE DAILY LEAGUE</div>
+    <h1 id="page-title" data-t="pageTitle">Daily Leagues</h1>
+    <p class="daily-leagues-subtitle" data-t="pageSubtitle">Every day, two confirmed winners with USDT prizes up to $300.</p>
+    <div class="daily-league-chips">
+      <span data-t="testnetChip">BNB Smart Chain Testnet · chain ID 97</span>
+      <span data-t="utcChip">UTC schedule · on-chain registration</span>
+    </div>
+  </section>
+
+  <section class="league-contract-panel panel">
+    <div class="league-section-heading">
+      <div>
+        <div class="eyebrow" data-t="status">Contract status</div>
+        <h2 id="contractState">Loading on-chain state…</h2>
+      </div>
+      <div class="league-heading-actions">
+        <button id="refreshPortalBtn" class="league-btn league-btn-secondary" type="button" data-t="refresh">Refresh on-chain data</button>
+        <a id="contractExplorer" class="league-text-link" href="#" target="_blank" rel="noopener" hidden>Open in BscScan</a>
+      </div>
+    </div>
+    <div class="contract-address-grid">
+      <div><small data-t="network">Network</small><strong id="networkLabel">BNB Smart Chain Testnet · 97</strong></div>
+      <div><small data-t="network100">Network100 contract</small><strong id="network100Address">—</strong><a id="network100Explorer" href="https://testnet.bscscan.com" target="_blank" rel="noopener" class="league-text-link">Open in BscScan</a></div>
+      <div><small data-t="gameContract">Game contract</small><strong id="contractAddress">—</strong></div>
+    </div>
+    <p id="leagueStatusMessage" class="league-status-message" role="status" aria-live="polite">Loading on-chain state…</p>
+  </section>
+
+  <section id="dailyLeagueStats" class="league-overview-grid" hidden>
+    <article class="panel today-game-panel">
+      <div class="eyebrow" data-t="todayGame">Today's game</div>
+      <div class="today-game-day" id="todayWeekday">—</div>
+      <h2 id="todayGameName">—</h2>
+      <p id="todayGameMeta">—</p>
+      <div class="today-game-capacity"><span data-t="candidates">Registered candidates</span><strong id="candidateCount">0</strong><span>/</span><strong id="requiredCapacity">0</strong></div>
+    </article>
+    <article class="panel timing-panel">
+      <div class="eyebrow" data-t="registration">Registration</div>
+      <div class="timing-row"><span data-t="opens">Opens</span><strong id="registrationOpens">—</strong></div>
+      <div class="timing-row"><span data-t="closes">Closes</span><strong id="registrationCloses">—</strong></div>
+      <div class="timing-row"><span data-t="startCloses">Start window closes</span><strong id="leagueStartCloses">—</strong></div>
+      <div class="timing-phase" id="registrationPhase">—</div>
+      <div class="timing-phase" id="startPhase">—</div>
+    </article>
+    <article class="panel prize-panel">
+      <div class="eyebrow" data-t="prizeReserve">Available prize reserve</div>
+      <strong class="prize-number" id="prizeReserve">—</strong>
+      <div class="timing-row"><span data-t="actualBalance">Game contract token balance</span><strong id="gameTokenBalance">—</strong></div>
+      <div class="timing-row"><span data-t="token">Prize token</span><strong id="prizeToken">—</strong></div>
+      <div class="timing-row"><span data-t="lifetime">Lifetime prize cap per Network100 Owner</span><strong id="lifetimeCap">—</strong></div>
+    </article>
+  </section>
+
+  <section id="actionSection" class="panel league-actions-panel" hidden>
+    <div class="league-section-heading">
+      <div><div class="eyebrow" data-t="actionsEyebrow">ON-CHAIN PLAYER ACTIONS</div><h2 data-t="actionsHeading">League participation</h2></div>
+      <span id="eligibilityNote" class="eligibility-note">Connect a wallet to check Network100 ownership.</span>
+    </div>
+    <div class="league-action-grid" id="playerActions" hidden>
+      <button id="registerBtn" class="league-btn league-btn-primary" type="button" hidden data-t="register">Register for today</button>
+      <button id="startBtn" class="league-btn league-btn-primary" type="button" hidden data-t="start">Start today's league</button>
+      <button id="finalizeBtn" class="league-btn league-btn-secondary" type="button" hidden data-t="finalize">Finalize random selection</button>
+      <button id="syncFundingBtn" class="league-btn league-btn-secondary" type="button" hidden data-t="sync">Sync prize funding</button>
+      <button id="claimPrizeBtn" class="league-btn league-btn-gold" type="button" hidden data-t="claim">Claim prize</button>
+    </div>
+    <p class="league-explainer">Register_For_Today · Start_League · Finalize_League_Selection · Sync_Funding · Claim_Prize</p>
+    <p class="league-caution" data-t="signOnly">Official results are accepted only with the Cloudflare result-signing key. A browser cannot declare winners.</p>
+  </section>
+
+  <section class="league-live-grid">
+    <article class="panel league-live-panel">
+      <div class="league-section-heading">
+        <div><div class="eyebrow" data-t="league">Today's league</div><h2 id="leagueState">—</h2></div>
+        <div class="league-id-label"><small data-t="leagueId">League ID</small><strong id="leagueId">—</strong></div>
+      </div>
+      <div class="timing-row"><span data-t="leagueStatus">League status</span><strong id="startWindowStatus">—</strong></div>
+      <div class="timing-row"><span data-t="pool">League prize pool</span><strong id="leaguePool">—</strong></div>
+      <div class="timing-row"><span data-t="first">First recipient</span><strong id="winnerOne">—</strong></div>
+      <div class="timing-row"><span data-t="second">Second recipient</span><strong id="winnerTwo">—</strong></div>
+      <div id="selectionHelp" class="league-caution" hidden>Any connected wallet may finalize random player selection once the start transaction has confirmed.</div>
+      <div id="prizeResultCard" class="league-result-note" hidden>Final result is committed by Cloudflare's EIP-712 signature and checked by the Game contract.</div>
+    </article>
+    <article class="panel" id="registeredList" hidden>
+      <div class="eyebrow" data-t="registered">Registered candidates (public on-chain list)</div>
+      <div id="candidateList" class="candidate-list"></div>
+    </article>
+    <article class="panel" id="leagueRosterCard" hidden>
+      <div class="eyebrow" data-t="roster">Selected roster</div>
+      <div id="leagueRoster" class="candidate-list"></div>
+    </article>
+  </section>
+
+  <section class="panel player-account-panel">
+    <div class="league-section-heading"><div><div class="eyebrow" data-t="account">Player account</div><h2 id="connectedWallet">Wallet not connected</h2></div></div>
+    <div class="account-grid">
+      <div><small data-t="claimable">Your claimable prize</small><strong id="claimablePrize">—</strong></div>
+      <div><small data-t="earnedLabel">Earned prizes</small><strong id="accountEarned">—</strong></div>
+      <div><small data-t="claimedLabel">Claimed prizes</small><strong id="accountClaimed">—</strong></div>
+      <div><small data-t="leaguesJoinedLabel">Leagues joined</small><strong id="accountLeagues">—</strong></div>
+      <div><small data-t="firstPlacesLabel">First places</small><strong id="accountFirstPlaces">—</strong></div>
+      <div><small data-t="secondPlacesLabel">Second places</small><strong id="accountSecondPlaces">—</strong></div>
+    </div>
+  </section>
+
+  <section class="panel signer-read-panel">
+    <div class="eyebrow">TRUST AND VERIFICATION</div>
+    <h2 data-t="resultHeading">Official result authority</h2>
+    <div class="timing-row"><span data-t="resultAuthority">Result signer</span><strong id="resultSigner">—</strong></div>
+    <div class="timing-row"><span data-t="keyAuthority">Key-rotation authority</span><strong id="keyAuthority">—</strong></div>
+    <div class="timing-row"><span data-t="serviceStatus">Cloudflare service</span><strong id="cloudflareServiceStatus">Checking…</strong></div>
+    <div class="timing-row"><span data-t="serviceSigner">Cloudflare signer EOA</span><strong id="cloudflareSignerAddress">—</strong></div>
+    <div class="timing-row"><span data-t="signerMatch">Signer verification</span><strong id="cloudflareSignerMatch">—</strong></div>
+    <p class="league-caution" data-t="modeNote">Only league matches created and recorded by the official tournament service can qualify. CPU, local practice and private rooms do not count.</p>
+  </section>
+
+  <section id="networkAdminSection" class="panel admin-panel" hidden>
+    <div class="eyebrow" data-t="networkAdminTitle">One-time Network100 Game link</div>
+    <p class="league-caution" data-t="networkAdminDesc">Founder-only operation. The Game contract must already be deployed to BNB Smart Chain Testnet and contain bytecode.</p>
+    <div class="admin-signer-row">
+      <input id="newGameContractAddress" type="text" inputmode="text" autocomplete="off" placeholder="Deployed Game contract address">
+      <button id="linkGameContractBtn" class="league-btn league-btn-secondary" type="button" data-t="linkGameContract">Link Game contract</button>
+    </div>
+  </section>
+
+  <section id="adminSection" class="panel admin-panel" hidden>
+    <div class="eyebrow" data-t="adminTitle">Authorized result-signer management</div>
+    <div class="admin-signer-row">
+      <input id="newSignerAddress" type="text" inputmode="text" autocomplete="off" placeholder="New signer EOA address">
+      <button id="rotateSignerBtn" class="league-btn league-btn-secondary" type="button" data-t="rotate">Rotate result signer</button>
+    </div>
+  </section>
+
+  <section class="schedule-section">
+    <div class="league-section-heading"><div><div class="eyebrow" data-t="schedule">Weekly schedule</div><h2 data-t="scheduleHeading">Seven games. One contract.</h2></div></div>
+    <div id="dailyGameGrid" class="daily-game-grid"></div>
+  </section>
+
+  <aside class="league-disclaimer">
+    <strong data-t="importantHeading">Important</strong>
+    <span data-t="portalNote">The league runs only after the required roster size is reached and an eligible Network100 Owner starts it during the contract window. The displayed prize asset and amount come from the deployed contract; a testnet token is not USDT.</span>
+  </aside>
+
+  <footer class="daily-leagues-footer">
+    <strong>FLY INFINITY DAILY LEAGUES</strong>
+    <p data-t="footerCopy">Daily schedule and player actions are read from the Fly Infinity Game contract. Official outcomes require server-side validation.</p>
+    <a href="../index.html">Back to Games</a>
+  </footer>
+</main>
+<script src="../shared-language-menu.js?v=fi-nav-i18n-20261122"></script>
+<script type="module" src="./daily-leagues.js?v=daily-leagues-1"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 "use strict";
 
 const CACHE_PREFIX = "fly-infinity-pwa-";
-const CACHE_VERSION = "v26";
+const CACHE_VERSION = "v27";
 const SHELL_CACHE = CACHE_PREFIX + CACHE_VERSION;
 const SCOPE_URL = self.registration.scope;
 const PRECACHE_URLS = [
@@ -62,6 +62,15 @@ const PRECACHE_URLS = [
   "./games/hokm/js/hokm-wallet-bridge.js",
   "./games/hokm/js/hokm.js",
   "./games/index.html",
+  "./games/daily-leagues/index.html",
+  "./games/daily-leagues/daily-leagues.css",
+  "./games/daily-leagues/daily-leagues.js",
+  "./games/daily-leagues/config.mjs",
+  "./games/daily-leagues/contract-abi.js",
+  "./games/daily-leagues/hub-card.js",
+  "./games/daily-leagues/hub-card.css",
+  "./games/shared-daily-league-link.js",
+  "./games/shared-daily-league-link.css",
   "./games/ludo/css/ludo.css",
   "./games/ludo/index.html",
   "./games/ludo/js/ludo-engine.js",

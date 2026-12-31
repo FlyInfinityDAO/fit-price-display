@@ -76,4 +76,18 @@ jobs:
             process.exit(1);
           }
           console.log("Dedicated online game Worker is healthy:", JSON.stringify(data));
+          const cors = await fetch("https://fly-snakes-and-ladders-api.flyinfinityplatform.workers.dev/api/auth/challenge", {
+            method: "OPTIONS",
+            headers: {
+              "Origin": "https://fly-hokm-preview.pages.dev",
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type"
+            }
+          });
+          if (cors.status !== 204 ||
+              cors.headers.get("access-control-allow-origin") !== "https://fly-hokm-preview.pages.dev") {
+            console.error("Cloudflare Pages production origin CORS verification failed.");
+            process.exit(1);
+          }
+          console.log("Cloudflare Pages production origin is allowed by Snakes & Ladders CORS.");
           NODE

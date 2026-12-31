@@ -1,0 +1,144 @@
+name: Fly Infinity Daily Leagues Cloudflare Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "games/daily-leagues/worker/**"
+      - ".github/workflows/daily-leagues-cloudflare-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fly-daily-leagues-cloudflare-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Validate, provision and deploy the Daily Leagues signer
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: games/daily-leagues/worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout production source from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Cloudflare credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret."; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID repository variable."; exit 1; }
+
+      - name: Install Worker dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate Worker source and tests
+        run: |
+          npm run check
+          npm test
+
+      - name: Provision dedicated D1 database
+        shell: bash
+        run: |
+          set -euo pipefail
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database"
+          LIST="$(curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "$API?per_page=100")"
+          DB_ID="$(printf '%s' "$LIST" | jq -r '.result[]? | select(.name == "fly-daily-leagues-db") | .uuid' | head -n 1)"
+          if [ -z "$DB_ID" ]; then
+            CREATED="$(curl --fail-with-body --silent --show-error --request POST "$API" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              -H "Content-Type: application/json" \
+              --data '{"name":"fly-daily-leagues-db"}')"
+            DB_ID="$(printf '%s' "$CREATED" | jq -r '.result.uuid // empty')"
+          fi
+          test -n "$DB_ID" || { echo "::error::Could not provision fly-daily-leagues-db. Confirm D1:Edit permission."; exit 1; }
+          sed -i "s/database_id = \"00000000-0000-0000-0000-000000000000\"/database_id = \"$DB_ID\"/" wrangler.toml
+          grep -Fq "database_id = \"$DB_ID\"" wrangler.toml
+          echo "Dedicated Daily Leagues D1 database is ready."
+
+      - name: Apply isolated D1 migrations
+        run: printf 'y\n' | npx wrangler d1 migrations apply fly-daily-leagues-db --remote
+
+      - name: Create signer and internal engine secrets when absent
+        id: secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          CURRENT="$(npx wrangler secret list)"
+          if ! printf '%s' "$CURRENT" | jq -e '.[] | select(.name == "GAME_RESULT_SIGNER_PRIVATE_KEY")' >/dev/null; then
+            SIGNER_JSON="$(node --input-type=module -e 'import { Wallet } from "ethers"; const w = Wallet.createRandom(); process.stdout.write(JSON.stringify({address:w.address, privateKey:w.privateKey}));')"
+            SIGNER_PRIVATE_KEY="$(printf '%s' "$SIGNER_JSON" | jq -r '.privateKey')"
+            SIGNER_ADDRESS="$(printf '%s' "$SIGNER_JSON" | jq -r '.address')"
+            printf '%s' "$SIGNER_PRIVATE_KEY" | npx wrangler secret put GAME_RESULT_SIGNER_PRIVATE_KEY
+            echo "signer_created=true" >> "$GITHUB_OUTPUT"
+            echo "signer_address=$SIGNER_ADDRESS" >> "$GITHUB_OUTPUT"
+            unset SIGNER_PRIVATE_KEY SIGNER_JSON
+          else
+            echo "signer_created=false" >> "$GITHUB_OUTPUT"
+            echo "The existing Cloudflare signer key is retained."
+          fi
+          if ! printf '%s' "$CURRENT" | jq -e '.[] | select(.name == "LEAGUE_ENGINE_TOKEN")' >/dev/null; then
+            openssl rand -hex 32 | npx wrangler secret put LEAGUE_ENGINE_TOKEN
+            echo "engine_token_created=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "engine_token_created=false" >> "$GITHUB_OUTPUT"
+            echo "The existing internal engine token is retained."
+          fi
+
+      - name: Deploy Daily Leagues Worker
+        run: npx wrangler deploy
+
+      - name: Verify Worker health and report public signer address
+        shell: bash
+        run: |
+          set -euo pipefail
+          HEALTH=""
+          for attempt in $(seq 1 12); do
+            HEALTH="$(curl --silent --show-error --fail \
+              https://fly-daily-leagues-api.flyinfinityplatform.workers.dev/api/health || true)"
+            if [ -n "$HEALTH" ] && printf '%s' "$HEALTH" | jq -e '.ok == true and .databaseReady == true and .engineAuthConfigured == true and (.configuredSignerAddress | type == "string")' >/dev/null; then
+              break
+            fi
+            sleep 5
+          done
+          printf '%s' "$HEALTH" | jq -e '.ok == true and .databaseReady == true and .engineAuthConfigured == true and (.configuredSignerAddress | type == "string")' >/dev/null || {
+            echo "::error::Daily Leagues Worker health verification failed."
+            printf '%s\n' "$HEALTH"
+            exit 1
+          }
+          SIGNER_ADDRESS="$(printf '%s' "$HEALTH" | jq -r '.configuredSignerAddress')"
+          GAME_LINKED="$(printf '%s' "$HEALTH" | jq -r '.gameContractLinked')"
+          ONCHAIN_SIGNER="$(printf '%s' "$HEALTH" | jq -r '.onchainResultSigner // "not available"')"
+          {
+            echo "## Fly Infinity Daily Leagues Worker"
+            echo
+            echo "- Worker: healthy"
+            echo "- D1: ready"
+            echo "- Network100: \`$(printf '%s' "$HEALTH" | jq -r '.network100Address')\`"
+            echo "- Game contract linked: \`$GAME_LINKED\`"
+            echo "- Cloudflare result signer EOA: \`$SIGNER_ADDRESS\`"
+            echo "- Action required: fund this EOA with native test BNB for result-relayer transaction gas."
+            echo "- On-chain Result_Signer: \`$ONCHAIN_SIGNER\`"
+            echo
+            echo "When the Game contract is deployed and linked, the authorized Key_Rotation_Authority must set Result_Signer to the Cloudflare signer EOA above. The private key remains in Cloudflare Secrets."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Daily Leagues Worker health and D1 readiness verified."

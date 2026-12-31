@@ -5,6 +5,7 @@
 
   const PROJECT_ID = 'ab10578e2b30d9e7bb63cee427cae780';
   const BSC_CHAIN_ID = 56;
+  const BSC_TESTNET_CHAIN_ID = 97;
   let wcProvider = null;
   let initPromise = null;
   let connectPromise = null;
@@ -136,7 +137,7 @@
 
     const provider = await EthereumProvider.init({
       projectId: PROJECT_ID,
-      optionalChains: [BSC_CHAIN_ID],
+      optionalChains: [BSC_CHAIN_ID, BSC_TESTNET_CHAIN_ID],
       showQrModal: true,
       qrModalOptions: { enableMobileFullScreen: isMobileBrowser() },
       metadata: metadata()
@@ -232,7 +233,7 @@
           // Start pairing explicitly with the optional BSC namespace. This
           // avoids making BSC a hard wallet capability requirement and lets
           // Reown create the pairing URI before the wallet handoff.
-          await provider.connect({ optionalChains: [BSC_CHAIN_ID] });
+          await provider.connect({ optionalChains: [BSC_CHAIN_ID, BSC_TESTNET_CHAIN_ID] });
         }
         const accounts = await provider.request({ method: 'eth_requestAccounts' });
         if (!accounts || accounts.length === 0) {

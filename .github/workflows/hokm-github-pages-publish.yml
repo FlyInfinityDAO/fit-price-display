@@ -71,6 +71,23 @@ jobs:
             }
           done
 
+          test -f site/games/daily-leagues/index.html || {
+            echo "::error::Daily Leagues portal is missing."
+            exit 1
+          }
+          test -f site/games/daily-leagues/daily-leagues.js || {
+            echo "::error::Daily Leagues contract integration is missing."
+            exit 1
+          }
+          test -f site/games/daily-leagues/config.mjs || {
+            echo "::error::Daily Leagues configuration is missing."
+            exit 1
+          }
+          test -f site/games/shared-daily-league-link.js || {
+            echo "::error::The shared Daily Leagues game-page link is missing."
+            exit 1
+          }
+
           test -f site/games/index.html || {
             echo "::error::Games hub is missing."
             exit 1
@@ -154,7 +171,11 @@ jobs:
             exit 1
           }
 
-          echo "Validated all seven integrated game entry points and required assets."
+          node --check site/games/daily-leagues/daily-leagues.js
+          node --check site/games/daily-leagues/hub-card.js
+          node --check site/games/shared-daily-league-link.js
+          node --test site/games/daily-leagues/daily-leagues.test.mjs
+          echo "Validated Daily Leagues and all seven integrated game entry points."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6.0.0

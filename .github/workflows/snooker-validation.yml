@@ -101,8 +101,8 @@ jobs:
           ]) {
             if (!sw.includes(asset)) throw new Error("Snooker PWA precache missing " + asset);
           }
-          if (!/CACHE_VERSION = "v26"/.test(sw)) {
-            throw new Error("PWA cache version must be v26.");
+          if (!/CACHE_VERSION = "v27"/.test(sw)) {
+            throw new Error("PWA cache version must be v27.");
           }
           if (!manifest.shortcuts?.some(item => item.url === "/games/snooker/")) {
             throw new Error("Snooker PWA shortcut is missing.");

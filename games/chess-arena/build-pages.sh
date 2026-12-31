@@ -4,7 +4,7 @@ set -euo pipefail
 # Cloudflare Pages build for the standalone Chess Arena site.
 # Run from the repository root; publish only the game frontend and its shared wallet bridge.
 rm -rf dist
-mkdir -p dist/games/hokm/assets/music dist/games/chess-arena/music dist/games/chess-arena/css dist/games/chess-arena/js dist/games/backgammon/music dist/games/backgammon/css dist/games/backgammon/js dist/games/hokm/css dist/games/hokm/js dist/games/hokm/engine dist/games/ludo/css dist/games/ludo/js dist/games/eight-ball/css dist/games/eight-ball/js dist/games/snooker/css dist/games/snooker/js
+mkdir -p dist/games/daily-leagues dist/games/hokm/assets/music dist/games/chess-arena/music dist/games/chess-arena/css dist/games/chess-arena/js dist/games/backgammon/music dist/games/backgammon/css dist/games/backgammon/js dist/games/hokm/css dist/games/hokm/js dist/games/hokm/engine dist/games/ludo/css dist/games/ludo/js dist/games/eight-ball/css dist/games/eight-ball/js dist/games/snooker/css dist/games/snooker/js
 
 cp games/chess-arena/index.html dist/games/chess-arena/index.html
 cp games/chess-arena/music/Chess-music.mp3 dist/games/chess-arena/music/Chess-music.mp3
@@ -18,6 +18,8 @@ cp games/backgammon/index.html dist/games/backgammon/index.html
 cp games/backgammon/css/backgammon.css dist/games/backgammon/css/backgammon.css
 cp games/backgammon/js/backgammon.js dist/games/backgammon/js/backgammon.js
 cp games/backgammon/js/backgammon-engine.js dist/games/backgammon/js/backgammon-engine.js
+cp games/daily-leagues/index.html games/daily-leagues/daily-leagues.css games/daily-leagues/daily-leagues.js games/daily-leagues/config.mjs games/daily-leagues/contract-abi.js games/daily-leagues/hub-card.js games/daily-leagues/hub-card.css dist/games/daily-leagues/
+
 # Publish the Games hub and existing Hokm frontend.
 cp games/index.html dist/games/index.html
 cp games/hokm/index.html dist/games/hokm/index.html
@@ -49,7 +51,7 @@ cp global-bottom-nav.js global-bottom-nav.css dist/
 
 # Shared game chrome and language/ambient scripts are referenced by both game pages
 # via ../*. Copy them into dist/games so those URLs resolve in the standalone Pages build.
-cp games/fi-neon-games.css games/fi-snakes-ui-theme.css games/shared-language-menu.js games/shared-neon-ambient.js games/shared-cue-ball-audio.js dist/games/
+cp games/fi-neon-games.css games/fi-snakes-ui-theme.css games/shared-language-menu.js games/shared-neon-ambient.js games/shared-cue-ball-audio.js games/shared-daily-league-link.js games/shared-daily-league-link.css dist/games/
 
 cat > dist/index.html <<'HTML'
 <!doctype html>
@@ -71,6 +73,14 @@ test -s dist/games/chess-arena/index.html
 test -s dist/games/backgammon/index.html
 test -s dist/games/backgammon/js/backgammon-engine.js
 test -s dist/games/index.html
+test -s dist/games/daily-leagues/index.html
+test -s dist/games/daily-leagues/daily-leagues.js
+test -s dist/games/daily-leagues/config.mjs
+test -s dist/games/daily-leagues/contract-abi.js
+test -s dist/games/daily-leagues/hub-card.js
+test -s dist/games/daily-leagues/hub-card.css
+test -s dist/games/shared-daily-league-link.js
+test -s dist/games/shared-daily-league-link.css
 test -s dist/games/hokm/index.html
 test -s dist/games/hokm/js/hokm.js
 test -s dist/games/ludo/index.html

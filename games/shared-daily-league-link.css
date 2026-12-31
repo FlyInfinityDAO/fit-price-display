@@ -1,0 +1,6 @@
+.daily-league-game-shortcut{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 18px;margin:0 0 18px;padding:16px 20px;border:1px solid rgba(212,175,55,.38);border-radius:18px;background:linear-gradient(110deg,rgba(17,28,53,.62),rgba(92,67,22,.17) 58%,rgba(69,108,255,.12));box-shadow:0 9px 24px rgba(3,8,25,.16);backdrop-filter:blur(16px)}
+.daily-league-game-eyebrow{grid-column:1/-1;color:#e4c66d;font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.daily-league-game-shortcut h2{margin:0;color:#f4e3a9;font-size:18px;font-weight:900}
+.daily-league-game-shortcut p{grid-column:1;margin:0;color:#bfd0e9;font-size:12px;line-height:1.6}
+.daily-league-game-link{grid-column:2;grid-row:2/4;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border:1px solid rgba(212,175,55,.48);border-radius:10px;background:rgba(212,175,55,.12);color:#f3dfa0;text-decoration:none;font-size:11px;font-weight:900;text-align:center}
+@media(max-width:650px){.daily-league-game-shortcut{grid-template-columns:1fr;padding:15px;gap:8px}.daily-league-game-shortcut p{grid-column:1}.daily-league-game-link{grid-column:1;grid-row:auto}}

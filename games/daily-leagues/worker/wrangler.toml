@@ -1,0 +1,30 @@
+name = "fly-daily-leagues-api"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+CHAIN_ID = "97"
+NETWORK100_ADDRESS = "0x6a4ab1AD9Fd8Da9b870a0C306bFec6D22717FFc5"
+BSC_RPC_URL = "https://bsc-testnet-rpc.publicnode.com"
+FRONTEND_ORIGINS = "https://flyinfinityverse.github.io,https://fly-hokm-preview.pages.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fly-daily-leagues-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+persist = true
