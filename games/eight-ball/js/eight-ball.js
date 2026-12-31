@@ -353,6 +353,7 @@ function applyLanguage() {
 }
 applyLanguage();
 document.addEventListener("fi:language-change", applyLanguage);
+document.addEventListener("fi-language-updated", applyLanguage);
 $("languageSelect")?.addEventListener("change", applyLanguage);
 
 function setStatus(message, kind = "") {
