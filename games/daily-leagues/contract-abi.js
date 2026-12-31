@@ -34,7 +34,7 @@ window.FI_DAILY_LEAGUE_ABI = Object.freeze({
     "function Leagues(uint256 leagueId) view returns (uint64 utcDay,uint64 candidateCount,uint64 startedAt,uint64 finalizedAt,uint8 gameId,uint8 capacity,uint8 playersPerMatch,uint8 selectedCount,uint8 status,uint256 prizePool,uint256 resultNonce,bytes32 candidateSetHash,bytes32 rosterHash,bytes32 randomSeed,bytes32 rulesHash,bytes32 resultHash,address recipientOne,address recipientTwo)",
     "function Get_Today_UTC_Info() view returns (uint64 utcDay,uint8 weekdayMondayZero,uint8 gameId,uint256 registrationOpensAt,uint256 registrationClosesAt,uint256 startWindowClosesAt)",
     "function Get_Game_Config(uint8 gameId) view returns (uint8 capacity,uint8 playersPerMatch,bytes32 rulesHash)",
-    "function Get_Daily_Candidates(uint64 utcDay,uint64 start,uint64 count) view returns ((address wallet,uint64 ownerId)[] page)",
+    "function Get_Daily_Candidates(uint64 utcDay,uint64 start,uint64 count) view returns (tuple(address wallet,uint64 ownerId)[] page)",
     "function Get_League_Players(uint256 leagueId) view returns (address[] players)",
     "function Get_League_Player_Owner_IDs(uint256 leagueId) view returns (uint64[])",
     "function Get_Prize_Accounting() view returns (uint256 availableReserve,uint256 activeLeagueLiability,uint256 playerClaimLiability,uint256 accountedBalance,uint256 actualBalance,uint256 totalFundingReceived,uint256 totalPrizesAllocated,uint256 totalPrizesClaimed,uint256 totalRedirectedToRetirement)",
