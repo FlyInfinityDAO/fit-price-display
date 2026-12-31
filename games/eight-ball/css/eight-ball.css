@@ -127,6 +127,7 @@ body.fi-eight-ball{
   .seat-name{font-size:10px}
   .seat-group{font-size:8px}
   .pool-table-shell{padding:7px}
+  #poolTable{aspect-ratio:1/2}
   .pool-table-label{font-size:8px;letter-spacing:.11em}
   .pool-table-caption{font-size:8px}
   .pool-controls{grid-template-columns:1fr}
