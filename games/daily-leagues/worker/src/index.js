@@ -234,6 +234,9 @@ async function signLeagueResult(request, env) {
       "SELECT league_id,game_id,roster_hash,rules_hash,recipient_one,recipient_two,result_hash,nonce,signer_address,signature,created_at FROM league_result_signatures WHERE league_id = ?1"
     ).bind(values.leagueId).first();
     if (existing) {
+      if (String(existing.signer_address).toLowerCase() !== signer.address.toLowerCase()) {
+        return json({ ok: false, error: "A result is already locked by a different signer. Rotate the Cloudflare secret and the on-chain signer before retrying." }, 409);
+      }
       if (!recordMatches(existing, values)) {
         return json({ ok: false, error: "A different result is already locked for this league ID." }, 409);
       }
