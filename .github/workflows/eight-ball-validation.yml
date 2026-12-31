@@ -70,7 +70,7 @@ jobs:
             if (!sw.includes(asset)) throw new Error("Eight Ball PWA precache missing " + asset);
           }
           if (!/CACHE_VERSION = "v24"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
-          const tableShellRule = eightBallCss.match(/\\.pool-table-shell\\{([^}]*)\\}/)?.[1] || "";
+          const tableShellRule = eightBallCss.match(/\.pool-table-shell\{([^}]*)\}/)?.[1] || "";
           if (!/position:relative/.test(tableShellRule) || !/z-index:1/.test(tableShellRule) ||
               !/isolation:isolate/.test(tableShellRule)) {
             throw new Error("Eight Ball table must remain above the shared ambient animation layer.");
