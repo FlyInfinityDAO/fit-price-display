@@ -4,6 +4,7 @@ import {
 } from "./snooker-engine.js";
 import {displayPointToTable,getCanvasDimensions} from "./snooker-view.js";
 import {traceAimPaths} from "./snooker-aim.js";
+import {createCueBallAudio,mapCueBallEvents} from "../../shared-cue-ball-audio.js";
 
 const $=id=>document.getElementById(id);
 const canvas=$("snookerTable"),ctx=canvas.getContext("2d");
@@ -209,7 +210,18 @@ const messages={
   }
 };
 
+const soundLabels = {
+  en: { on: "Sound on", off: "Sound off", toggle: "Toggle game sounds" },
+  fa: { on: "صدای روشن", off: "صدای خاموش", toggle: "تغییر صدای بازی" },
+  ar: { on: "الصوت يعمل", off: "الصوت متوقف", toggle: "تبديل صوت اللعبة" },
+  tr: { on: "Ses açık", off: "Ses kapalı", toggle: "Oyun sesini değiştir" },
+  ru: { on: "Звук включён", off: "Звук выключен", toggle: "Переключить звук игры" },
+  zh: { on: "音效开启", off: "音效关闭", toggle: "切换游戏音效" },
+  es: { on: "Sonido activado", off: "Sonido desactivado", toggle: "Alternar sonido del juego" },
+  pt: { on: "Som ligado", off: "Som desligado", toggle: "Alternar som do jogo" }
+};
 let activeLang="en",gameState=createFrameState(1),visualBalls=null,pointer=null;
+const cueBallAudio=createCueBallAudio($("soundToggle"),()=>soundLabels[activeLang]||soundLabels.en);
 let aimAngle=0,animating=false,frameCounter=1;
 
 function t(key,vars={}){
@@ -227,6 +239,7 @@ function applyLanguage(language){
     if(messages[activeLang][key])node.textContent=messages[activeLang][key];
   });
   document.title="Fly Infinity "+t("title");
+  cueBallAudio.refreshLabel();
   refreshGameUI();
 }
 function detectLanguage(){
@@ -404,13 +417,14 @@ canvas.addEventListener("pointerup",event=>{
 });
 $("powerRange").addEventListener("input",event=>$("powerValue").textContent=event.target.value+"%");
 
-function animateFrames(frames){
+function animateFrames(frames,events=[]){
   if(!Array.isArray(frames)||frames.length<2)return Promise.resolve();
+  const soundFrames=mapCueBallEvents(events,frames.length);
   animating=true;$("shootBtn").disabled=true;
   return new Promise(resolve=>{
     let index=0,last=0;
     const frame=timestamp=>{
-      if(!last||timestamp-last>=20){visualBalls=frames[index];drawTable();index+=1;last=timestamp;}
+      if(!last||timestamp-last>=20){visualBalls=frames[index];drawTable();cueBallAudio.playEvents(soundFrames[index]||null);index+=1;last=timestamp;}
       if(index<frames.length)requestAnimationFrame(frame);
       else{visualBalls=null;animating=false;resolve();}
     };
@@ -427,7 +441,8 @@ async function shoot(){
   const shot=simulateShot(gameState,{angle:aimAngle,power},{captureFrames:true});
   if(!shot.ok){setMessage(shot.error||t("aimAndShoot"));return;}
   const outcome=applyShotOutcome(gameState,shot,gameState.turn,nominatedColor);
-  await animateFrames(shot.frames);gameState=outcome.state;pointer=null;refreshGameUI();
+  cueBallAudio.playCue(power);
+  await animateFrames(shot.frames,shot.events);gameState=outcome.state;pointer=null;refreshGameUI();
   if(outcome.foul)setMessage(t("foulMessage",{points:outcome.penalty}));
   else if(gameState.status==="finished"){
     const winner=gameState.winner===null?null:getPlayerName(gameState.winner);
