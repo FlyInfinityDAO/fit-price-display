@@ -5,7 +5,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 FRONTEND_ORIGIN = "https://flyinfinityverse.github.io"
-FRONTEND_ORIGINS = "https://flyinfinityverse.github.io,https://flyinfinitydao.github.io"
+FRONTEND_ORIGINS = "https://flyinfinityverse.github.io,https://flyinfinitydao.github.io,https://fly-hokm-preview.pages.dev"
 BSC_RPC_URL = "https://bsc-dataseed.binance.org/"
 
 [[d1_databases]]
