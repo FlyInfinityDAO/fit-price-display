@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "check": "node --check src/index.js && node --check src/eight-ball-room.js && node --check src/security.js && node --input-type=module --check < ../js/eight-ball-engine.js && node --input-type=module --check < ../js/eight-ball.js",
+    "check": "node --check src/index.js && node --check src/eight-ball-room.js && node --check src/security.js && node --input-type=module --check < ../js/eight-ball-engine.js && node --input-type=module --check < ../js/eight-ball-view.js && node --input-type=module --check < ../js/eight-ball.js",
     "test": "node --test ../js/eight-ball-engine.test.mjs tests/room-contract.test.mjs",
     "deploy": "wrangler deploy"
   },
