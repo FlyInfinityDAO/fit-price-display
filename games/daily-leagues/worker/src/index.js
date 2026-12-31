@@ -94,14 +94,21 @@ async function health(env) {
   const provider = getProvider(env);
   const network = await provider.getNetwork();
   if (Number(network.chainId) !== CHAIN_ID) throw new Error("RPC chain ID mismatch.");
-  const { gameAddress, game } = await resolveContracts(env, provider);
+  const networkCode = await provider.getCode(env.NETWORK100_ADDRESS);
   const configured = !!env.GAME_RESULT_SIGNER_PRIVATE_KEY;
   let configuredSignerAddress = null;
   let signerMatches = false;
   let onchainSigner = null;
+  let gameAddress = ZeroAddress;
+  let game = null;
   if (configured) {
     const wallet = new Wallet(env.GAME_RESULT_SIGNER_PRIVATE_KEY);
     configuredSignerAddress = wallet.address;
+  }
+  if (networkCode && networkCode !== "0x") {
+    const resolved = await resolveContracts(env, provider);
+    gameAddress = resolved.gameAddress;
+    game = resolved.game;
   }
   if (game) {
     onchainSigner = await game.Result_Signer();
@@ -121,6 +128,7 @@ async function health(env) {
     version: "0.1.0",
     chainId: CHAIN_ID,
     network100Address: env.NETWORK100_ADDRESS,
+    network100Deployed: !!networkCode && networkCode !== "0x",
     gameContractAddress: gameAddress,
     gameContractLinked: !!game,
     onchainResultSigner: onchainSigner,
