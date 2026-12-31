@@ -4,7 +4,7 @@ set -euo pipefail
 # Cloudflare Pages build for the standalone Chess Arena site.
 # Run from the repository root; publish only the game frontend and its shared wallet bridge.
 rm -rf dist
-mkdir -p dist/games/hokm/assets/music dist/games/chess-arena/music dist/games/chess-arena/css dist/games/chess-arena/js dist/games/backgammon/music dist/games/backgammon/css dist/games/backgammon/js dist/games/hokm/css dist/games/hokm/js dist/games/hokm/engine dist/games/ludo/css dist/games/ludo/js dist/games/snooker/css dist/games/snooker/js
+mkdir -p dist/games/hokm/assets/music dist/games/chess-arena/music dist/games/chess-arena/css dist/games/chess-arena/js dist/games/backgammon/music dist/games/backgammon/css dist/games/backgammon/js dist/games/hokm/css dist/games/hokm/js dist/games/hokm/engine dist/games/ludo/css dist/games/ludo/js dist/games/eight-ball/css dist/games/eight-ball/js dist/games/snooker/css dist/games/snooker/js
 
 cp games/chess-arena/index.html dist/games/chess-arena/index.html
 cp games/chess-arena/music/Chess-music.mp3 dist/games/chess-arena/music/Chess-music.mp3
@@ -32,6 +32,11 @@ cp games/ludo/css/ludo.css dist/games/ludo/css/ludo.css
 cp games/ludo/js/ludo.js dist/games/ludo/js/ludo.js
 cp games/ludo/js/ludo-engine.js dist/games/ludo/js/ludo-engine.js
 
+# Publish Eight Ball as a standalone game with online and local-practice modes.
+cp games/eight-ball/index.html dist/games/eight-ball/index.html
+cp games/eight-ball/css/eight-ball.css dist/games/eight-ball/css/eight-ball.css
+cp games/eight-ball/js/eight-ball.js games/eight-ball/js/eight-ball-engine.js games/eight-ball/js/eight-ball-view.js games/eight-ball/js/eight-ball-aim.js dist/games/eight-ball/js/
+
 # Publish Snooker as a standalone local-practice game.
 cp games/snooker/index.html dist/games/snooker/index.html
 cp games/snooker/css/snooker.css dist/games/snooker/css/snooker.css
@@ -44,7 +49,7 @@ cp global-bottom-nav.js global-bottom-nav.css dist/
 
 # Shared game chrome and language/ambient scripts are referenced by both game pages
 # via ../*. Copy them into dist/games so those URLs resolve in the standalone Pages build.
-cp games/fi-neon-games.css games/fi-snakes-ui-theme.css games/shared-language-menu.js games/shared-neon-ambient.js dist/games/
+cp games/fi-neon-games.css games/fi-snakes-ui-theme.css games/shared-language-menu.js games/shared-neon-ambient.js games/shared-cue-ball-audio.js dist/games/
 
 cat > dist/index.html <<'HTML'
 <!doctype html>
@@ -70,6 +75,13 @@ test -s dist/games/hokm/index.html
 test -s dist/games/hokm/js/hokm.js
 test -s dist/games/ludo/index.html
 test -s dist/games/ludo/js/ludo-engine.js
+test -s dist/games/eight-ball/index.html
+test -s dist/games/eight-ball/css/eight-ball.css
+test -s dist/games/eight-ball/js/eight-ball.js
+test -s dist/games/eight-ball/js/eight-ball-engine.js
+test -s dist/games/eight-ball/js/eight-ball-view.js
+test -s dist/games/eight-ball/js/eight-ball-aim.js
+test -s dist/games/shared-cue-ball-audio.js
 test -s dist/games/snooker/index.html
 test -s dist/games/snooker/css/snooker.css
 test -s dist/games/snooker/js/snooker.js
