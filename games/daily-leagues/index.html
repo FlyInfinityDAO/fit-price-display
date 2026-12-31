@@ -34,6 +34,13 @@
       <span class="brand-name">FLY INFINITY <small>DAILY LEAGUES</small></span>
     </a>
     <div class="topbar-actions">
+      <div class="language-control fi-game-language">
+        <button id="languageButton" class="language-button" type="button" aria-label="Change language" aria-haspopup="true" aria-expanded="false">🌐</button>
+        <div id="languageMenu" class="language-menu" role="menu" aria-label="Choose language"></div>
+        <select id="languageSelect" class="fi-game-language-select" aria-hidden="true" tabindex="-1">
+          <option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="es">Español</option><option value="pt">Português</option>
+        </select>
+      </div>
       <a class="dashboard-link" href="../index.html">← <span>Games</span></a>
       <button id="connectWalletBtn" class="league-btn league-btn-primary" type="button" data-t="connect">Connect wallet</button>
     </div>
@@ -176,6 +183,7 @@
     <a href="../index.html">Back to Games</a>
   </footer>
 </main>
+<script src="../shared-language-menu.js?v=fi-nav-i18n-20261122"></script>
 <script type="module" src="./daily-leagues.js?v=daily-leagues-1"></script>
 </body>
 </html>
