@@ -88,7 +88,7 @@ export function canPlaceCueBall(state, x, y) {
   if (x < TABLE.minX + BALL_RADIUS || x > TABLE.maxX - BALL_RADIUS ||
       y < TABLE.minY + BALL_RADIUS || y > TABLE.maxY - BALL_RADIUS) return false;
   const clearance = BALL_RADIUS * 2.04;
-  const ballClear = state.balls.every(ball => ball.number === 0 || ball.potted ||
+  const ballClear = state.balls.every(ball => ball.potted ||
     Math.hypot(ball.x - x, ball.y - y) >= clearance);
   const pocketClear = POCKETS.every(pocket =>
     Math.hypot(pocket.x - x, pocket.y - y) >= POCKET_RADIUS + BALL_RADIUS
@@ -325,6 +325,13 @@ export function applyShotOutcome(sourceState, shot, shooterIndex, calledPocket =
       (nonEightPots.length === 0 && (shot.railHits || []).length < 4);
     state.breakPending = false;
     state.ballInHand = breakFoul;
+    if (breakFoul) {
+      const cueBall = state.balls.find(ball => ball.number === 0);
+      if (cueBall) {
+        cueBall.potted = true;
+        stopBall(cueBall);
+      }
+    }
     state.turn = breakFoul ? opponentIndex :
       (nonEightPots.length > 0 ? shooterIndex : opponentIndex);
     state.lastShot = {
@@ -381,6 +388,11 @@ export function applyShotOutcome(sourceState, shot, shooterIndex, calledPocket =
   if (foul) {
     state.turn = opponentIndex;
     state.ballInHand = true;
+    const cueBall = state.balls.find(ball => ball.number === 0);
+    if (cueBall) {
+      cueBall.potted = true;
+      stopBall(cueBall);
+    }
   } else {
     state.turn = ownPotted ? shooterIndex : opponentIndex;
     state.ballInHand = false;
