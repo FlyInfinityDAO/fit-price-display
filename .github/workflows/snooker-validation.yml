@@ -102,7 +102,7 @@ jobs:
             if (!sw.includes(asset)) throw new Error("Snooker PWA precache missing " + asset);
           }
           if (!/CACHE_VERSION = "v26"/.test(sw)) {
-            throw new Error("PWA cache version must be v25.");
+            throw new Error("PWA cache version must be v26.");
           }
           if (!manifest.shortcuts?.some(item => item.url === "/games/snooker/")) {
             throw new Error("Snooker PWA shortcut is missing.");
@@ -165,7 +165,7 @@ jobs:
               !cloud.includes("snooker-engine.js") ||
               !cloud.includes("/games/eight-ball/") ||
               !cloud.includes("shared-cue-ball-audio.js")) {
-            throw new Error("Cloudflare Pages deployment does not verify Snooker.");
+            throw new Error("Cloudflare Pages deployment does not verify both billiards games.");
           }
           console.log("Seven-game hub, Snooker localization, PWA cache and both Pages deployment paths validated.");
           NODE
