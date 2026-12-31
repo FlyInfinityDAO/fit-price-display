@@ -1,6 +1,16 @@
 (() => {
   "use strict";
   if (!document.body.classList.contains("fi-games-hub")) return;
+  const notice = {
+    en: "Free practice and private games have no entry fee. Official daily leagues are separate and follow Network100 ownership, capacity and on-chain contract rules.",
+    fa: "تمرین و بازی خصوصی رایگان است. لیگ‌های رسمی روزانه جداگانه و طبق مالکیت Network100، ظرفیت لازم و قوانین قرارداد آن‌چین اجرا می‌شوند.",
+    ar: "التدريب والألعاب الخاصة مجانية. الدوريات اليومية الرسمية منفصلة وتخضع لملكية Network100 والسعة وقواعد العقد على السلسلة.",
+    tr: "Antrenman ve özel oyunlar ücretsizdir. Resmî günlük ligler ayrıdır; Network100 sahipliği, kapasite ve zincir üstü sözleşme kurallarına tabidir.",
+    ru: "Практика и частные игры бесплатны. Официальные ежедневные лиги проводятся отдельно по правилам Network100, вместимости и смарт-контракта.",
+    zh: "练习和私人游戏免费。官方每日联赛单独运行，并遵循 Network100 所有权、人数要求及链上合约规则。",
+    es: "La práctica y las partidas privadas son gratuitas. Las ligas diarias oficiales son independientes y siguen los requisitos de Network100, capacidad y contrato on-chain.",
+    pt: "O treino e as partidas privadas são gratuitos. As ligas diárias oficiais são separadas e seguem os requisitos da Network100, capacidade e contrato on-chain."
+  };
   const copy = {
     en: ["Daily Leagues", "Every day, two confirmed winners with USDT prizes of up to $300.", "Open Daily Leagues"],
     fa: ["لیگ‌های روزانه", "هر روز دو برنده قطعی با پاداش تتر تا سقف 300$", "ورود به لیگ‌های روزانه"],
@@ -45,7 +55,7 @@
       if (topbar && hero) hero.before(card);
       else if (topbar) topbar.after(card);
     }
-    const [title, description, action] = copy[language()];
+    const selectedLanguage = language();\n    const [title, description, action] = copy[selectedLanguage];\n    const noticeNode = document.querySelector(".hub-notice [data-i=\\"notice\\"]");\n    if (noticeNode) noticeNode.textContent = notice[selectedLanguage] || notice.en;
     card.querySelector(".daily-leagues-hub-title").textContent = title;
     card.querySelector(".daily-leagues-hub-description").textContent = description;
     card.querySelector(".daily-leagues-hub-action span").textContent = action;
