@@ -2,12 +2,12 @@ export const TABLE = Object.freeze({ width: 1000, height: 500, minX: 78, maxX: 9
 export const BALL_RADIUS = 12;
 export const POCKET_RADIUS = 25;
 export const POCKETS = Object.freeze([
-  { id: 0, name: "top-left", x: 48, y: 48 },
-  { id: 1, name: "top-middle", x: 500, y: 48 },
-  { id: 2, name: "top-right", x: 952, y: 48 },
-  { id: 3, name: "bottom-left", x: 48, y: 452 },
-  { id: 4, name: "bottom-middle", x: 500, y: 452 },
-  { id: 5, name: "bottom-right", x: 952, y: 452 }
+  { id: 0, name: "top-left", x: 78, y: 78 },
+  { id: 1, name: "top-middle", x: 500, y: 78 },
+  { id: 2, name: "top-right", x: 922, y: 78 },
+  { id: 3, name: "bottom-left", x: 78, y: 422 },
+  { id: 4, name: "bottom-middle", x: 500, y: 422 },
+  { id: 5, name: "bottom-right", x: 922, y: 422 }
 ]);
 
 const COLORS = Object.freeze({
@@ -292,6 +292,7 @@ export function applyShotOutcome(sourceState, shot, shooterIndex, calledPocket =
 
   const wrongFirstContact = !sourceState.breakPending && (
     shot.firstContact === null ||
+    (!shooterGroupBefore && shot.firstContact === 8) ||
     (shooterGroupBefore && shot.firstContact !== 8 &&
       state.balls.find(ball => ball.number === shot.firstContact)?.group !== shooterGroupBefore) ||
     (shot.firstContact === 8 && ownBallsBefore > 0)
@@ -300,10 +301,30 @@ export function applyShotOutcome(sourceState, shot, shooterIndex, calledPocket =
     pottedNumbers.length === 0 && !shot.railAfterContact;
   const foul = !!shot.cueScratch || wrongFirstContact || (noRailOrPocket && !sourceState.breakPending);
 
+  if (eight && sourceState.breakPending) {
+    const respotted = state.balls.find(ball => ball.number === 8);
+    if (respotted) {
+      respotted.potted = false;
+      respotted.x = 500 + BALL_RADIUS * 1.83 * 2;
+      respotted.y = 250;
+      stopBall(respotted);
+    }
+    state.breakPending = false;
+    state.ballInHand = !!shot.cueScratch;
+    state.turn = shot.cueScratch ? opponentIndex :
+      ((shot.potted || []).some(item => item.number !== 8) ? shooterIndex : opponentIndex);
+    state.lastShot = { potted: (shot.potted || []).filter(item => item.number !== 8).map(item => item.number), firstContact: shot.firstContact };
+    return {
+      state,
+      foul: !!shot.cueScratch,
+      continueTurn: !shot.cueScratch && (shot.potted || []).some(item => item.number !== 8),
+      message: "The 8-ball is re-spotted after the break."
+    };
+  }
+
   if (eight) {
     const pocketMatches = Number.isInteger(calledPocket) && eight.pocket === calledPocket;
-    const legalEight = !sourceState.breakPending && !foul &&
-      !!shooterGroupBefore && ownBallsBefore === 0 && pocketMatches;
+    const legalEight = !foul && !!shooterGroupBefore && ownBallsBefore === 0 && pocketMatches;
     state.status = "finished";
     state.winner = legalEight ? shooterIndex : opponentIndex;
     state.reason = legalEight ? "eight-ball-pocketed" : "illegal-eight-ball";
