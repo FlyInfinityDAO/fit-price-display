@@ -4,6 +4,7 @@ import {
   createRackState, canPlaceCueBall, placeCueBall, simulateShot,
   applyShotOutcome, ballsRemaining, isSettled, POCKETS
 } from "./eight-ball-engine.js";
+import { displayPointToTable, getCanvasDimensions } from "./eight-ball-view.js";
 
 test("rack creates one cue ball and fifteen numbered object balls", () => {
   const state = createRackState();
@@ -143,4 +144,14 @@ test("a cushion hit by the cue ball after first contact prevents a no-rail foul"
   assert.equal(outcome.foul, false);
   assert.equal(outcome.state.turn, 1);
   assert.equal(outcome.state.ballInHand, false);
+});
+
+
+test("portrait table maps touch coordinates back to the landscape pool engine", () => {
+  assert.deepEqual(getCanvasDimensions(true), { width: 500, height: 1000 });
+  assert.deepEqual(getCanvasDimensions(false), { width: 1000, height: 500 });
+  assert.deepEqual(displayPointToTable(0, 0, true), { x: 0, y: 500 });
+  assert.deepEqual(displayPointToTable(500, 1000, true), { x: 1000, y: 0 });
+  assert.deepEqual(displayPointToTable(250, 500, true), { x: 500, y: 250 });
+  assert.deepEqual(displayPointToTable(300, 180, false), { x: 300, y: 180 });
 });

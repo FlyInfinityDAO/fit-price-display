@@ -61,11 +61,12 @@ jobs:
             "./games/eight-ball/index.html",
             "./games/eight-ball/css/eight-ball.css",
             "./games/eight-ball/js/eight-ball-engine.js",
-            "./games/eight-ball/js/eight-ball.js"
+            "./games/eight-ball/js/eight-ball.js",
+            "./games/eight-ball/js/eight-ball-view.js"
           ]) {
             if (!sw.includes(asset)) throw new Error("Eight Ball PWA precache missing " + asset);
           }
-          if (!/CACHE_VERSION = "v21"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
+          if (!/CACHE_VERSION = "v22"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
           const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
           if (!manifest.shortcuts?.some(item => item.url === "/games/eight-ball/")) {
             throw new Error("Eight Ball PWA shortcut is missing.");
