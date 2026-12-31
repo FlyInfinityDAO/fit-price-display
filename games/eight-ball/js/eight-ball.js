@@ -4,6 +4,7 @@ import {
 } from "./eight-ball-engine.js";
 import { displayPointToTable, getCanvasDimensions } from "./eight-ball-view.js";
 import { traceAimPaths } from "./eight-ball-aim.js";
+import { createCueBallAudio, mapCueBallEvents } from "../../shared-cue-ball-audio.js";
 
 const API = "https://fly-eight-ball-api.flyinfinityplatform.workers.dev";
 const BSC_CHAIN_ID = 56;
@@ -23,7 +24,18 @@ let pointer = null;
 let visualBalls = null;
 let animating = false;
 let pendingAuthoritative = null;
+const soundLabels = {
+  en: { on: "Sound on", off: "Sound off", toggle: "Toggle game sounds" },
+  fa: { on: "صدای روشن", off: "صدای خاموش", toggle: "تغییر صدای بازی" },
+  ar: { on: "الصوت يعمل", off: "الصوت متوقف", toggle: "تبديل صوت اللعبة" },
+  tr: { on: "Ses açık", off: "Ses kapalı", toggle: "Oyun sesini değiştir" },
+  ru: { on: "Звук включён", off: "Звук выключен", toggle: "Переключить звук игры" },
+  zh: { on: "音效开启", off: "音效关闭", toggle: "切换游戏音效" },
+  es: { on: "Sonido activado", off: "Sonido desactivado", toggle: "Alternar sonido del juego" },
+  pt: { on: "Som ligado", off: "Som desligado", toggle: "Alternar som do jogo" }
+};
 let activeLang = "en";
+const cueBallAudio = createCueBallAudio($("soundToggle"), () => soundLabels[activeLang] || soundLabels.en);
 
 const messages = {
   en: {
@@ -364,6 +376,7 @@ function applyLanguage() {
     if (messages[activeLang][key]) node.placeholder = messages[activeLang][key];
   });
   updatePocketLabels();
+  cueBallAudio.refreshLabel();
 }
 applyLanguage();
 document.addEventListener("fi:language-change", applyLanguage);
@@ -688,8 +701,9 @@ function isMyTurn() {
 $("powerRange").addEventListener("input", event => {
   $("powerValue").textContent = event.target.value + "%";
 });
-function animateFrames(frames) {
+function animateFrames(frames, events = []) {
   if (!Array.isArray(frames) || frames.length < 2) return Promise.resolve();
+  const soundFrames = mapCueBallEvents(events, frames.length);
   animating = true;
   $("shootBtn").disabled = true;
   return new Promise(resolve => {
@@ -699,6 +713,7 @@ function animateFrames(frames) {
       if (!last || timestamp - last >= 22) {
         visualBalls = frames[index];
         drawTable();
+        cueBallAudio.playEvents(soundFrames[index] || null);
         index += 1;
         last = timestamp;
       }
@@ -733,7 +748,8 @@ async function shoot() {
 
   if (localMode) {
     const outcome = applyShotOutcome(gameState, predicted, gameState.turn, calledPocket);
-    await animateFrames(predicted.frames);
+    cueBallAudio.playCue(power);
+    await animateFrames(predicted.frames, predicted.events);
     gameState = outcome.state;
     gameState.players = ["Local Player 1", "Local Player 2"];
     renderGame();
@@ -746,8 +762,9 @@ async function shoot() {
   }
 
   if (!sendSocket({ type: "shot", angle: action.angle, power: action.power, calledPocket })) return;
+  cueBallAudio.playCue(power);
   gameMessage(t("shotSent"));
-  await animateFrames(predicted.frames);
+  await animateFrames(predicted.frames, predicted.events);
   if (pendingAuthoritative) {
     gameState = pendingAuthoritative.state;
     const finalGame = pendingAuthoritative;
