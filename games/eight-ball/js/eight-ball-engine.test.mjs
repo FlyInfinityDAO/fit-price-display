@@ -33,14 +33,16 @@ test("cue ball placement rejects rails, pockets and occupied spots", () => {
 test("shot simulation is deterministic and rejects malformed shots", () => {
   const state = createRackState();
   assert.equal(simulateShot(state, { angle: 0, power: 2 }).ok, false);
-  const first = simulateShot(state, { angle: 0, power: 0.8 });
-  const second = simulateShot(state, { angle: 0, power: 0.8 });
+  const first = simulateShot(state, { angle: 0, power: 0.8 }, { captureFrames: true });
+  const second = simulateShot(state, { angle: 0, power: 0.8 }, { captureFrames: true });
   assert.equal(first.ok, true);
   assert.deepEqual(first.state.balls, second.state.balls);
   assert.ok(first.ticks > 0 && first.ticks <= 600);
   assert.notEqual(first.firstContact, null, "A strong break must contact the rack.");
   assert.equal(isSettled(first.state), true, "The shot must complete only after the balls settle.");
   assert.ok(Array.isArray(first.potted));
+  assert.ok(Array.isArray(first.events));
+  assert.ok(first.events.some(event => event.type === "ball"), "The break should capture ball-contact audio events.");
 });
 
 test("a legal open-table shot assigns solids or stripes to the shooter", () => {
