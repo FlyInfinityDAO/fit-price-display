@@ -4,7 +4,7 @@
 "use strict";
 
 const CACHE_PREFIX = "fly-infinity-pwa-";
-const CACHE_VERSION = "v25";
+const CACHE_VERSION = "v26";
 const SHELL_CACHE = CACHE_PREFIX + CACHE_VERSION;
 const SCOPE_URL = self.registration.scope;
 const PRECACHE_URLS = [
@@ -69,6 +69,7 @@ const PRECACHE_URLS = [
   "./games/ludo/js/ludo.js",
   "./games/ludo/package.json",
   "./games/shared-language-menu.js",
+  "./games/shared-cue-ball-audio.js",
   "./games/shared-neon-ambient.js",
   "./games/snakes-and-ladders/css/snakes.css",
   "./games/snakes-and-ladders/index.html",
