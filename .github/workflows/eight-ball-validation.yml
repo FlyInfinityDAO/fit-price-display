@@ -52,6 +52,7 @@ jobs:
           import fs from "node:fs";
           const hub = fs.readFileSync("games/index.html", "utf8");
           const sw = fs.readFileSync("sw.js", "utf8");
+          const eightBallCss = fs.readFileSync("games/eight-ball/css/eight-ball.css", "utf8");
           const cards = [...hub.matchAll(/<article class="game-card">/g)].length;
           if (cards !== 6) throw new Error("Expected six game cards, found " + cards);
           for (const language of ["en", "fa", "ar", "tr", "ru", "zh", "es", "pt"]) {
@@ -68,7 +69,12 @@ jobs:
           ]) {
             if (!sw.includes(asset)) throw new Error("Eight Ball PWA precache missing " + asset);
           }
-          if (!/CACHE_VERSION = "v23"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
+          if (!/CACHE_VERSION = "v24"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
+          const tableShellRule = eightBallCss.match(/\\.pool-table-shell\\{([^}]*)\\}/)?.[1] || "";
+          if (!/position:relative/.test(tableShellRule) || !/z-index:1/.test(tableShellRule) ||
+              !/isolation:isolate/.test(tableShellRule)) {
+            throw new Error("Eight Ball table must remain above the shared ambient animation layer.");
+          }
           const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
           if (!manifest.shortcuts?.some(item => item.url === "/games/eight-ball/")) {
             throw new Error("Eight Ball PWA shortcut is missing.");
