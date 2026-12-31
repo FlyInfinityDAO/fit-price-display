@@ -67,7 +67,6 @@ const PRECACHE_URLS = [
   "./games/daily-leagues/daily-leagues.js",
   "./games/daily-leagues/config.mjs",
   "./games/daily-leagues/contract-abi.js",
-  "./games/daily-leagues/daily-leagues.test.mjs",
   "./games/daily-leagues/hub-card.js",
   "./games/daily-leagues/hub-card.css",
   "./games/shared-daily-league-link.js",
