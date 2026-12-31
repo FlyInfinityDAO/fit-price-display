@@ -55,7 +55,10 @@
       if (topbar && hero) hero.before(card);
       else if (topbar) topbar.after(card);
     }
-    const selectedLanguage = language();\n    const [title, description, action] = copy[selectedLanguage];\n    const noticeNode = document.querySelector(".hub-notice [data-i=\\"notice\\"]");\n    if (noticeNode) noticeNode.textContent = notice[selectedLanguage] || notice.en;
+    const selectedLanguage = language();
+    const [title, description, action] = copy[selectedLanguage];
+    const noticeNode = document.querySelector('.hub-notice [data-i="notice"]');
+    if (noticeNode) noticeNode.textContent = notice[selectedLanguage] || notice.en;
     card.querySelector(".daily-leagues-hub-title").textContent = title;
     card.querySelector(".daily-leagues-hub-description").textContent = description;
     card.querySelector(".daily-leagues-hub-action span").textContent = action;
