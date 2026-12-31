@@ -274,7 +274,7 @@ export function applyShotOutcome(sourceState,shot,shooterIndex,nominatedColor="b
     const penalty=foulPenalty(sourceState,shot,nextOn,nominatedColor,potted);
     next.scores[opponent]+=penalty;
     for(const ball of colorPots)respotColor(next,ball.color);
-    if(nextOn==="red"&&redPots.length>0)next.nextOn="color";
+    if(nextOn==="red"&&redPots.length>0&&redsRemaining(next)===0)next.nextOn="color";
     else next.nextOn=nextOn;
     const cue=next.balls.find(ball=>ball.id==="cue");
     next.ballInHand=!!shot.cueScratch;
