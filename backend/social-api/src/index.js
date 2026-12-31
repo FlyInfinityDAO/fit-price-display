@@ -13,7 +13,7 @@ import {
 } from './validation.js';
 import { routeOwnerProfile } from './owner-profile.js';
 
-const DEFAULT_ORIGIN = 'https://flyinfinitydao.github.io';
+const DEFAULT_ORIGIN = 'https://flyinfinityverse.github.io';
 const CHAIN_ID = 56;
 const PASSWORD_ITERATIONS = 100000;
 const now = () => Math.floor(Date.now() / 1000);

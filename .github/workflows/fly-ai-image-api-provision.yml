@@ -28,7 +28,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       IMAGE_D1_NAME: fly-ai-image-db
       IMAGE_WORKER_URL: https://fly-ai-image-api.flyinfinityplatform.workers.dev
-      APP_ORIGIN: https://flyinfinitydao.github.io
+      APP_ORIGIN: https://flyinfinityverse.github.io
     steps:
       - uses: actions/checkout@v4
         with:

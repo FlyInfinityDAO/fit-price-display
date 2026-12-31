@@ -147,13 +147,13 @@ jobs:
           jq -e '.ok == true and .service == "Fly Infinity Social API"' /tmp/social-health.json >/dev/null
           preflight="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
             --request OPTIONS \
-            --header "Origin: https://flyinfinitydao.github.io" \
+            --header "Origin: https://flyinfinityverse.github.io" \
             --header "Access-Control-Request-Method: POST" \
             --header "Access-Control-Request-Headers: content-type,authorization" \
             "$SOCIAL_WORKER_URL/api/auth/challenge")"
           test "$preflight" = "204"
           invalid="$(curl --silent --show-error --output /tmp/social-invalid.json --write-out '%{http_code}' \
-            --header "Origin: https://flyinfinitydao.github.io" \
+            --header "Origin: https://flyinfinityverse.github.io" \
             --header "Content-Type: application/json" \
             --data '{"address":"not-a-wallet"}' "$SOCIAL_WORKER_URL/api/auth/challenge")"
           test "$invalid" = "400"
@@ -162,7 +162,7 @@ jobs:
           # Regression check: a syntactically valid Bearer header with an unknown token
           # must reach session lookup and return "session expired", not "sign in" (missing header).
           auth_probe_status="$(curl --silent --show-error --output /tmp/owner-profile-auth-probe.json --write-out '%{http_code}' \
-            --header "Origin: https://flyinfinitydao.github.io" \
+            --header "Origin: https://flyinfinityverse.github.io" \
             --header "Authorization: Bearer owner-profile-regression-invalid-token" \
             "$SOCIAL_WORKER_URL/api/owner-profile/me")"
           test "$auth_probe_status" = "401"

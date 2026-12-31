@@ -82,9 +82,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 
-private const val SITE_ROOT = "https://flyinfinitydao.github.io/fit-price-display/"
-private const val SITE_HOST = "flyinfinitydao.github.io"
-private const val SITE_PATH = "/fit-price-display"
+private const val SITE_ROOT = "https://flyinfinityverse.github.io/"
+private const val SITE_HOST = "flyinfinityverse.github.io"
+private const val SITE_PATH = ""
 
 private val FlyGold = Color(0xFFD4AF37)
 private val FlyTeal = Color(0xFF00C896)
@@ -111,12 +111,8 @@ private enum class AppDestination(val label: String, val path: String) {
     FlyAI("Fly AI", "fly-ai/")
 }
 
-private fun isFlyInfinityUrl(uri: Uri): Boolean {
-    val path = uri.path.orEmpty()
-    return uri.scheme == "https" &&
-        uri.host == SITE_HOST &&
-        (path == SITE_PATH || path.startsWith("$SITE_PATH/"))
-}
+private fun isFlyInfinityUrl(uri: Uri): Boolean =
+    uri.scheme == "https" && uri.host == SITE_HOST
 
 private fun hasValidatedInternet(context: Context): Boolean {
     val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
@@ -623,9 +619,9 @@ private class FullSiteCache(private val context: Context) {
     private fun normalizedPath(uri: Uri): String? {
         if (uri.scheme != "https" || uri.host != SITE_HOST) return null
         var path = uri.path.orEmpty()
-        if (path == SITE_PATH || path == "$SITE_PATH/") path = "$SITE_PATH/index.html"
-        if (!path.startsWith("$SITE_PATH/")) return null
-        val relative = path.removePrefix("$SITE_PATH/")
+        if (path.isBlank() || path == "/") path = "/index.html"
+        if (!path.startsWith("/")) return null
+        val relative = path.removePrefix("/")
         return relative.takeIf { it in allowedPaths }
     }
 
@@ -1026,7 +1022,7 @@ private fun FlyInfinityApp(
                             WebViewCompat.addDocumentStartJavaScript(
                                 this,
                                 WEBVIEW_MOTION_COMPATIBILITY_SCRIPT,
-                                setOf("https://flyinfinitydao.github.io")
+                                setOf("https://flyinfinityverse.github.io")
                             )
                             settings.javaScriptEnabled = true
                             settings.domStorageEnabled = true
@@ -1092,9 +1088,9 @@ private fun FlyInfinityApp(
                                                 var css='';
                                                 if(!isGame&&!isFlyAi){
                                                   css +=
-                                                    'html{background-color:#0f0f0f!important;background-image:linear-gradient(rgba(15,15,15,.60),rgba(15,15,15,.60)),url("/fit-price-display/background-desktop.png")!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important}' +
+                                                    'html{background-color:#0f0f0f!important;background-image:linear-gradient(rgba(15,15,15,.60),rgba(15,15,15,.60)),url("/background-desktop.png")!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important}' +
                                                     'body{background:transparent!important}' +
-                                                    '@media(max-width:768px){html{background-image:linear-gradient(rgba(15,15,15,.60),rgba(15,15,15,.60)),url("/fit-price-display/background-mobile.png")!important;background-size:contain!important;background-position:center top!important;background-repeat:repeat-y!important;background-attachment:scroll!important;background-color:#0f0f0f!important}}';
+                                                    '@media(max-width:768px){html{background-image:linear-gradient(rgba(15,15,15,.60),rgba(15,15,15,.60)),url("/background-mobile.png")!important;background-size:contain!important;background-position:center top!important;background-repeat:repeat-y!important;background-attachment:scroll!important;background-color:#0f0f0f!important}}';
                                                 }
                                                 if(isGame){
                                                   css +=

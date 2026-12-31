@@ -76,8 +76,8 @@ test("SVG route artwork aligns inside the grid without covering cell labels",()=
 });
 
 test("redesigned board assets use the final cache version",()=>{
- assert.match(html,/snakes[.]css[?]v=fly-snakes-18/);
- assert.match(html,/snakes[.]js[?]v=fly-snakes-14/);
+ assert.match(html,/snakes[.]css[?]v=fly-snakes-22/);
+ assert.match(html,/snakes[.]js[?]v=fly-snakes-15/);
 });
 
 test("entry rule and vivid piece palette are wired through client and server",()=>{
@@ -111,7 +111,7 @@ test("language popover uses the same fixed mobile menu behavior as Ludo",()=>{
  assert.match(css,/#languageMenu:not\(\.open\)\{display:none!important\}/);
  assert.match(css,/#languageMenu\.open\{[\s\S]*?position:fixed!important/);
  assert.match(css,/\.fi-game-language-select\{[\s\S]*?clip:rect\(0,0,0,0\)!important/);
- assert.match(html,/shared-language-menu\.js\?v=fly-snakes-13/);
+ assert.match(html,/shared-language-menu\.js\?v=fi-nav-i18n-20261122/);
 });
 
 

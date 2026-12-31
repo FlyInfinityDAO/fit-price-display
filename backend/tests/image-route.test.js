@@ -7,20 +7,20 @@ test('production image generation is disabled unless explicitly enabled', async 
     new Request('https://fly-ai-api.example/api/image/generate', {
       method: 'POST',
       headers: {
-        Origin: 'https://flyinfinitydao.github.io',
+        Origin: 'https://flyinfinityverse.github.io',
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({ prompt: 'A premium product photo of a watch' })
     }),
     {
-      APP_ORIGIN: 'https://flyinfinitydao.github.io',
+      APP_ORIGIN: 'https://flyinfinityverse.github.io',
       IMAGE_GENERATION_ENABLED: 'false'
     },
     {}
   );
 
   assert.equal(response.status, 404);
-  assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://flyinfinitydao.github.io');
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://flyinfinityverse.github.io');
   const data = await response.json();
   assert.equal(data.error, 'Not found');
 });
@@ -28,9 +28,9 @@ test('production image generation is disabled unless explicitly enabled', async 
 test('image response quota headers are exposed to the browser', async () => {
   const response = await worker.fetch(
     new Request('https://fly-ai-api.example/api/health', {
-      headers: { Origin: 'https://flyinfinitydao.github.io' }
+      headers: { Origin: 'https://flyinfinityverse.github.io' }
     }),
-    { APP_ORIGIN: 'https://flyinfinitydao.github.io' },
+    { APP_ORIGIN: 'https://flyinfinityverse.github.io' },
     {}
   );
 

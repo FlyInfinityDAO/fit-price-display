@@ -10,7 +10,7 @@ database_id = "64b672c3-cce6-418e-a0d2-da8d8ee3df7f"
 migrations_dir = "social-api/migrations"
 
 [vars]
-APP_ORIGIN = "https://flyinfinitydao.github.io"
+APP_ORIGIN = "https://flyinfinityverse.github.io"
 BSC_RPC_URL = "https://bsc-dataseed.binance.org/"
 NETWORK_ADDRESS = "0x7f1cB4fce7cB3b6C612c4A7Dd123D3865640dC1B"
 CHAIN_ID = "56"

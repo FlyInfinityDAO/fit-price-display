@@ -2,7 +2,7 @@
 
 ## Current architecture
 
-- Frontend source: `fly-ai/` in `FlyInfinityDAO/fit-price-display`.
+- Frontend source: `fly-ai/` in `FlyInfinityVerse/flyinfinityverse.github.io`.
 - Worker source: `backend/`.
 - Worker name: `fly-ai-api`.
 - D1 database: `fly-ai-db`.
@@ -35,7 +35,7 @@ The runtime code also reads these secret/config names:
 - `BSC_RPC_URL` — required for BNB Smart Chain reads.
 - `AI_API_KEY` — provider credential.
 - `AI_MODEL` — model identifier; configure as a Worker variable or secret.
-- Optional variables: `AI_PROVIDER` (defaults to `openai-compatible`), `AI_BASE_URL`, `APP_ORIGIN` (defaults to `https://flyinfinitydao.github.io`), and `DAILY_REQUEST_LIMIT` (defaults to 30).
+- Optional variables: `AI_PROVIDER` (defaults to `openai-compatible`), `AI_BASE_URL`, `APP_ORIGIN` (defaults to `https://flyinfinityverse.github.io`), and `DAILY_REQUEST_LIMIT` (defaults to 30).
 
 Keep credentials only in Cloudflare Worker secrets. Never place them in frontend JavaScript, GitHub files, workflow logs, or this document. Record only names and presence in the infrastructure inventory.
 

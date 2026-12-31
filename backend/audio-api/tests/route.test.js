@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import audioWorker from '../src/index.js';
 
-const origin = 'https://flyinfinitydao.github.io';
+const origin = 'https://flyinfinityverse.github.io';
 function request(path, options = {}) {
   return new Request('https://audio-worker.test' + path, {
     method: options.method || 'POST',

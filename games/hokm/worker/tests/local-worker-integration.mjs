@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Wallet } from "ethers";
 
-const ORIGIN = "https://flyinfinitydao.github.io";
+const ORIGIN = "https://flyinfinityverse.github.io";
 const WORKER_DIR = process.cwd();
 const WRANGLER_BIN = resolve(WORKER_DIR, "node_modules/wrangler/bin/wrangler.js");
 const WAIT_MS = 100;

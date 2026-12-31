@@ -6,10 +6,10 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "fly-infinity-audio-db"
-database_id = "REPLACE_WITH_FLY_INFINITY_AUDIO_D1_ID"
+database_id = "a35633f1-30fb-40e3-baf8-377f0d085201"
 
 [vars]
-APP_ORIGIN = "https://flyinfinitydao.github.io"
+APP_ORIGIN = "https://flyinfinityverse.github.io"
 GEMINI_TTS_PROXY_ENABLED = "false"
 GEMINI_TTS_ENABLED = "true"
 CHAIN_ID = "56"

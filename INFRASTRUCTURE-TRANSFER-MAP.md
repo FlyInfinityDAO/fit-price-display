@@ -1,13 +1,13 @@
 # Fly Infinity — Infrastructure & Transfer Readiness Map
 
-Last audited: 2026-11-09
-Source of truth: `FlyInfinityDAO/fit-price-display`, branch `main`, repository configuration, and a read-only Cloudflare dashboard inspection.
+Last audited: 2026-12-31
+Source of truth: `FlyInfinityVerse/flyinfinityverse.github.io`, branch `main`, repository configuration, and the live Cloudflare settings inspected for the 2026-12-31 GitHub Pages root-domain cutover.
 
 ## Non-negotiable repository policy
 
-- Development and integration happen only in `FlyInfinityDAO/fit-price-display`.
-- `FlyInfinityDAO/FlyInfinityDAO.github.io` is the final repository and must remain untouched until an explicit future transfer instruction.
-- No transfer is currently planned. A delay of days or longer after project completion does not change this rule.
+- Development and integration happen only in `FlyInfinityVerse/flyinfinityverse.github.io`.
+- `FlyInfinityVerse/flyinfinityverse.github.io` is the canonical Organization-owned GitHub Pages repository and serves `https://flyinfinityverse.github.io/`. `FlyInfinityDAO/FlyInfinityDAO.github.io` remains a separate repository and was not changed.
+- The repository was transferred to `FlyInfinityVerse` and renamed `flyinfinityverse.github.io` on 2026-12-31. This site-domain cutover does not constitute a Cloudflare account, D1 database, or Durable Object migration.
 - A repository transfer is not a Cloudflare migration. Workers, D1 databases, Durable Objects, bindings, secrets, variables, routes, custom domains, cron triggers, and deployment settings must be inventoried and deliberately reconciled.
 - Do not create a replacement database when an existing production database ID is already configured.
 - Do not run production deployment workflows during routine validation. Production deploys require a deliberate manual dispatch and explicit confirmation.
@@ -51,7 +51,7 @@ Chess and Backgammon intentionally share one Worker and one D1, but use separate
 
 | Project | Role/status | Repository connection |
 |---|---|---|
-| `fly-chess-arena` | Legacy/preview Pages resource; preserve pending architecture review | `FlyInfinityDAO/fit-price-display` was shown in the initial resource listing |
+| `fly-chess-arena` | Legacy/preview Pages resource; preserve pending architecture review | `FlyInfinityVerse/flyinfinityverse.github.io` was shown in the initial resource listing |
 | `fly-hokm-preview` | Independent Hokm preview; preserve | No Git connection observed |
 
 The authoritative integrated game frontend publishing path is the repository GitHub Pages workflow. Cloudflare Pages resources are not to be deleted or promoted by this transfer-readiness task.
@@ -159,7 +159,7 @@ This section records a second read-only dashboard inspection and comparison with
 
 | Project | Live production state | Repository/build state | Transfer implication |
 |---|---|---|---|
-| `fly-chess-arena` | Active production deployment from branch `feature/chess-arena-games`, commit `cc8e246` (observed 2026-11-07) | Connected to `FlyInfinityDAO/fit-price-display`; build command `bash games/chess-arena/build-pages.sh`; output `dist`; production branch is `feature/chess-arena-games` | This is a legacy Pages production path and is not aligned with the current `main`-based GitHub Pages publishing plan. Do not change its branch or deploy from `main` until the replacement/publication path has been verified end-to-end. |
+| `fly-chess-arena` | Active production deployment from branch `feature/chess-arena-games`, commit `cc8e246` (observed 2026-11-07) | Connected to `FlyInfinityVerse/flyinfinityverse.github.io`; build command `bash games/chess-arena/build-pages.sh`; output `dist`; production branch is `feature/chess-arena-games` | This is a legacy Pages production path and is not aligned with the current `main`-based GitHub Pages publishing plan. Do not change its branch or deploy from `main` until the replacement/publication path has been verified end-to-end. |
 | `fly-hokm-preview` | No production deployment observed; preview deployment history exists | No Git repository connection or build configuration displayed; subdomain `fly-hokm-preview.pages.dev` | Preserve as a legacy preview. Do not promote or delete. |
 
 The Cloudflare Pages project subdomain `fly-hokm-preview.pages.dev` differs from the Hokm Worker CORS allowlist entry `https://hokm-preview.fly-hokm-preview.pages.dev`. Verify whether the latter is an intentional custom hostname/alias before any CORS or DNS change.
@@ -168,8 +168,8 @@ The Cloudflare Pages project subdomain `fly-hokm-preview.pages.dev` differs from
 
 | Worker | Live binding/domain observations | Git/deployment observations |
 |---|---|---|
-| `fly-ai-api` | `workers.dev` subdomain only; D1 binding `DB → fly-ai-db`; no DO or Service bindings observed | Git repository `FlyInfinityDAO/fit-price-display` shown |
-| `fly-chess-arena-api` | `workers.dev` subdomain; D1 binding `DB → fly-chess-arena-db`; DO bindings `CHESS_ROOMS` and `BACKGAMMON_ROOMS` | Git repository `FlyInfinityDAO/fit-price-display` shown |
+| `fly-ai-api` | `workers.dev` subdomain only; D1 binding `DB → fly-ai-db`; no DO or Service bindings observed | Git repository `FlyInfinityVerse/flyinfinityverse.github.io` shown |
+| `fly-chess-arena-api` | `workers.dev` subdomain; D1 binding `DB → fly-chess-arena-db`; DO bindings `CHESS_ROOMS` and `BACKGAMMON_ROOMS` | Git repository `FlyInfinityVerse/flyinfinityverse.github.io` shown |
 | `fly-hokm-api` | Latest observed version `9d784e27` Ready; `workers.dev` subdomain only; D1 binding to `fly-hokm-db`; DO binding `HOKM_ROOMS` → dashboard class label `fly-hokm-api_HokmRoom` | Git integration not connected; recent versions shown as manually deployed by API token. Checked-in Wrangler class is `HokmRoom`; do not rename it based on the dashboard's display label. |
 
 No custom Worker routes/domains were observed for these three Workers; they use their `workers.dev` hostnames. Secret values were not opened or recorded.

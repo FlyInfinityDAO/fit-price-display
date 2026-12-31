@@ -4,13 +4,14 @@ compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-FRONTEND_ORIGIN = "https://flyinfinitydao.github.io"
+FRONTEND_ORIGIN = "https://flyinfinityverse.github.io"
+FRONTEND_ORIGINS = "https://flyinfinityverse.github.io,https://flyinfinitydao.github.io"
 BSC_RPC_URL = "https://bsc-dataseed.binance.org/"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "fly-snakes-and-ladders-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "9a96e80d-cd4a-4f8f-af0e-310e1a49a869"
 migrations_dir = "migrations"
 
 [[durable_objects.bindings]]

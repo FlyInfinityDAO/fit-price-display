@@ -94,7 +94,7 @@ async function createChallenge(request, env) {
   const nonce = crypto.randomUUID().replace(/-/g, '');
   const expiresAt = timestamp + PROOF_TTL;
   const message = buildOwnerProfileChallengeMessage({
-    origin: env.APP_ORIGIN || 'https://flyinfinitydao.github.io',
+    origin: env.APP_ORIGIN || 'https://flyinfinityverse.github.io',
     address,
     nonce,
     issuedAt: new Date(timestamp * 1000).toISOString(),

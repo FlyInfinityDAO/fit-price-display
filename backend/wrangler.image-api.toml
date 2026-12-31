@@ -6,10 +6,10 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "fly-ai-image-db"
-database_id = "REPLACE_WITH_FLY_AI_IMAGE_D1_ID"
+database_id = "e7df897e-4a2e-4ce1-a31d-eb3498f0dff4"
 
 [vars]
-APP_ORIGIN = "https://flyinfinitydao.github.io"
+APP_ORIGIN = "https://flyinfinityverse.github.io"
 CHAIN_ID = "56"
 BSC_RPC_URL = "https://bsc-dataseed.binance.org/"
 FIT_TOKEN_ADDRESS = "0xBebe4ea7aA4037CeF5D0bc25a10f9dcA16120Dfa"
