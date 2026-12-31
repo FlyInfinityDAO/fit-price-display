@@ -5,6 +5,7 @@ import {
 
 const TEXT = {
   en: {
+    pageTitle:"Daily Leagues", pageSubtitle:"Every day, two confirmed winners with USDT prizes up to $300.", testnetChip:"BNB Smart Chain Testnet · chain ID 97", utcChip:"UTC schedule · on-chain registration", actionsEyebrow:"ON-CHAIN PLAYER ACTIONS", actionsHeading:"League participation", scheduleHeading:"Seven games. One contract.", resultHeading:"Official result authority", importantHeading:"Important", earnedLabel:"Earned prizes", claimedLabel:"Claimed prizes", leaguesJoinedLabel:"Leagues joined", firstPlacesLabel:"First places", secondPlacesLabel:"Second places", footerCopy:"Daily schedule and player actions are read from the Fly Infinity Game contract. Official outcomes require server-side validation.",
     connect:"Connect wallet", connected:"Connected", connecting:"Connecting…",
     refresh:"Refresh on-chain data", register:"Register for today", start:"Start today's league",
     finalize:"Finalize random selection", sync:"Sync prize funding", claim:"Claim prize",
@@ -42,6 +43,7 @@ const TEXT = {
     weekday:["","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
   },
   fa: {
+    pageTitle:"لیگ‌های روزانه", pageSubtitle:"هر روز دو برنده قطعی با پاداش تتر تا سقف 300$", testnetChip:"شبکه آزمایشی BNB Smart Chain · شناسه ۹۷", utcChip:"برنامه بر اساس UTC · ثبت‌نام آن‌چین", actionsEyebrow:"عملیات بازیکنان روی زنجیره", actionsHeading:"شرکت در لیگ", scheduleHeading:"هفت بازی، یک قرارداد", resultHeading:"مرجع نتیجه رسمی", importantHeading:"نکته مهم", earnedLabel:"کل جوایز کسب‌شده", claimedLabel:"جوایز دریافت‌شده", leaguesJoinedLabel:"تعداد لیگ‌های شرکت‌کرده", firstPlacesLabel:"مقام‌های اول", secondPlacesLabel:"مقام‌های دوم", footerCopy:"برنامه روزانه و عملیات بازیکنان از قرارداد Fly Infinity Game خوانده می‌شود. نتایج رسمی باید در سرویس سمت سرور اعتبارسنجی شوند.",
     connect:"اتصال کیف پول", connected:"متصل شد", connecting:"در حال اتصال…",
     refresh:"به‌روزرسانی اطلاعات آن‌چین", register:"ثبت‌نام در لیگ امروز", start:"شروع لیگ امروز",
     finalize:"نهایی‌کردن انتخاب تصادفی", sync:"همگام‌سازی ذخیره جوایز", claim:"دریافت جایزه",
@@ -80,6 +82,7 @@ const TEXT = {
     weekday:["","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه","شنبه","یکشنبه"]
   },
   ar: {
+    pageTitle:"الدوريات اليومية", pageSubtitle:"كل يوم فائزان مؤكّدان مع جوائز USDT تصل إلى 300 دولار.", testnetChip:"شبكة BNB التجريبية · رقم الشبكة 97", utcChip:"الجدول بتوقيت UTC · تسجيل على السلسلة", actionsEyebrow:"عمليات اللاعبين على السلسلة", actionsHeading:"المشاركة في الدوري", scheduleHeading:"سبع ألعاب، عقد واحد", resultHeading:"جهة اعتماد النتائج الرسمية", importantHeading:"مهم", earnedLabel:"إجمالي الجوائز المكتسبة", claimedLabel:"الجوائز المستلمة", leaguesJoinedLabel:"الدوريات المنضم إليها", firstPlacesLabel:"المراكز الأولى", secondPlacesLabel:"المراكز الثانية", footerCopy:"يُقرأ الجدول اليومي وإجراءات اللاعبين من عقد Fly Infinity Game. يجب التحقق من النتائج الرسمية على الخادم.",
     connect:"ربط المحفظة", connected:"متصل", connecting:"جارٍ الاتصال…", refresh:"تحديث بيانات السلسلة",
     register:"التسجيل في دوري اليوم", start:"بدء دوري اليوم", finalize:"تأكيد الاختيار العشوائي",
     sync:"مزامنة رصيد الجوائز", claim:"استلام الجائزة", disconnected:"المحفظة غير متصلة",
@@ -114,6 +117,7 @@ const TEXT = {
     weekday:["","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
   },
   tr: {
+    pageTitle:"Günlük Ligler", pageSubtitle:"Her gün, 300$'a kadar USDT ödülüyle iki kesin kazanan.", testnetChip:"BNB Smart Chain Testnet · zincir kimliği 97", utcChip:"UTC programı · zincir üstü kayıt", actionsEyebrow:"ZİNCİR ÜSTÜ OYUNCU İŞLEMLERİ", actionsHeading:"Lige katılım", scheduleHeading:"Yedi oyun. Tek sözleşme.", resultHeading:"Resmî sonuç yetkilisi", importantHeading:"Önemli", earnedLabel:"Kazanılan ödüller", claimedLabel:"Alınan ödüller", leaguesJoinedLabel:"Katılınan ligler", firstPlacesLabel:"Birincilikler", secondPlacesLabel:"İkincilikler", footerCopy:"Günlük program ve oyuncu işlemleri Fly Infinity Game sözleşmesinden okunur. Resmî sonuçlar sunucu tarafında doğrulanmalıdır.",
     connect:"Cüzdanı bağla", connected:"Bağlandı", connecting:"Bağlanıyor…", refresh:"Zincir verilerini yenile",
     register:"Bugünkü lige kaydol", start:"Bugünün ligini başlat", finalize:"Rastgele seçimi tamamla",
     sync:"Ödül rezervini eşitle", claim:"Ödülü al", disconnected:"Cüzdan bağlı değil",
@@ -148,6 +152,7 @@ const TEXT = {
     weekday:["","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"]
   },
   ru: {
+    pageTitle:"Ежедневные лиги", pageSubtitle:"Каждый день — два подтверждённых победителя с призами USDT до 300 $.", testnetChip:"BNB Smart Chain Testnet · сеть 97", utcChip:"Расписание UTC · регистрация в блокчейне", actionsEyebrow:"ДЕЙСТВИЯ ИГРОКА В БЛОКЧЕЙНЕ", actionsHeading:"Участие в лиге", scheduleHeading:"Семь игр. Один контракт.", resultHeading:"Официальный подписант результата", importantHeading:"Важно", earnedLabel:"Всего призов заработано", claimedLabel:"Призы получены", leaguesJoinedLabel:"Лиг пройдено", firstPlacesLabel:"Первые места", secondPlacesLabel:"Вторые места", footerCopy:"Расписание и действия игроков читаются из контракта Fly Infinity Game. Официальные результаты должны проверяться на сервере.",
     connect:"Подключить кошелёк", connected:"Подключено", connecting:"Подключение…", refresh:"Обновить данные сети",
     register:"Зарегистрироваться в лиге", start:"Начать сегодняшнюю лигу", finalize:"Завершить случайный отбор",
     sync:"Синхронизировать резерв", claim:"Получить приз", disconnected:"Кошелёк не подключён",
@@ -183,6 +188,7 @@ const TEXT = {
     weekday:["","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"]
   },
   zh: {
+    pageTitle:"每日联赛", pageSubtitle:"每天两位确定获奖者，USDT 奖励最高 300 美元。", testnetChip:"BNB Smart Chain 测试网 · 链 ID 97", utcChip:"UTC 赛程 · 链上报名", actionsEyebrow:"链上玩家操作", actionsHeading:"参加联赛", scheduleHeading:"七款游戏，一个合约", resultHeading:"官方结果签名方", importantHeading:"重要提示", earnedLabel:"累计获得奖励", claimedLabel:"已领取奖励", leaguesJoinedLabel:"参加联赛数", firstPlacesLabel:"第一名次数", secondPlacesLabel:"第二名次数", footerCopy:"每日赛程和玩家操作从 Fly Infinity Game 合约读取。官方赛果必须由服务器验证。",
     connect:"连接钱包", connected:"已连接", connecting:"正在连接…", refresh:"刷新链上数据",
     register:"报名今日联赛", start:"开始今日联赛", finalize:"完成随机选人",
     sync:"同步奖池资金", claim:"领取奖励", disconnected:"钱包未连接",
@@ -217,6 +223,7 @@ const TEXT = {
     weekday:["","星期一","星期二","星期三","星期四","星期五","星期六","星期日"]
   },
   es: {
+    pageTitle:"Ligas diarias", pageSubtitle:"Cada día, dos ganadores confirmados con premios USDT de hasta 300 $.", testnetChip:"BNB Smart Chain Testnet · cadena 97", utcChip:"Horario UTC · registro on-chain", actionsEyebrow:"ACCIONES DEL JUGADOR ON-CHAIN", actionsHeading:"Participación en la liga", scheduleHeading:"Siete juegos. Un contrato.", resultHeading:"Autoridad del resultado oficial", importantHeading:"Importante", earnedLabel:"Premios obtenidos", claimedLabel:"Premios reclamados", leaguesJoinedLabel:"Ligas disputadas", firstPlacesLabel:"Primeros puestos", secondPlacesLabel:"Segundos puestos", footerCopy:"El calendario diario y las acciones del jugador se leen del contrato Fly Infinity Game. Los resultados oficiales deben validarse en el servidor.",
     connect:"Conectar cartera", connected:"Conectada", connecting:"Conectando…", refresh:"Actualizar datos on-chain",
     register:"Inscribirse en la liga de hoy", start:"Iniciar la liga de hoy", finalize:"Finalizar selección aleatoria",
     sync:"Sincronizar reserva de premios", claim:"Reclamar premio", disconnected:"Cartera no conectada",
@@ -251,6 +258,7 @@ const TEXT = {
     weekday:["","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"]
   },
   pt: {
+    pageTitle:"Ligas diárias", pageSubtitle:"Todos os dias, dois vencedores confirmados com prémios USDT até 300 $.", testnetChip:"BNB Smart Chain Testnet · cadeia 97", utcChip:"Calendário UTC · inscrição on-chain", actionsEyebrow:"AÇÕES DO JOGADOR ON-CHAIN", actionsHeading:"Participação na liga", scheduleHeading:"Sete jogos. Um contrato.", resultHeading:"Autoridade do resultado oficial", importantHeading:"Importante", earnedLabel:"Prémios ganhos", claimedLabel:"Prémios reclamados", leaguesJoinedLabel:"Ligas disputadas", firstPlacesLabel:"Primeiros lugares", secondPlacesLabel:"Segundos lugares", footerCopy:"O calendário diário e as ações dos jogadores são lidos do contrato Fly Infinity Game. Os resultados oficiais devem ser validados no servidor.",
     connect:"Conectar carteira", connected:"Conectada", connecting:"Conectando…", refresh:"Atualizar dados on-chain",
     register:"Inscrever-se na liga de hoje", start:"Iniciar a liga de hoje", finalize:"Finalizar seleção aleatória",
     sync:"Sincronizar reserva de prémios", claim:"Reivindicar prémio", disconnected:"Carteira não conectada",
