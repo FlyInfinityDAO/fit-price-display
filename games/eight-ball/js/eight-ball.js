@@ -2,12 +2,14 @@ import {
   createRackState, simulateShot, applyShotOutcome, placeCueBall,
   canPlaceCueBall, ballColor, ballsRemaining, TABLE
 } from "./eight-ball-engine.js";
+import { displayPointToTable, getCanvasDimensions } from "./eight-ball-view.js";
 
 const API = "https://fly-eight-ball-api.flyinfinityplatform.workers.dev";
 const BSC_CHAIN_ID = 56;
 const $ = id => document.getElementById(id);
 const canvas = $("poolTable");
 const ctx = canvas.getContext("2d");
+const portraitQuery = window.matchMedia("(max-width: 600px)");
 let activeProvider = null;
 let sessionToken = "";
 let currentWallet = "";
@@ -35,7 +37,7 @@ const messages = {
     waitingOpponent:"Your table is ready. Share the room code and wait for your opponent.",velvetTable:"GREEN VELVET TABLE",
     tapAim:"Tap the table to aim",dragAim:"Use the power control to shoot",currentTurn:"CURRENT TURN",shotPower:"SHOT POWER",
     calledPocket:"CALLED POCKET (8-BALL)",topLeft:"Top left",topMiddle:"Top middle",topRight:"Top right",
-    bottomLeft:"Bottom left",bottomMiddle:"Bottom middle",bottomRight:"Bottom right",
+    bottomLeft:"Bottom left",bottomMiddle:"Bottom middle",bottomRight:"Bottom right",middleLeft:"Middle left",middleRight:"Middle right",,
     shoot:"Shoot",placeCue:"Place cue ball",aimAndShoot:"Choose your aim, set power and shoot.",
     rulesNote:"Foul = ball in hand. Clear your group, then pocket the 8-ball in the called pocket to win.",
     yourRecord:"Your online record",wins:"WINS",losses:"LOSSES",matches:"MATCHES",
@@ -76,7 +78,7 @@ const messages = {
     waitingOpponent:"میز آماده است. کد را برای حریفت بفرست و منتظر بمان.",velvetTable:"میز سبز مخملی",
     tapAim:"برای نشانه‌گیری روی میز ضربه بزن",dragAim:"قدرت ضربه را تنظیم کن",currentTurn:"نوبت فعلی",shotPower:"قدرت ضربه",
     calledPocket:"پاکت اعلام‌شده برای توپ ۸",topLeft:"بالا چپ",topMiddle:"بالا وسط",topRight:"بالا راست",
-    bottomLeft:"پایین چپ",bottomMiddle:"پایین وسط",bottomRight:"پایین راست",
+    bottomLeft:"پایین چپ",bottomMiddle:"پایین وسط",bottomRight:"پایین راست",middleLeft:"وسط چپ",middleRight:"وسط راست",,
     shoot:"ضربه",placeCue:"قرار دادن توپ سفید",aimAndShoot:"نشانه بگیر، قدرت را تنظیم کن و ضربه بزن.",
     rulesNote:"خطا باعث توپ در دست می‌شود. ابتدا توپ‌های گروه خودت را وارد پاکت کن و سپس توپ ۸ را در پاکت اعلام‌شده بینداز.",
     yourRecord:"آمار آنلاین تو",wins:"برد",losses:"باخت",matches:"مسابقه",
@@ -117,7 +119,7 @@ const messages = {
     waitingOpponent:"الطاولة جاهزة. شارك الرمز وانتظر خصمك.",velvetTable:"طاولة مخملية خضراء",
     tapAim:"اضغط على الطاولة للتصويب",dragAim:"استخدم التحكم بالقوة للتسديد",currentTurn:"الدور الحالي",shotPower:"قوة التسديدة",
     calledPocket:"الجيب المعلن للكرة 8",topLeft:"أعلى اليسار",topMiddle:"أعلى الوسط",topRight:"أعلى اليمين",
-    bottomLeft:"أسفل اليسار",bottomMiddle:"أسفل الوسط",bottomRight:"أسفل اليمين",shoot:"سدد",
+    bottomLeft:"أسفل اليسار",bottomMiddle:"أسفل الوسط",bottomRight:"أسفل اليمين",middleLeft:"المنتصف الأيسر",middleRight:"المنتصف الأيمن",,shoot:"سدد",
     placeCue:"ضع الكرة البيضاء",aimAndShoot:"حدد اتجاهك واضبط القوة ثم سدد.",
     rulesNote:"الخطأ يمنح الخصم الكرة باليد. أدخل مجموعتك أولاً ثم الكرة 8 في الجيب المعلن للفوز.",
     yourRecord:"سجلك عبر الإنترنت",wins:"فوز",losses:"خسائر",matches:"مباريات",footer:"لعب مجاني · بلا رسوم دخول · بلا تحويل رموز · بلا مكافآت مالية",
@@ -154,7 +156,7 @@ const messages = {
     waitingOpponent:"Masan hazır. Kodu paylaş ve rakibini bekle.",velvetTable:"YEŞİL KADİFE MASA",
     tapAim:"Nişan almak için masaya dokun",dragAim:"Atış gücünü ayarla",currentTurn:"SIRA",shotPower:"ATIŞ GÜCÜ",
     calledPocket:"8 TOP İÇİN SEÇİLEN CEP",topLeft:"Sol üst",topMiddle:"Üst orta",topRight:"Sağ üst",
-    bottomLeft:"Sol alt",bottomMiddle:"Alt orta",bottomRight:"Sağ alt",shoot:"Vur",placeCue:"Beyaz topu yerleştir",
+    bottomLeft:"Sol alt",bottomMiddle:"Alt orta",bottomRight:"Sağ alt",middleLeft:"Orta sol",middleRight:"Orta sağ",,shoot:"Vur",placeCue:"Beyaz topu yerleştir",
     aimAndShoot:"Nişan al, gücü ayarla ve vur.",rulesNote:"Faul = beyaz top elde. Grubunu temizle, ardından 8 numarayı seçilen cebe sok.",
     yourRecord:"Çevrim içi kaydın",wins:"GALİBİYET",losses:"MAĞLUBİYET",matches:"MAÇ",
     footer:"Ücretsiz · Giriş ücreti yok · Token transferi yok · Finansal ödül yok",
@@ -190,7 +192,7 @@ const messages = {
     waitingOpponent:"Стол готов. Поделитесь кодом и дождитесь соперника.",velvetTable:"ЗЕЛЁНЫЙ БАРХАТНЫЙ СТОЛ",
     tapAim:"Нажмите на стол, чтобы прицелиться",dragAim:"Настройте силу удара",currentTurn:"ХОД",shotPower:"СИЛА УДАРА",
     calledPocket:"ЛУЗА ДЛЯ ВОСЬМЁРКИ",topLeft:"Верхняя левая",topMiddle:"Верхняя средняя",topRight:"Верхняя правая",
-    bottomLeft:"Нижняя левая",bottomMiddle:"Нижняя средняя",bottomRight:"Нижняя правая",shoot:"Удар",
+    bottomLeft:"Нижняя левая",bottomMiddle:"Нижняя средняя",bottomRight:"Нижняя правая",middleLeft:"Середина слева",middleRight:"Середина справа",,shoot:"Удар",
     placeCue:"Поставить биток",aimAndShoot:"Выберите направление, силу и нанесите удар.",
     rulesNote:"Фол — биток в руке. Забейте свою группу, затем восьмёрку в указанную лузу.",
     yourRecord:"Ваша онлайн-статистика",wins:"ПОБЕДЫ",losses:"ПОРАЖЕНИЯ",matches:"МАТЧИ",
@@ -228,7 +230,7 @@ const messages = {
     waitingOpponent:"球桌已准备好。分享房间代码并等待对手。",velvetTable:"绿色天鹅绒球桌",
     tapAim:"点击桌面进行瞄准",dragAim:"使用力度控制进行击球",currentTurn:"当前回合",shotPower:"击球力度",
     calledPocket:"八号球指定袋口",topLeft:"左上",topMiddle:"上中",topRight:"右上",
-    bottomLeft:"左下",bottomMiddle:"下中",bottomRight:"右下",shoot:"击球",placeCue:"放置白球",
+    bottomLeft:"左下",bottomMiddle:"下中",bottomRight:"右下",middleLeft:"左侧中袋",middleRight:"右侧中袋",,shoot:"击球",placeCue:"放置白球",
     aimAndShoot:"选择方向、设置力度，然后击球。",rulesNote:"犯规后对手获得自由球。清空自己的球组，再将八号球打入指定袋口获胜。",
     yourRecord:"在线记录",wins:"胜场",losses:"负场",matches:"比赛",
     footer:"免费游戏 · 无入场费 · 无代币转账 · 无现金奖励",connecting:"正在连接…",
@@ -265,7 +267,7 @@ const messages = {
     waitingOpponent:"La mesa está lista. Comparte el código y espera a tu rival.",velvetTable:"MESA DE TERCIOPELO VERDE",
     tapAim:"Toca la mesa para apuntar",dragAim:"Ajusta la potencia del tiro",currentTurn:"TURNO ACTUAL",shotPower:"POTENCIA",
     calledPocket:"TRONERA PARA LA BOLA 8",topLeft:"Arriba izquierda",topMiddle:"Arriba centro",topRight:"Arriba derecha",
-    bottomLeft:"Abajo izquierda",bottomMiddle:"Abajo centro",bottomRight:"Abajo derecha",shoot:"Tirar",placeCue:"Colocar blanca",
+    bottomLeft:"Abajo izquierda",bottomMiddle:"Abajo centro",bottomRight:"Abajo derecha",middleLeft:"Centro izquierda",middleRight:"Centro derecha",,shoot:"Tirar",placeCue:"Colocar blanca",
     aimAndShoot:"Elige la dirección, ajusta la potencia y tira.",rulesNote:"Falta = bola en mano. Limpia tu grupo y mete la bola 8 en la tronera elegida para ganar.",
     yourRecord:"Tu historial en línea",wins:"VICTORIAS",losses:"DERROTAS",matches:"PARTIDAS",
     footer:"Gratis · Sin entrada · Sin transferencias · Sin premios financieros",connecting:"Conectando…",
@@ -302,7 +304,7 @@ const messages = {
     waitingOpponent:"Sua mesa está pronta. Compartilhe o código e aguarde o adversário.",velvetTable:"MESA DE VELUDO VERDE",
     tapAim:"Toque na mesa para mirar",dragAim:"Ajuste a força da tacada",currentTurn:"VEZ ATUAL",shotPower:"FORÇA DA TACADA",
     calledPocket:"CAÇAPA DA BOLA 8",topLeft:"Superior esquerda",topMiddle:"Superior central",topRight:"Superior direita",
-    bottomLeft:"Inferior esquerda",bottomMiddle:"Inferior central",bottomRight:"Inferior direita",shoot:"Tacada",placeCue:"Posicionar branca",
+    bottomLeft:"Inferior esquerda",bottomMiddle:"Inferior central",bottomRight:"Inferior direita",middleLeft:"Meio à esquerda",middleRight:"Meio à direita",,shoot:"Tacada",placeCue:"Posicionar branca",
     aimAndShoot:"Escolha a direção, ajuste a força e faça a tacada.",rulesNote:"Falta = bola na mão. Limpe seu grupo e encaçape a bola 8 na caçapa escolhida para vencer.",
     yourRecord:"Seu histórico online",wins:"VITÓRIAS",losses:"DERROTAS",matches:"PARTIDAS",
     footer:"Grátis · Sem taxa de entrada · Sem transferências · Sem recompensas financeiras",connecting:"Conectando…",
@@ -334,6 +336,16 @@ function t(key, vars = {}) {
   for (const [name, replacement] of Object.entries(vars)) value = value.replace("{" + name + "}", String(replacement));
   return value;
 }
+function updatePocketLabels() {
+  const select = $("calledPocket");
+  if (!select) return;
+  const keys = portraitQuery.matches
+    ? ["topRight", "middleRight", "bottomRight", "topLeft", "middleLeft", "bottomLeft"]
+    : ["topLeft", "topMiddle", "topRight", "bottomLeft", "bottomMiddle", "bottomRight"];
+  Array.from(select.options).forEach((option, index) => {
+    option.textContent = t(keys[index]);
+  });
+}
 function applyLanguage() {
   const language = (() => {
     try { return localStorage.getItem("fit_lang") || localStorage.getItem("fi-game-language") || localStorage.getItem("fi-language") || "en"; }
@@ -350,6 +362,7 @@ function applyLanguage() {
     const key = node.getAttribute("data-i-placeholder");
     if (messages[activeLang][key]) node.placeholder = messages[activeLang][key];
   });
+  updatePocketLabels();
 }
 applyLanguage();
 document.addEventListener("fi:language-change", applyLanguage);
@@ -629,10 +642,9 @@ $("newRackBtn").addEventListener("click", () => {
 
 function mapPoint(event) {
   const bounds = canvas.getBoundingClientRect();
-  return {
-    x: (event.clientX - bounds.left) * (canvas.width / bounds.width),
-    y: (event.clientY - bounds.top) * (canvas.height / bounds.height)
-  };
+  const displayX = (event.clientX - bounds.left) * (canvas.width / bounds.width);
+  const displayY = (event.clientY - bounds.top) * (canvas.height / bounds.height);
+  return displayPointToTable(displayX, displayY, canvas.height > canvas.width);
 }
 canvas.addEventListener("pointermove", event => {
   pointer = mapPoint(event);
@@ -799,9 +811,12 @@ function drawBall(ball) {
   ctx.restore();
 }
 function drawTable() {
-  const width = canvas.width;
-  const height = canvas.height;
-  ctx.clearRect(0, 0, width, height);
+  const portrait = canvas.height > canvas.width;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (portrait) ctx.setTransform(0, 1, -1, 0, 500, 0);
+  const width = 1000;
+  const height = 500;
 
   const wood = ctx.createLinearGradient(0, 0, width, height);
   wood.addColorStop(0, "#84572e");
@@ -931,6 +946,23 @@ function drawTable() {
     ctx.restore();
   }
 }
+function syncCanvasOrientation() {
+  const size = getCanvasDimensions(portraitQuery.matches);
+  if (canvas.width !== size.width || canvas.height !== size.height) {
+    canvas.width = size.width;
+    canvas.height = size.height;
+    pointer = null;
+  }
+  updatePocketLabels();
+  drawTable();
+}
+window.addEventListener("resize", syncCanvasOrientation, { passive: true });
+if (typeof portraitQuery.addEventListener === "function") {
+  portraitQuery.addEventListener("change", syncCanvasOrientation);
+} else {
+  portraitQuery.addListener(syncCanvasOrientation);
+}
+
 function renderGame(serverGame = null) {
   const state = serverGame?.state || gameState;
   if (!state) return;
@@ -963,7 +995,7 @@ function renderGame(serverGame = null) {
   drawTable();
 }
 $("powerValue").textContent = $("powerRange").value + "%";
-drawTable();
+syncCanvasOrientation();
 
 async function loadStats() {
   if (!sessionToken) return;
