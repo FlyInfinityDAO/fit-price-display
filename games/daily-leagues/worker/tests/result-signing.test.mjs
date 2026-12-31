@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {
   normalizedResultPayload,
   recordMatches,
-  constantTimeSecretMatch
+  constantTimeSecretMatch,
+  authorized
 } from "../src/index.js";
 
 const walletOne = "0x1111111111111111111111111111111111111111";
@@ -48,6 +49,8 @@ test("a D1 result row locks all signed fields, not just the league ID", () => {
 });
 
 test("empty or short internal tokens never authorize a request", () => {
-  assert.equal(constantTimeSecretMatch("", ""), true);
+  const request = new Request("https://worker.test/api/results/sign", { headers: { authorization: "Bearer " } });
+  assert.equal(authorized(request, {}), false);
+  assert.equal(authorized(request, { LEAGUE_ENGINE_TOKEN: "a".repeat(32) }), false);
   assert.equal(constantTimeSecretMatch("a".repeat(32), "b".repeat(32)), false);
 });
