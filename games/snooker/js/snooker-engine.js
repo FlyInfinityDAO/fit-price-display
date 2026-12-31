@@ -159,19 +159,16 @@ export function simulateShot(sourceState,action,options={}){
       const railSpeed=Math.hypot(ball.vx,ball.vy);
       let railHit=false;
       if(ball.x<TABLE.minX+BALL_RADIUS){
-        ball.x=TABLE.minX+BALL_RADIUS;ball.vx=Math.abs(ball.vx)*RAIL_RESTITUTION;
+        ball.x=TABLE.minX+BALL_RADIUS;ball.vx=Math.abs(ball.vx)*RAIL_RESTITUTION;railHit=true;
       }else if(ball.x>TABLE.maxX-BALL_RADIUS){
-        ball.x=TABLE.maxX-BALL_RADIUS;ball.vx=-Math.abs(ball.vx)*RAIL_RESTITUTION;
+        ball.x=TABLE.maxX-BALL_RADIUS;ball.vx=-Math.abs(ball.vx)*RAIL_RESTITUTION;railHit=true;
       }
       if(ball.y<TABLE.minY+BALL_RADIUS){
-        ball.y=TABLE.minY+BALL_RADIUS;ball.vy=Math.abs(ball.vy)*RAIL_RESTITUTION;
+        ball.y=TABLE.minY+BALL_RADIUS;ball.vy=Math.abs(ball.vy)*RAIL_RESTITUTION;railHit=true;
       }else if(ball.y>TABLE.maxY-BALL_RADIUS){
-        ball.y=TABLE.maxY-BALL_RADIUS;ball.vy=-Math.abs(ball.vy)*RAIL_RESTITUTION;
+        ball.y=TABLE.maxY-BALL_RADIUS;ball.vy=-Math.abs(ball.vy)*RAIL_RESTITUTION;railHit=true;
       }
-      if(ball.x===TABLE.minX+BALL_RADIUS||ball.x===TABLE.maxX-BALL_RADIUS||
-         ball.y===TABLE.minY+BALL_RADIUS||ball.y===TABLE.maxY-BALL_RADIUS){
-        if(events)events.push({step,type:"rail",strength:Math.min(1,railSpeed/MAX_POWER_SPEED)});
-      }
+      if(railHit&&events)events.push({step,type:"rail",strength:Math.min(1,railSpeed/MAX_POWER_SPEED)});
       ball.vx*=FRICTION;ball.vy*=FRICTION;
       if(Math.hypot(ball.vx,ball.vy)<STOP_SPEED)stopBall(ball);
       if(ball.vx!==0||ball.vy!==0)moving=true;
