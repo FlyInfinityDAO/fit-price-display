@@ -4,7 +4,7 @@ set -euo pipefail
 # Cloudflare Pages build for the standalone Chess Arena site.
 # Run from the repository root; publish only the game frontend and its shared wallet bridge.
 rm -rf dist
-mkdir -p dist/games/hokm/assets/music dist/games/chess-arena/music dist/games/chess-arena/css dist/games/chess-arena/js dist/games/backgammon/music dist/games/backgammon/css dist/games/backgammon/js dist/games/hokm/css dist/games/hokm/js dist/games/hokm/engine dist/games/ludo/css dist/games/ludo/js
+mkdir -p dist/games/hokm/assets/music dist/games/chess-arena/music dist/games/chess-arena/css dist/games/chess-arena/js dist/games/backgammon/music dist/games/backgammon/css dist/games/backgammon/js dist/games/hokm/css dist/games/hokm/js dist/games/hokm/engine dist/games/ludo/css dist/games/ludo/js dist/games/snooker/css dist/games/snooker/js
 
 cp games/chess-arena/index.html dist/games/chess-arena/index.html
 cp games/chess-arena/music/Chess-music.mp3 dist/games/chess-arena/music/Chess-music.mp3
@@ -31,6 +31,11 @@ cp games/ludo/index.html dist/games/ludo/index.html
 cp games/ludo/css/ludo.css dist/games/ludo/css/ludo.css
 cp games/ludo/js/ludo.js dist/games/ludo/js/ludo.js
 cp games/ludo/js/ludo-engine.js dist/games/ludo/js/ludo-engine.js
+
+# Publish Snooker as a standalone local-practice game.
+cp games/snooker/index.html dist/games/snooker/index.html
+cp games/snooker/css/snooker.css dist/games/snooker/css/snooker.css
+cp games/snooker/js/snooker.js games/snooker/js/snooker-engine.js games/snooker/js/snooker-view.js games/snooker/js/snooker-aim.js dist/games/snooker/js/
 
 # Reuse the exact brand assets from the main Fly Infinity website.
 cp logo.png background-desktop.png background-mobile.png pwa-shell.css pwa-offline.js pwa-brand-neon.css dist/
@@ -65,6 +70,12 @@ test -s dist/games/hokm/index.html
 test -s dist/games/hokm/js/hokm.js
 test -s dist/games/ludo/index.html
 test -s dist/games/ludo/js/ludo-engine.js
+test -s dist/games/snooker/index.html
+test -s dist/games/snooker/css/snooker.css
+test -s dist/games/snooker/js/snooker.js
+test -s dist/games/snooker/js/snooker-engine.js
+test -s dist/games/snooker/js/snooker-view.js
+test -s dist/games/snooker/js/snooker-aim.js
 test -s dist/walletconnect-bridge.js
 test -s dist/global-bottom-nav.js
 test -s dist/global-bottom-nav.css
