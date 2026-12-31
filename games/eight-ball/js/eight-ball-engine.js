@@ -322,7 +322,7 @@ export function applyShotOutcome(sourceState, shot, shooterIndex, calledPocket =
     }
     const nonEightPots = (shot.potted || []).filter(item => item.number !== 8);
     const breakFoul = !!shot.cueScratch || shot.firstContact === null ||
-      (nonEightPots.length === 0 && (shot.railHits || []).length < 4);
+      (pottedNumbers.length === 0 && (shot.railHits || []).length < 4);
     state.breakPending = false;
     state.ballInHand = breakFoul;
     if (breakFoul) {
