@@ -39,7 +39,7 @@ const cueBallAudio = createCueBallAudio($("soundToggle"), () => soundLabels[acti
 
 const messages = {
   en: {
-    dashboard:"Games",eyebrow:"FLY INFINITY GAME 06",title:"Eight Ball",subtitle:"A classic pool match. Smooth shots, clean pockets, green velvet.",
+    dashboard:"Dashboard",eyebrow:"FLY INFINITY GAME 06",title:"Eight Ball",subtitle:"A classic pool match. Smooth shots, clean pockets, green velvet.",
     matchFormat:"1 vs 1 · Solids & stripes · Called 8-ball pocket",onlineAccess:"ONLINE PLAYER ACCESS",
     connectTitle:"Connect your wallet to play online",accessText:"Online rooms require BNB Smart Chain and at least 1 FIT. A free signature verifies wallet ownership; no transaction or token transfer is requested.",
     notConnected:"Wallet not connected.",connectBrowser:"Connect browser wallet",connectWallet:"Connect wallet",practiceOffline:"Practice offline",
@@ -80,7 +80,7 @@ const messages = {
     turnWait:"Waiting for opponent…",newRackLocal:"New local rack started.",serviceOffline:"The online pool service is not available yet."
   },
   fa: {
-    dashboard:"بازی‌ها",eyebrow:"بازی شماره ۶ فلای اینفینیتی",title:"ایت‌بال",subtitle:"یک مسابقه کلاسیک بیلیارد روی میز سبز مخملی.",
+    dashboard:"داشبورد",eyebrow:"بازی شماره ۶ فلای اینفینیتی",title:"ایت‌بال",subtitle:"یک مسابقه کلاسیک بیلیارد روی میز سبز مخملی.",
     matchFormat:"دو نفره · توپ‌های ساده و خط‌دار · پاکت اعلام‌شده برای توپ ۸",onlineAccess:"ورود به بازی آنلاین",
     connectTitle:"برای بازی آنلاین کیف پولت را وصل کن",accessText:"برای بازی آنلاین، شبکه BNB Smart Chain و حداقل ۱ FIT لازم است. فقط یک پیام رایگان امضا می‌کنی؛ هیچ تراکنش یا انتقال توکنی انجام نمی‌شود.",
     notConnected:"کیف پول متصل نیست.",connectBrowser:"اتصال کیف پول مرورگر",connectWallet:"اتصال کیف پول",practiceOffline:"تمرین آفلاین",
@@ -121,7 +121,7 @@ const messages = {
     turnWait:"در انتظار حریف…",newRackLocal:"چیدمان جدید محلی آماده شد.",serviceOffline:"سرویس آنلاین ایت‌بال هنوز در دسترس نیست."
   },
   ar: {
-    dashboard:"الألعاب",eyebrow:"لعبة فلاي إنفينيتي 06",title:"كرة الثماني",subtitle:"مباراة بلياردو كلاسيكية على طاولة مخملية خضراء.",
+    dashboard:"لوحة التحكم",eyebrow:"لعبة فلاي إنفينيتي 06",title:"كرة الثماني",subtitle:"مباراة بلياردو كلاسيكية على طاولة مخملية خضراء.",
     matchFormat:"لاعبان · مصمتة ومخططة · جيب معلن للكرة 8",onlineAccess:"دخول اللعب عبر الإنترنت",
     connectTitle:"اربط محفظتك للعب عبر الإنترنت",accessText:"تتطلب الغرف BNB Smart Chain ورصيداً لا يقل عن 1 FIT. التوقيع مجاني ولا توجد معاملة أو عملية تحويل رموز.",
     notConnected:"المحفظة غير متصلة.",connectBrowser:"ربط محفظة المتصفح",connectWallet:"ربط المحفظة",practiceOffline:"تدريب دون اتصال",
@@ -158,7 +158,7 @@ const messages = {
     turnWait:"بانتظار الخصم…",newRackLocal:"بدأت مجموعة محلية جديدة.",serviceOffline:"خدمة اللعب عبر الإنترنت غير متاحة بعد."
   },
   tr: {
-    dashboard:"Oyunlar",eyebrow:"FLY INFINITY OYUN 06",title:"8 Top",subtitle:"Yeşil kadife masada klasik bir bilardo maçı.",
+    dashboard:"Kontrol Paneli",eyebrow:"FLY INFINITY OYUN 06",title:"8 Top",subtitle:"Yeşil kadife masada klasik bir bilardo maçı.",
     matchFormat:"1'e 1 · Düz ve çizgili toplar · 8 numara için cep seçimi",onlineAccess:"ÇEVRİM İÇİ OYUNCU ERİŞİMİ",
     connectTitle:"Çevrim içi oynamak için cüzdanını bağla",accessText:"Çevrim içi odalar BNB Smart Chain ve en az 1 FIT gerektirir. Ücretsiz imza cüzdanı doğrular; işlem veya token transferi yoktur.",
     notConnected:"Cüzdan bağlı değil.",connectBrowser:"Tarayıcı cüzdanını bağla",connectWallet:"Cüzdanı bağla",practiceOffline:"Çevrim dışı antrenman",
@@ -194,7 +194,7 @@ const messages = {
     serviceOffline:"Çevrim içi bilardo servisi henüz hazır değil."
   },
   ru: {
-    dashboard:"Игры",eyebrow:"ИГРА FLY INFINITY 06",title:"Восьмёрка",subtitle:"Классический пул на столе с зелёным бархатным сукном.",
+    dashboard:"Панель управления",eyebrow:"ИГРА FLY INFINITY 06",title:"Восьмёрка",subtitle:"Классический пул на столе с зелёным бархатным сукном.",
     matchFormat:"1 на 1 · Сплошные и полосатые · Указанная луза для восьмёрки",onlineAccess:"ДОСТУП К ОНЛАЙН-ИГРЕ",
     connectTitle:"Подключите кошелёк для онлайн-игры",accessText:"Для онлайн-комнат нужны BNB Smart Chain и минимум 1 FIT. Подпись бесплатная; транзакций и переводов токенов нет.",
     notConnected:"Кошелёк не подключён.",connectBrowser:"Подключить кошелёк браузера",connectWallet:"Подключить кошелёк",practiceOffline:"Тренировка офлайн",
@@ -232,7 +232,7 @@ const messages = {
     turnWait:"Ожидание соперника…",newRackLocal:"Начата новая локальная партия.",serviceOffline:"Онлайн-сервис пула пока недоступен."
   },
   zh: {
-    dashboard:"游戏",eyebrow:"FLY INFINITY 游戏 06",title:"八球",subtitle:"经典美式台球，在绿色天鹅绒球桌上对决。",
+    dashboard:"控制面板",eyebrow:"FLY INFINITY 游戏 06",title:"八球",subtitle:"经典美式台球，在绿色天鹅绒球桌上对决。",
     matchFormat:"双人对战 · 全色球与花色球 · 八号球指定袋口",onlineAccess:"在线玩家验证",
     connectTitle:"连接钱包开始在线游戏",accessText:"在线房间需要 BNB Smart Chain 和至少 1 FIT。只需免费签名验证钱包，不会发起交易或代币转账。",
     notConnected:"钱包尚未连接。",connectBrowser:"连接浏览器钱包",connectWallet:"连接钱包",practiceOffline:"离线练习",
@@ -269,7 +269,7 @@ const messages = {
     serviceOffline:"在线台球服务尚未可用。"
   },
   es: {
-    dashboard:"Juegos",eyebrow:"JUEGO FLY INFINITY 06",title:"Bola 8",subtitle:"Una partida clásica de billar sobre paño de terciopelo verde.",
+    dashboard:"Panel",eyebrow:"JUEGO FLY INFINITY 06",title:"Bola 8",subtitle:"Una partida clásica de billar sobre paño de terciopelo verde.",
     matchFormat:"1 contra 1 · Lisos y rayados · Tronera elegida para la bola 8",onlineAccess:"ACCESO DE JUGADOR EN LÍNEA",
     connectTitle:"Conecta tu cartera para jugar en línea",accessText:"Las salas en línea requieren BNB Smart Chain y al menos 1 FIT. La firma es gratuita; no hay transacciones ni transferencias.",
     notConnected:"Cartera no conectada.",connectBrowser:"Conectar cartera del navegador",connectWallet:"Conectar cartera",practiceOffline:"Practicar sin conexión",
@@ -306,7 +306,7 @@ const messages = {
     turnWait:"Esperando al rival…",newRackLocal:"Nuevo juego local iniciado.",serviceOffline:"El servicio en línea aún no está disponible."
   },
   pt: {
-    dashboard:"Jogos",eyebrow:"JOGO FLY INFINITY 06",title:"Bola 8",subtitle:"Uma partida clássica de bilhar em uma mesa de veludo verde.",
+    dashboard:"Painel",eyebrow:"JOGO FLY INFINITY 06",title:"Bola 8",subtitle:"Uma partida clássica de bilhar em uma mesa de veludo verde.",
     matchFormat:"1 contra 1 · Lisas e listradas · Caçapa escolhida para a bola 8",onlineAccess:"ACESSO DE JOGADOR ONLINE",
     connectTitle:"Conecte sua carteira para jogar online",accessText:"As salas online exigem BNB Smart Chain e pelo menos 1 FIT. A assinatura é gratuita; não há transação nem transferência de tokens.",
     notConnected:"Carteira não conectada.",connectBrowser:"Conectar carteira do navegador",connectWallet:"Conectar carteira",practiceOffline:"Treino offline",
