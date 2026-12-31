@@ -39,7 +39,7 @@ test("a glancing object-ball hit previews both the target and cue-ball direction
 });
 
 test("the guide continues after a cushion reflection", () => {
-  const state = stateWith([ball(0, 500, 200)]);
+  const state = stateWith([ball(0, 300, 200)]);
   const guide = traceAimPaths(state, -Math.PI / 2);
 
   assert.ok(guide.primary.length >= 2);
@@ -50,8 +50,8 @@ test("the guide continues after a cushion reflection", () => {
 
 test("a ball contact after a cushion bounce uses the reflected direction", () => {
   const state = stateWith([
-    ball(0, 500, 200),
-    ball(1, 500, 300)
+    ball(0, 300, 200),
+    ball(1, 300, 300)
   ]);
   const guide = traceAimPaths(state, -Math.PI / 2);
 
