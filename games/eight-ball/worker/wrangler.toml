@@ -22,8 +22,6 @@ class_name = "EightBallRoom"
 tag = "v1"
 new_sqlite_classes = ["EightBallRoom"]
 
-[triggers]
-crons = ["17 * * * *"]
 
 [observability]
 enabled = true
