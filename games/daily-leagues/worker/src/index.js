@@ -317,9 +317,14 @@ async function submitLeagueResult(request, env) {
     ).bind(leagueId).first();
     if (!record) return json({ ok: false, error: "No validated signed result is locked for this league." }, 404);
 
+    if (String(record.signer_address).toLowerCase() !== relayer.address.toLowerCase()) {
+      return json({ ok: false, error: "The stored result signature was created by a different signer." }, 409);
+    }
     const league = await game.Leagues(leagueId);
     if (Number(league.status) === 3 &&
-        String(league.resultHash).toLowerCase() === String(record.result_hash).toLowerCase()) {
+        String(league.resultHash).toLowerCase() === String(record.result_hash).toLowerCase() &&
+        String(league.recipientOne).toLowerCase() === String(record.recipient_one).toLowerCase() &&
+        String(league.recipientTwo).toLowerCase() === String(record.recipient_two).toLowerCase()) {
       return json({
         ok: true, alreadyFinalized: true, leagueId,
         gameId: Number(league.gameId), resultHash: league.resultHash,
