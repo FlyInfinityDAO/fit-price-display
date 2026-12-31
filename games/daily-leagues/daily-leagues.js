@@ -576,7 +576,7 @@ async function refreshPortal() {
     setText("keyAuthority", shortenAddress(keyAuthority));
     const registerOpen = state.latestBlockTime >= Number(info.registrationOpensAt) && state.latestBlockTime < Number(info.registrationClosesAt);
     const startOpen = state.latestBlockTime >= Number(info.registrationClosesAt) && state.latestBlockTime < Number(info.startWindowClosesAt);
-    const poolReady = !accounting.actualBalance.isZero();
+    const poolReady = accounting.availableReserve.gt(0) || accounting.actualBalance.gt(accounting.accountedBalance);
     setText("registrationPhase", registerOpen ? t("registerOpen") : t("registerClosed"));
     setText("startPhase", startOpen ? t("startOpen") : t("startClosed"));
     let isOwner = false;
