@@ -52,6 +52,7 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Add repository secret CLOUDFLARE_API_TOKEN."; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Add repository variable CLOUDFLARE_ACCOUNT_ID."; exit 1; }
           grep -q 'name = "fly-eight-ball-api"' wrangler.toml
+          grep -Fq 'FRONTEND_ORIGINS = "https://flyinfinityverse.github.io,https://fly-hokm-preview.pages.dev"' wrangler.toml
           grep -q 'database_name = "fly-eight-ball-db"' wrangler.toml
           grep -q 'database_id = "053cd22a-3375-40f9-a719-bb2c06eee032"' wrangler.toml
           grep -q 'name = "EIGHT_BALL_ROOMS"' wrangler.toml
@@ -137,6 +138,7 @@ jobs:
           node --input-type=module <<'NODE'
           const base = "https://fly-eight-ball-api.flyinfinityplatform.workers.dev";
           const origin = "https://flyinfinityverse.github.io";
+          const pagesOrigin = "https://fly-hokm-preview.pages.dev";
           const address = "0x1111111111111111111111111111111111111111";
           const response = await fetch(base + "/api/auth/challenge", {
             method: "POST",
@@ -162,5 +164,19 @@ jobs:
             console.error("Invalid signature was not safely rejected:", rejected);
             process.exit(1);
           }
-          console.log("Wallet challenge saved in D1; malformed signature rejected; CORS verified.");
+          const pagesPreflight = await fetch(base + "/api/auth/challenge", {
+            method: "OPTIONS",
+            headers: {
+              "Origin": pagesOrigin,
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type"
+            },
+            cache: "no-store"
+          });
+          if (pagesPreflight.status !== 204 ||
+              pagesPreflight.headers.get("access-control-allow-origin") !== pagesOrigin) {
+            console.error("Eight Ball Cloudflare Pages CORS preflight failed:", pagesPreflight.status);
+            process.exit(1);
+          }
+          console.log("Wallet challenge saved in D1; malformed signature rejected; GitHub and Cloudflare Pages CORS verified.");
           NODE

@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "games/snooker/**"
+      - "games/eight-ball/**"
+      - "games/shared-cue-ball-audio.js"
+      - "games/shared-cue-ball-audio.test.mjs"
+      - ".github/workflows/eight-ball-validation.yml"
       - "games/index.html"
       - "games/chess-arena/build-pages.sh"
       - "manifest.webmanifest"
@@ -15,6 +19,10 @@ on:
     branches: [main, "feature/**"]
     paths:
       - "games/snooker/**"
+      - "games/eight-ball/**"
+      - "games/shared-cue-ball-audio.js"
+      - "games/shared-cue-ball-audio.test.mjs"
+      - ".github/workflows/eight-ball-validation.yml"
       - "games/index.html"
       - "games/chess-arena/build-pages.sh"
       - "manifest.webmanifest"
@@ -41,6 +49,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node --input-type=module --check < games/shared-cue-ball-audio.js
           node --input-type=module --check < games/snooker/js/snooker-engine.js
           node --input-type=module --check < games/snooker/js/snooker-view.js
           node --input-type=module --check < games/snooker/js/snooker-aim.js
@@ -48,8 +57,8 @@ jobs:
           node --check sw.js
           bash -n games/chess-arena/build-pages.sh
           node -e "JSON.parse(require('node:fs').readFileSync('manifest.webmanifest', 'utf8'))"
-      - name: Test frame scoring, fouls, colour respotting, physics and aiming
-        run: node --test games/snooker/js/snooker-engine.test.mjs
+      - name: Test shared sound event mapping, Snooker frame rules and physics
+        run: node --test games/shared-cue-ball-audio.test.mjs games/snooker/js/snooker-engine.test.mjs
       - name: Verify the seven-game hub and both production release paths
         shell: bash
         run: |
@@ -65,6 +74,9 @@ jobs:
           const build = fs.readFileSync("games/chess-arena/build-pages.sh", "utf8");
           const pages = fs.readFileSync(".github/workflows/hokm-github-pages-publish.yml", "utf8");
           const cloud = fs.readFileSync(".github/workflows/fly-games-cloudflare-pages-deploy.yml", "utf8");
+          const eight = fs.readFileSync("games/eight-ball/index.html", "utf8");
+          const eightJs = fs.readFileSync("games/eight-ball/js/eight-ball.js", "utf8");
+          const audio = fs.readFileSync("games/shared-cue-ball-audio.js", "utf8");
 
           const cards = [...hub.matchAll(/<article class="game-card">/g)].length;
           if (cards !== 7) throw new Error("Expected seven game cards, found " + cards);
@@ -89,11 +101,33 @@ jobs:
           ]) {
             if (!sw.includes(asset)) throw new Error("Snooker PWA precache missing " + asset);
           }
-          if (!/CACHE_VERSION = "v25"/.test(sw)) {
-            throw new Error("PWA cache version must be v25.");
+          if (!/CACHE_VERSION = "v26"/.test(sw)) {
+            throw new Error("PWA cache version must be v26.");
           }
           if (!manifest.shortcuts?.some(item => item.url === "/games/snooker/")) {
             throw new Error("Snooker PWA shortcut is missing.");
+          }
+          if (!sw.includes("./games/shared-cue-ball-audio.js") || !audio.includes("createCueBallAudio")) {
+            throw new Error("Shared cue-ball audio must be precached and implement the sound engine.");
+          }
+          if (!html.includes('class="fi-snooker fi-snakes-ui"') ||
+              !html.includes('<main class="arena snooker-app">') ||
+              !html.includes('class="topbar snooker-topbar"') ||
+              !html.includes('id="soundToggle"') ||
+              !html.includes('class="snooker-game-panel game-panel panel"')) {
+            throw new Error("Snooker is missing the shared Fly Infinity page shell or sound control.");
+          }
+          if (!eight.includes('class="fi-snakes-ui fi-eight-ball"') ||
+              !eight.includes('<main class="arena pool-app">') ||
+              !eight.includes('class="topbar pool-topbar"') ||
+              !eight.includes('id="soundToggle"') ||
+              !eight.includes('class="pool-game-panel game-panel panel"')) {
+            throw new Error("Eight Ball is missing the shared Fly Infinity page shell or sound control.");
+          }
+          if (!eightJs.includes('from "../../shared-cue-ball-audio.js"') ||
+              !eightJs.includes("cueBallAudio.playEvents") ||
+              !eightJs.includes("cueBallAudio.playCue(power)")) {
+            throw new Error("Eight Ball sound integration is incomplete.");
           }
 
           const tableRule = css.match(/\.snooker-table-shell\{([^}]*)\}/)?.[1] || "";
@@ -103,6 +137,11 @@ jobs:
           }
 
           for (const asset of [
+            "games/eight-ball/index.html",
+            "games/eight-ball/css/eight-ball.css",
+            "games/eight-ball/js/eight-ball.js",
+            "games/eight-ball/js/eight-ball-engine.js",
+            "games/shared-cue-ball-audio.js",
             "games/snooker/index.html",
             "games/snooker/css/snooker.css",
             "games/snooker/js/snooker.js",
@@ -123,8 +162,10 @@ jobs:
             if (!pages.includes(asset)) throw new Error("GitHub Pages validation omits " + asset);
           }
           if (!cloud.includes("/games/snooker/") ||
-              !cloud.includes("snooker-engine.js")) {
-            throw new Error("Cloudflare Pages deployment does not verify Snooker.");
+              !cloud.includes("snooker-engine.js") ||
+              !cloud.includes("/games/eight-ball/") ||
+              !cloud.includes("shared-cue-ball-audio.js")) {
+            throw new Error("Cloudflare Pages deployment does not verify both billiards games.");
           }
           console.log("Seven-game hub, Snooker localization, PWA cache and both Pages deployment paths validated.");
           NODE

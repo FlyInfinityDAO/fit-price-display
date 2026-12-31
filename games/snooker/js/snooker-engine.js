@@ -104,7 +104,7 @@ function nearestPocket(x,y){
   return distance<=POCKET_RADIUS+BALL_RADIUS*.92?nearest:null;
 }
 
-function collide(a,b){
+function collide(a,b,onImpact=null){
   const dx=b.x-a.x,dy=b.y-a.y,minimumDistance=BALL_RADIUS*2;
   const distanceSquared=dx*dx+dy*dy;
   if(distanceSquared<=0||distanceSquared>=minimumDistance*minimumDistance)return false;
@@ -114,6 +114,7 @@ function collide(a,b){
   b.x+=nx*overlap*.5;b.y+=ny*overlap*.5;
   const relativeSpeed=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
   if(relativeSpeed<0){
+    if(typeof onImpact==="function")onImpact(-relativeSpeed);
     const impulse=-(1+BALL_RESTITUTION)*relativeSpeed*.5;
     a.vx-=impulse*nx;a.vy-=impulse*ny;
     b.vx+=impulse*nx;b.vy+=impulse*ny;
@@ -140,6 +141,7 @@ export function simulateShot(sourceState,action,options={}){
   cue.vy=Math.sin(angle)*MAX_POWER_SPEED*power;
   let firstContact=null,cueScratch=false,ticks=0;
   const potted=[],frames=options.captureFrames?[snapshotBalls(state.balls)]:null;
+  const events=options.captureFrames?[]:null;
 
   for(let step=0;step<MAX_STEPS;step+=1){
     let moving=false;ticks=step+1;
@@ -148,21 +150,25 @@ export function simulateShot(sourceState,action,options={}){
       ball.x+=ball.vx*STEP;ball.y+=ball.vy*STEP;
       const pocket=nearestPocket(ball.x,ball.y);
       if(pocket){
+        if(events)events.push({step,type:"pocket",strength:Math.min(1,Math.hypot(ball.vx,ball.vy)/MAX_POWER_SPEED)});
         ball.potted=true;stopBall(ball);
         if(ball.id==="cue")cueScratch=true;
         else potted.push({id:ball.id,type:ball.type,color:ball.color,value:ball.value,pocket:pocket.id});
         continue;
       }
+      const railSpeed=Math.hypot(ball.vx,ball.vy);
+      let railHit=false;
       if(ball.x<TABLE.minX+BALL_RADIUS){
-        ball.x=TABLE.minX+BALL_RADIUS;ball.vx=Math.abs(ball.vx)*RAIL_RESTITUTION;
+        ball.x=TABLE.minX+BALL_RADIUS;ball.vx=Math.abs(ball.vx)*RAIL_RESTITUTION;railHit=true;
       }else if(ball.x>TABLE.maxX-BALL_RADIUS){
-        ball.x=TABLE.maxX-BALL_RADIUS;ball.vx=-Math.abs(ball.vx)*RAIL_RESTITUTION;
+        ball.x=TABLE.maxX-BALL_RADIUS;ball.vx=-Math.abs(ball.vx)*RAIL_RESTITUTION;railHit=true;
       }
       if(ball.y<TABLE.minY+BALL_RADIUS){
-        ball.y=TABLE.minY+BALL_RADIUS;ball.vy=Math.abs(ball.vy)*RAIL_RESTITUTION;
+        ball.y=TABLE.minY+BALL_RADIUS;ball.vy=Math.abs(ball.vy)*RAIL_RESTITUTION;railHit=true;
       }else if(ball.y>TABLE.maxY-BALL_RADIUS){
-        ball.y=TABLE.maxY-BALL_RADIUS;ball.vy=-Math.abs(ball.vy)*RAIL_RESTITUTION;
+        ball.y=TABLE.maxY-BALL_RADIUS;ball.vy=-Math.abs(ball.vy)*RAIL_RESTITUTION;railHit=true;
       }
+      if(railHit&&events)events.push({step,type:"rail",strength:Math.min(1,railSpeed/MAX_POWER_SPEED)});
       ball.vx*=FRICTION;ball.vy*=FRICTION;
       if(Math.hypot(ball.vx,ball.vy)<STOP_SPEED)stopBall(ball);
       if(ball.vx!==0||ball.vy!==0)moving=true;
@@ -171,7 +177,9 @@ export function simulateShot(sourceState,action,options={}){
       const first=state.balls[i];if(first.potted)continue;
       for(let j=i+1;j<state.balls.length;j+=1){
         const second=state.balls[j];if(second.potted)continue;
-        if(collide(first,second)){
+        if(collide(first,second,impact=>{
+          if(events)events.push({step,type:"ball",strength:Math.min(1,impact/MAX_POWER_SPEED)});
+        })){
           if(firstContact===null&&(first.id==="cue"||second.id==="cue")){
             firstContact=first.id==="cue"?second.id:first.id;
           }
@@ -182,7 +190,7 @@ export function simulateShot(sourceState,action,options={}){
     if(frames&&(step%4===3||!moving))frames.push(snapshotBalls(state.balls));
     if(!moving)break;
   }
-  return {ok:true,state,firstContact,cueScratch,potted,ticks,frames};
+  return {ok:true,state,firstContact,cueScratch,potted,ticks,frames,events:events||[]};
 }
 
 function isColorOn(ball,nextOn,nominatedColor){

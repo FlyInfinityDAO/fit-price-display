@@ -168,6 +168,8 @@ test("shot simulation is deterministic and produces a captured animation",()=>{
   assert.deepEqual(first.state.balls,second.state.balls);
   assert.ok(first.ticks>0&&first.ticks<=1200);
   assert.ok(first.frames.length>1);
+  assert.ok(Array.isArray(first.events));
+  assert.ok(first.events.some(event=>event.type==="ball"),"The opening shot should capture ball-contact audio events.");
 });
 
 test("portrait canvas maps back to the landscape rules coordinates",()=>{

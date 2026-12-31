@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#092b1b">
+  <meta name="theme-color" content="#0F0F0F">
   <meta name="description" content="Play Fly Infinity Eight Ball pool on a green velvet table. Challenge another player online or practise locally.">
   <meta property="og:title" content="Fly Infinity Eight Ball">
   <meta property="og:description" content="A classic 8-ball match on a rich green velvet pool table.">
@@ -14,8 +14,8 @@
   <link rel="icon" href="../../logo.png">
   <link rel="apple-touch-icon" href="../../logo.png">
   <link rel="stylesheet" href="../fi-neon-games.css?v=fly-eight-ball-1">
-  <link rel="stylesheet" href="../fi-snakes-ui-theme.css?v=20261115-ui1">
-  <link rel="stylesheet" href="./css/eight-ball.css?v=eight-ball-3">
+  <link rel="stylesheet" href="../fi-snakes-ui-theme.css?v=20261231-glass-audio-1">
+  <link rel="stylesheet" href="./css/eight-ball.css?v=20261231-glass-audio-1">
   <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
   <script src="../../walletconnect-bridge.js"></script>
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -27,13 +27,13 @@
   <script src="../../global-bottom-nav.js?v=20261128-menu-layering-v1" defer></script>
 </head>
 <body class="fi-snakes-ui fi-eight-ball">
-<main class="pool-app">
-  <header class="pool-topbar">
-    <a class="pool-brand" href="../../index.html" aria-label="Fly Infinity home">
-      <img src="../../logo.png" alt="">
-      <span>FLY INFINITY <small>GAMES</small></span>
+<main class="arena pool-app">
+  <header class="topbar pool-topbar">
+    <a class="brand pool-brand" href="../../index.html" aria-label="Fly Infinity home">
+      <img class="brand-logo" src="../../logo.png" alt="">
+      <span class="brand-name">FLY INFINITY <small>GAMES</small></span>
     </a>
-    <div class="pool-top-actions">
+    <div class="topbar-actions pool-top-actions">
       <div class="language-control fi-game-language">
         <button id="languageButton" class="language-button" type="button" aria-label="Change language" aria-haspopup="true" aria-expanded="false">🌐</button>
         <div id="languageMenu" class="language-menu" role="menu" aria-label="Choose language"></div>
@@ -41,70 +41,71 @@
           <option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="es">Español</option><option value="pt">Português</option>
         </select>
       </div>
-      <span class="pool-network"><i></i> BNB SMART CHAIN</span>
-      <a class="pool-dashboard" href="../index.html">← <span data-i="dashboard">Games</span></a>
+      <span class="network pool-network"><i></i> BNB SMART CHAIN</span>
+      <a class="dashboard-link pool-dashboard" href="../../index.html">← <span data-i="dashboard">Games</span></a>
     </div>
   </header>
 
-  <section class="pool-hero">
-    <div class="pool-eyebrow" data-i="eyebrow">FLY INFINITY GAME 06</div>
-    <h1 data-i="title">Eight Ball</h1>
+  <section class="hero pool-hero">
+    <div class="eyebrow pool-eyebrow" data-i="eyebrow">FLY INFINITY GAME 06</div>
+    <h1>Fly Infinity <span data-i="title">Eight Ball</span></h1>
     <p data-i="subtitle">A classic pool match. Smooth shots, clean pockets, green velvet.</p>
     <div class="pool-hero-meta"><span>🎱</span><span data-i="matchFormat">1 vs 1 · Solids &amp; stripes · Called 8-ball pocket</span></div>
   </section>
 
-  <section class="pool-access panel" id="accessCard">
+  <section class="pool-access access-card panel" id="accessCard">
     <div class="pool-access-copy">
-      <div class="pool-eyebrow" data-i="onlineAccess">ONLINE PLAYER ACCESS</div>
+      <div class="eyebrow pool-eyebrow" data-i="onlineAccess">ONLINE PLAYER ACCESS</div>
       <h2 data-i="connectTitle">Connect your wallet to play online</h2>
       <p data-i="accessText">Online rooms require BNB Smart Chain and at least 1 FIT. A free signature verifies wallet ownership; no transaction or token transfer is requested.</p>
       <div id="accessStatus" class="pool-status" role="status" aria-live="polite" data-i="notConnected">Wallet not connected.</div>
     </div>
     <div class="pool-access-actions">
-      <button id="connectBrowserBtn" class="pool-btn pool-btn-primary" type="button" data-i="connectBrowser">Connect browser wallet</button>
-      <button id="connectWalletBtn" class="pool-btn pool-btn-secondary" type="button" data-i="connectWallet">Connect wallet</button>
-      <button id="practiceBtn" class="pool-btn pool-btn-ghost" type="button" data-i="practiceOffline">Practice offline</button>
+      <button id="connectBrowserBtn" class="pool-btn pool-btn-primary primary-btn" type="button" data-i="connectBrowser">Connect browser wallet</button>
+      <button id="connectWalletBtn" class="pool-btn pool-btn-secondary secondary-btn" type="button" data-i="connectWallet">Connect wallet</button>
+      <button id="practiceBtn" class="pool-btn pool-btn-ghost secondary-btn" type="button" data-i="practiceOffline">Practice offline</button>
     </div>
   </section>
 
-  <section id="modePanel" class="pool-modes" hidden>
+  <section id="modePanel" class="pool-modes mode-grid" hidden>
     <article class="panel mode-card">
-      <div class="pool-eyebrow" data-i="online">ONLINE MULTIPLAYER</div>
+      <div class="eyebrow pool-eyebrow" data-i="online">ONLINE MULTIPLAYER</div>
       <h2 data-i="onlineTitle">Challenge a player</h2>
       <p data-i="onlineDesc">Create a private table and invite one opponent with a six-character room code.</p>
-      <button id="createRoomBtn" class="pool-btn pool-btn-primary" type="button" data-i="createRoom">Create room</button>
+      <button id="createRoomBtn" class="pool-btn pool-btn-primary primary-btn" type="button" data-i="createRoom">Create room</button>
       <div class="pool-join-row">
         <input id="roomCodeInput" type="text" maxlength="6" minlength="6" pattern="[A-HJ-NP-Z2-9]{6}" autocomplete="off" autocapitalize="characters" placeholder="ROOM CODE" aria-label="Room code">
-        <button id="joinRoomBtn" class="pool-btn pool-btn-secondary" type="button" data-i="joinRoom">Join</button>
+        <button id="joinRoomBtn" class="pool-btn pool-btn-secondary secondary-btn" type="button" data-i="joinRoom">Join</button>
       </div>
       <div id="onlineStatus" class="pool-status" role="status" aria-live="polite"></div>
     </article>
     <article class="panel mode-card practice-card">
-      <div class="pool-eyebrow" data-i="practice">LOCAL TABLE</div>
+      <div class="eyebrow pool-eyebrow" data-i="practice">LOCAL TABLE</div>
       <h2 data-i="practiceTitle">Pass &amp; play</h2>
       <p data-i="practiceDesc">Play two-player pool on this device. Local practice never creates a wallet session or sends data to the server.</p>
-      <button id="localGameBtn" class="pool-btn pool-btn-secondary" type="button" data-i="startPractice">Start local match</button>
+      <button id="localGameBtn" class="pool-btn pool-btn-secondary secondary-btn" type="button" data-i="startPractice">Start local match</button>
     </article>
   </section>
 
-  <section id="gamePanel" class="pool-game-panel panel" hidden>
-    <div class="pool-game-heading">
+  <section id="gamePanel" class="pool-game-panel game-panel panel" hidden>
+    <div class="pool-game-heading game-heading">
       <div>
-        <div class="pool-eyebrow">FLY INFINITY · GAME 06</div>
+        <div class="eyebrow pool-eyebrow">FLY INFINITY · GAME 06</div>
         <h2 id="gameTitle" data-i="waitingRoom">Waiting for opponent</h2>
-        <div class="pool-room-line"><span data-i="roomCode">ROOM CODE</span> <strong id="roomCodeDisplay">—</strong><button id="copyRoomBtn" class="pool-copy-btn" type="button" data-i="copy">Copy</button></div>
+        <div class="pool-room-line"><span data-i="roomCode">ROOM CODE</span> <strong id="roomCodeDisplay">—</strong><button id="copyRoomBtn" class="pool-copy-btn small-btn" type="button" data-i="copy">Copy</button></div>
       </div>
       <div class="pool-game-actions">
-        <button id="newRackBtn" class="pool-btn pool-btn-secondary" type="button" data-i="newRack">New rack</button>
-        <button id="resignBtn" class="pool-btn pool-btn-danger" type="button" data-i="resign" hidden>Resign</button>
-        <button id="exitBtn" class="pool-btn pool-btn-ghost" type="button" data-i="exit">Exit</button>
+        <button id="soundToggle" class="pool-btn pool-btn-secondary secondary-btn small-btn" type="button" aria-pressed="true">♫ Sound on</button>
+        <button id="newRackBtn" class="pool-btn pool-btn-secondary secondary-btn" type="button" data-i="newRack">New rack</button>
+        <button id="resignBtn" class="pool-btn pool-btn-danger danger-btn" type="button" data-i="resign" hidden>Resign</button>
+        <button id="exitBtn" class="pool-btn pool-btn-ghost secondary-btn" type="button" data-i="exit">Exit</button>
       </div>
     </div>
 
-    <div id="playersBar" class="pool-players">
-      <div class="player-seat active" id="playerSeat0"><span class="seat-marker">P1</span><span class="seat-name" id="playerName0">Player 1</span><span class="seat-group" id="playerGroup0">—</span></div>
+    <div id="playersBar" class="pool-players players">
+      <div class="player-seat player active" id="playerSeat0"><span class="seat-marker">P1</span><span class="seat-name" id="playerName0">Player 1</span><span class="seat-group" id="playerGroup0">—</span></div>
       <div class="player-vs">VS</div>
-      <div class="player-seat" id="playerSeat1"><span class="seat-marker">P2</span><span class="seat-name" id="playerName1">Player 2</span><span class="seat-group" id="playerGroup1">—</span></div>
+      <div class="player-seat player" id="playerSeat1"><span class="seat-marker">P2</span><span class="seat-name" id="playerName1">Player 2</span><span class="seat-group" id="playerGroup1">—</span></div>
     </div>
 
     <div id="waitingPanel" class="pool-waiting" role="status" aria-live="polite" hidden>
@@ -118,7 +119,7 @@
       <div class="pool-table-caption"><span data-i="tapAim">Tap the table to aim</span><span data-i="dragAim">Use the power control to shoot</span></div>
     </div>
 
-    <div class="pool-controls">
+    <div class="pool-controls control-row">
       <div class="pool-turn-card">
         <span class="turn-dot" id="turnDot"></span>
         <div><small data-i="currentTurn">CURRENT TURN</small><strong id="turnText">Player 1</strong></div>
@@ -137,19 +138,19 @@
         </select>
       </div>
       <div class="pool-action-controls">
-        <button id="shootBtn" class="pool-btn pool-btn-primary" type="button" data-i="shoot" disabled>Shoot</button>
-        <button id="placeCueBtn" class="pool-btn pool-btn-secondary" type="button" data-i="placeCue" hidden>Place cue ball</button>
+        <button id="shootBtn" class="pool-btn pool-btn-primary primary-btn" type="button" data-i="shoot" disabled>Shoot</button>
+        <button id="placeCueBtn" class="pool-btn pool-btn-secondary secondary-btn" type="button" data-i="placeCue" hidden>Place cue ball</button>
       </div>
     </div>
-    <div id="gameMessage" class="pool-game-message" role="status" aria-live="polite" data-i="aimAndShoot">Choose your aim, set power and shoot.</div>
+    <div id="gameMessage" class="pool-game-message game-status" role="status" aria-live="polite" data-i="aimAndShoot">Choose your aim, set power and shoot.</div>
     <div class="pool-rules-note" data-i="rulesNote">Foul = ball in hand. Clear your group, then pocket the 8-ball in the called pocket to win.</div>
   </section>
 
-  <section class="pool-stats panel" id="statsPanel" hidden>
-    <div class="pool-eyebrow">FIGS · FLY INFINITY GAMES SCORE</div>
+  <section class="pool-stats stats-panel panel" id="statsPanel" hidden>
+    <div class="eyebrow pool-eyebrow">FIGS · FLY INFINITY GAMES SCORE</div>
     <h2 data-i="yourRecord">Your online record</h2>
     <p id="statsStatus" class="pool-status"></p>
-    <div class="pool-stats-grid"><div><small data-i="wins">WINS</small><strong id="statsWins">0</strong></div><div><small data-i="losses">LOSSES</small><strong id="statsLosses">0</strong></div><div><small data-i="matches">MATCHES</small><strong id="statsGames">0</strong></div></div>
+    <div class="pool-stats-grid stats-grid"><div><small data-i="wins">WINS</small><strong id="statsWins">0</strong></div><div><small data-i="losses">LOSSES</small><strong id="statsLosses">0</strong></div><div><small data-i="matches">MATCHES</small><strong id="statsGames">0</strong></div></div>
   </section>
 
   <footer class="pool-footer">
@@ -161,6 +162,6 @@
 
 <script src="../shared-language-menu.js?v=fi-nav-i18n-20261122"></script>
 <script src="../shared-neon-ambient.js?v=fly-eight-ball-1"></script>
-<script type="module" src="./js/eight-ball.js?v=eight-ball-2"></script>
+<script type="module" src="./js/eight-ball.js?v=20261231-glass-audio-1"></script>
 </body>
 </html>

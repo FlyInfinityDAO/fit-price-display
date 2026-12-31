@@ -149,6 +149,11 @@ jobs:
             exit 1
           }
 
+          test -f site/games/shared-cue-ball-audio.js || {
+            echo "::error::The shared cue-ball audio module is missing."
+            exit 1
+          }
+
           echo "Validated all seven integrated game entry points and required assets."
 
       - name: Configure GitHub Pages
