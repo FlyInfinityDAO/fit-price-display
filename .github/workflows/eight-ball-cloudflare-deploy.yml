@@ -75,9 +75,6 @@ jobs:
       - name: Apply isolated Eight Ball D1 migrations
         run: printf 'y\n' | npx wrangler d1 migrations apply fly-eight-ball-db --remote
 
-      - name: Deploy standalone Eight Ball Worker
-        run: npx wrangler deploy
-
       - name: Ensure runtime session secret exists in Cloudflare
         shell: bash
         run: |
@@ -110,6 +107,10 @@ jobs:
             console.log("Created a 384-bit SESSION_SECRET in Cloudflare. The value was not logged.");
           }
           NODE
+
+      - name: Deploy standalone Eight Ball Worker
+        run: npx wrangler deploy
+
 
       - name: Verify production Worker, D1 binding and Durable Object
         shell: bash
