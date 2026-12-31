@@ -1,0 +1,40 @@
+name = "fly-eight-ball-api"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+FRONTEND_ORIGIN = "https://flyinfinityverse.github.io"
+FRONTEND_ORIGINS = "https://flyinfinityverse.github.io"
+BSC_RPC_URL = "https://bsc-dataseed.binance.org/"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fly-eight-ball-db"
+database_id = "053cd22a-3375-40f9-a719-bb2c06eee032"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "EIGHT_BALL_ROOMS"
+class_name = "EightBallRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["EightBallRoom"]
+
+[triggers]
+crons = ["17 * * * *"]
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+persist = true
