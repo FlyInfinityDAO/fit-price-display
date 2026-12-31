@@ -1,6 +1,6 @@
 import {
   createRackState, simulateShot, applyShotOutcome, placeCueBall,
-  ballColor, ballsRemaining, TABLE
+  canPlaceCueBall, ballColor, ballsRemaining, TABLE
 } from "./eight-ball-engine.js";
 
 const API = "https://fly-eight-ball-api.flyinfinityplatform.workers.dev";
@@ -911,10 +911,21 @@ function drawTable() {
   balls.forEach(drawBall);
 
   if (gameState?.ballInHand && pointer) {
+    const previewOk = canPlaceCueBall(gameState, pointer.x, pointer.y);
     ctx.save();
+    ctx.globalAlpha = 0.72;
+    const ghost = ctx.createRadialGradient(pointer.x - 4, pointer.y - 5, 1, pointer.x, pointer.y, 13);
+    ghost.addColorStop(0, "#ffffff");
+    ghost.addColorStop(1, "#c7d1c5");
     ctx.beginPath();
-    ctx.arc(pointer.x, pointer.y, 14, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(221,246,202,.8)";
+    ctx.arc(pointer.x, pointer.y, 12, 0, Math.PI * 2);
+    ctx.fillStyle = ghost;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(pointer.x, pointer.y, 15, 0, Math.PI * 2);
+    ctx.strokeStyle = previewOk ? "rgba(180,245,170,.95)" : "rgba(255,130,120,.95)";
+    ctx.lineWidth = 2;
     ctx.setLineDash([4, 3]);
     ctx.stroke();
     ctx.restore();
