@@ -124,4 +124,18 @@ jobs:
             process.exit(1);
           }
           console.log("Wallet challenge stored and read from D1; invalid signature rejected; CORS verified.");
+          const preflight = await fetch(base + "/api/auth/challenge", {
+            method: "OPTIONS",
+            headers: {
+              "Origin": "https://fly-hokm-preview.pages.dev",
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type"
+            }
+          });
+          if (preflight.status !== 204 ||
+              preflight.headers.get("access-control-allow-origin") !== "https://fly-hokm-preview.pages.dev") {
+            console.error("Cloudflare Pages origin CORS verification failed.");
+            process.exit(1);
+          }
+          console.log("Cloudflare Pages production origin is allowed by Ludo CORS.");
           NODE
