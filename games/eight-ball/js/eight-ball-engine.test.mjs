@@ -123,3 +123,22 @@ test("the 8-ball is re-spotted on a legal break instead of deciding the rack", (
   assert.equal(outcome.state.status, "active");
   assert.equal(outcome.state.turn, 1);
 });
+
+
+test("a cushion hit by the cue ball after first contact prevents a no-rail foul", () => {
+  const state = createRackState();
+  state.breakPending = false;
+  state.groups = ["solid", "stripe"];
+  const next = structuredClone(state);
+  const outcome = applyShotOutcome(state, {
+    state: next,
+    firstContact: 1,
+    potted: [],
+    cueScratch: false,
+    railAfterContact: true,
+    railHits: []
+  }, 0, null);
+  assert.equal(outcome.foul, false);
+  assert.equal(outcome.state.turn, 1);
+  assert.equal(outcome.state.ballInHand, false);
+});
