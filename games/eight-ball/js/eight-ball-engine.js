@@ -223,9 +223,9 @@ export function simulateShot(sourceState, action, options = {}) {
         ball.vy = -Math.abs(ball.vy) * RAIL_RESTITUTION;
         railHit = true;
       }
-      if (railHit && firstContact !== null && ball.number !== 0) {
+      if (railHit && firstContact !== null) {
         railAfterContact = true;
-        railHits.add(ball.number);
+        if (ball.number !== 0) railHits.add(ball.number);
       }
 
       ball.vx *= FRICTION;
