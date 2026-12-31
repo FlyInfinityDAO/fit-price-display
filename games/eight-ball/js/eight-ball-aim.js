@@ -85,7 +85,7 @@ function tracePath({
   let vector = unitVector(direction);
   let event = null;
 
-  if (!vector) return { segments, event: null };
+  if (!vector) return { segments, event: null, direction: null };
   for (let index = 0; index < maxSegments; index += 1) {
     event = nextRayEvent(origin, vector, balls, ignoredNumbers);
     const distance = event ? event.distance : MAX_GUIDE_DISTANCE;
@@ -109,7 +109,7 @@ function tracePath({
     };
   }
 
-  return { segments, event };
+  return { segments, event, direction: vector };
 }
 
 /**
@@ -149,7 +149,8 @@ export function traceAimPaths(state, angle, options = {}) {
   });
   if (!normal) return { ...empty, primary: primaryTrace.segments };
 
-  const approachSpeed = direction.x * normal.x + direction.y * normal.y;
+  const impactDirection = primaryTrace.direction || direction;
+  const approachSpeed = impactDirection.x * normal.x + impactDirection.y * normal.y;
   if (approachSpeed <= RAY_EPSILON) {
     return { ...empty, primary: primaryTrace.segments };
   }
@@ -170,8 +171,8 @@ export function traceAimPaths(state, angle, options = {}) {
   });
 
   const cueVelocity = {
-    x: direction.x - normal.x * transferredSpeed,
-    y: direction.y - normal.y * transferredSpeed
+    x: impactDirection.x - normal.x * transferredSpeed,
+    y: impactDirection.y - normal.y * transferredSpeed
   };
   const cueSpeed = Math.hypot(cueVelocity.x, cueVelocity.y);
   let cueAfter = [];
