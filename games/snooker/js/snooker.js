@@ -457,24 +457,6 @@ window.addEventListener("resize",syncCanvasOrientation,{passive:true});
 if(typeof portraitQuery.addEventListener==="function")portraitQuery.addEventListener("change",syncCanvasOrientation);
 else portraitQuery.addListener(syncCanvasOrientation);
 
-function detectLanguage(){
-  try{
-    const saved=localStorage.getItem("fit_lang")||localStorage.getItem("fi-game-language")||
-      localStorage.getItem("fi-language")||"en";
-    applyLanguage(saved);
-  }catch{applyLanguage("en");}
-}
-function applyLanguage(language){
-  activeLang=Object.prototype.hasOwnProperty.call(messages,language)?language:"en";
-  document.documentElement.lang=activeLang;
-  document.documentElement.dir=["fa","ar"].includes(activeLang)?"rtl":"ltr";
-  document.querySelectorAll("[data-i]").forEach(node=>{
-    const key=node.getAttribute("data-i");
-    if(messages[activeLang][key])node.textContent=messages[activeLang][key];
-  });
-  document.title="Fly Infinity "+t("title");
-  refreshGameUI();
-}
 function getPlayerName(index){return index===0?t("playerOne"):t("playerTwo");}
 function getOnLabel(state=gameState){
   if(state.nextOn==="red")return t("red");
