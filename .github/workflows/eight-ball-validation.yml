@@ -66,7 +66,11 @@ jobs:
             if (!sw.includes(asset)) throw new Error("Eight Ball PWA precache missing " + asset);
           }
           if (!/CACHE_VERSION = "v21"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
-          console.log("Six-game hub and Eight Ball offline cache validated.");
+          const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+          if (!manifest.shortcuts?.some(item => item.url === "/games/eight-ball/")) {
+            throw new Error("Eight Ball PWA shortcut is missing.");
+          }
+          console.log("Six-game hub, Eight Ball offline cache and PWA shortcut validated.");
           NODE
 
   validate-worker:
