@@ -34,7 +34,7 @@ const TEXT = {
     schedule:"Weekly schedule", capacityFormat:"players", matchFormat:"per match",
     payout:"Payout split", openGame:"Open game", portalNote:"The league runs only after the required roster size is reached and an eligible Network100 Owner starts it during the contract window. The displayed prize asset and amount come from the deployed contract; a testnet token is not USDT.",
     explorer:"Open in BscScan", readOnly:"Read-only connection", account:"Player account",
-    resultAuthority:"Result signer", keyAuthority:"Key-rotation authority", serviceStatus:"Cloudflare service", serviceSigner:"Cloudflare signer EOA", signerMatch:"Signer verification", serviceReady:"Ready to sign and relay", servicePending:"Configured; Game contract not linked or signer not synchronized", serviceUnavailable:"Service unavailable", gameNotLinked:"Game contract not linked", signerMatched:"Matches the on-chain signer", signerMismatch:"Does not match the on-chain signer",
+    resultAuthority:"Result signer", keyAuthority:"Key-rotation authority", serviceStatus:"Cloudflare service", serviceSigner:"Cloudflare signer EOA", signerMatch:"Signer verification", cloudflareSignerUnavailable:"Cloudflare signer address is unavailable. Check the Worker health endpoint.", mustMatchCloudflareSigner:"The new on-chain signer must match the configured Cloudflare EOA.", serviceReady:"Ready to sign and relay", servicePending:"Configured; Game contract not linked or signer not synchronized", serviceUnavailable:"Service unavailable", gameNotLinked:"Game contract not linked", signerMatched:"Matches the on-chain signer", signerMismatch:"Does not match the on-chain signer",
     networkAdminTitle:"One-time Network100 Game link", networkAdminDesc:"Founder-only operation. The Game contract must already be deployed on BNB Smart Chain Testnet.", linkGameContract:"Link Game contract", founderOnly:"Only the configured Network100 Founder can link the Game contract.", adminTitle:"Authorized result-signer management", signerPlaceholder:"New signer EOA address",
     rotate:"Rotate result signer", transaction:"Transaction submitted…", success:"Transaction confirmed.",
     noClaim:"No prize is currently available to claim.", gameModePending:"League match integration pending",
@@ -72,7 +72,7 @@ const TEXT = {
     payout:"تقسیم جایزه", openGame:"ورود به بازی",
     portalNote:"لیگ زمانی اجرا می‌شود که ظرفیت لازم تکمیل و یک مالک فعال Network100 در بازه تعیین‌شده قرارداد آن را شروع کند. نوع دارایی و مقدار جایزه از قرارداد مستقرشده خوانده می‌شود؛ توکن آزمایشی شبکه تست، تتر واقعی نیست.",
     explorer:"مشاهده در BscScan", readOnly:"اتصال فقط‌خواندنی", account:"حساب بازیکن",
-    resultAuthority:"امضاکننده نتیجه", keyAuthority:"اختیار چرخش کلید", serviceStatus:"وضعیت سرویس Cloudflare", serviceSigner:"کیف پول امضای Cloudflare", signerMatch:"تطبیق امضاکننده", serviceReady:"آماده امضا و ارسال نتیجه", servicePending:"سرویس تنظیم است؛ قرارداد Game متصل یا امضاکننده هماهنگ نشده", serviceUnavailable:"سرویس در دسترس نیست", gameNotLinked:"قرارداد Game متصل نیست", signerMatched:"با امضاکننده آن‌چین مطابقت دارد", signerMismatch:"با امضاکننده آن‌چین مطابقت ندارد",
+    resultAuthority:"امضاکننده نتیجه", keyAuthority:"اختیار چرخش کلید", serviceStatus:"وضعیت سرویس Cloudflare", serviceSigner:"کیف پول امضای Cloudflare", signerMatch:"تطبیق امضاکننده", cloudflareSignerUnavailable:"نشانی امضاکننده Cloudflare در دسترس نیست؛ وضعیت Worker را بررسی کنید.", mustMatchCloudflareSigner:"امضاکننده جدید روی زنجیره باید با EOA تنظیم‌شده در Cloudflare یکسان باشد.", serviceReady:"آماده امضا و ارسال نتیجه", servicePending:"سرویس تنظیم است؛ قرارداد Game متصل یا امضاکننده هماهنگ نشده", serviceUnavailable:"سرویس در دسترس نیست", gameNotLinked:"قرارداد Game متصل نیست", signerMatched:"با امضاکننده آن‌چین مطابقت دارد", signerMismatch:"با امضاکننده آن‌چین مطابقت ندارد",
     networkAdminTitle:"اتصال یک‌باره قرارداد Game به Network100", networkAdminDesc:"فقط برای Founder؛ قرارداد Game باید از قبل روی تست‌نت BNB مستقر شده باشد.", linkGameContract:"اتصال قرارداد Game", founderOnly:"فقط Founder تنظیم‌شده در Network100 می‌تواند قرارداد Game را متصل کند.", adminTitle:"مدیریت امضاکننده نتیجه (فقط مقام مجاز)", signerPlaceholder:"نشانی کیف پول جدید امضاکننده",
     rotate:"تغییر امضاکننده", transaction:"تراکنش ارسال شد…", success:"تراکنش تأیید شد.",
     noClaim:"در حال حاضر جایزه‌ای برای دریافت ندارید.", gameModePending:"اتصال مسابقه رسمی در دست تکمیل",
@@ -106,7 +106,7 @@ const TEXT = {
     payout:"توزيع الجائزة", openGame:"افتح اللعبة",
     portalNote:"يبدأ الدوري بعد اكتمال العدد المطلوب وبدء مالك Network100 نشط له خلال نافذة العقد. أصل الجائزة وقيمتها يُقرآن من العقد؛ رمز الاختبار ليس USDT حقيقياً.",
     explorer:"افتح BscScan", readOnly:"اتصال للقراءة فقط", account:"حساب اللاعب",
-    resultAuthority:"موقّع النتيجة", keyAuthority:"سلطة تدوير المفتاح", serviceStatus:"حالة خدمة Cloudflare", serviceSigner:"موقّع Cloudflare", signerMatch:"مطابقة الموقّع", serviceReady:"جاهز لتوقيع النتائج وإرسالها", servicePending:"تم الإعداد؛ عقد Game غير مربوط أو الموقّع غير متزامن", serviceUnavailable:"الخدمة غير متاحة", gameNotLinked:"عقد Game غير مربوط", signerMatched:"يطابق الموقّع على السلسلة", signerMismatch:"لا يطابق الموقّع على السلسلة",
+    resultAuthority:"موقّع النتيجة", keyAuthority:"سلطة تدوير المفتاح", serviceStatus:"حالة خدمة Cloudflare", serviceSigner:"موقّع Cloudflare", signerMatch:"مطابقة الموقّع", cloudflareSignerUnavailable:"عنوان موقّع Cloudflare غير متاح؛ تحقق من خدمة Worker.", mustMatchCloudflareSigner:"يجب أن يطابق الموقّع الجديد عنوان EOA المضبوط في Cloudflare.", serviceReady:"جاهز لتوقيع النتائج وإرسالها", servicePending:"تم الإعداد؛ عقد Game غير مربوط أو الموقّع غير متزامن", serviceUnavailable:"الخدمة غير متاحة", gameNotLinked:"عقد Game غير مربوط", signerMatched:"يطابق الموقّع على السلسلة", signerMismatch:"لا يطابق الموقّع على السلسلة",
     networkAdminTitle:"ربط Game بـ Network100 لمرة واحدة", networkAdminDesc:"هذه العملية للمؤسس فقط؛ يجب أن يكون عقد Game منشوراً مسبقاً على شبكة اختبار BNB.", linkGameContract:"ربط عقد Game", founderOnly:"مؤسس Network100 المحدد فقط يمكنه ربط عقد Game.", adminTitle:"إدارة موقّع النتيجة (للمخول فقط)", signerPlaceholder:"عنوان محفظة الموقّع الجديد",
     rotate:"تغيير الموقّع", transaction:"تم إرسال المعاملة…", success:"تم تأكيد المعاملة.",
     noClaim:"لا توجد جائزة متاحة للاستلام حالياً.", gameModePending:"تكامل مباريات الدوري قيد الإعداد",
@@ -140,7 +140,7 @@ const TEXT = {
     payout:"Ödül paylaşımı", openGame:"Oyunu aç",
     portalNote:"Lig, gerekli kadro tamamlandığında ve aktif bir Network100 sahibi sözleşme penceresinde başlattığında yürütülür. Ödül varlığı ve tutarı dağıtılan sözleşmeden okunur; test ağı tokenı gerçek USDT değildir.",
     explorer:"BscScan'de aç", readOnly:"Salt okunur bağlantı", account:"Oyuncu hesabı",
-    resultAuthority:"Sonuç imzalayıcısı", keyAuthority:"Anahtar döndürme yetkilisi", serviceStatus:"Cloudflare hizmeti", serviceSigner:"Cloudflare imzalayıcı EOA", signerMatch:"İmzalayıcı doğrulaması", serviceReady:"İmzalama ve zincire gönderme hazır", servicePending:"Yapılandırıldı; Game bağlı değil veya imzalayıcı eşleşmiyor", serviceUnavailable:"Hizmet kullanılamıyor", gameNotLinked:"Game sözleşmesi bağlı değil", signerMatched:"Zincirdeki imzalayıcıyla eşleşiyor", signerMismatch:"Zincirdeki imzalayıcıyla eşleşmiyor",
+    resultAuthority:"Sonuç imzalayıcısı", keyAuthority:"Anahtar döndürme yetkilisi", serviceStatus:"Cloudflare hizmeti", serviceSigner:"Cloudflare imzalayıcı EOA", signerMatch:"İmzalayıcı doğrulaması", cloudflareSignerUnavailable:"Cloudflare imzalayıcı adresi kullanılamıyor. Worker sağlığını kontrol edin.", mustMatchCloudflareSigner:"Yeni zincir üstü imzalayıcı, yapılandırılmış Cloudflare EOA ile aynı olmalıdır.", serviceReady:"İmzalama ve zincire gönderme hazır", servicePending:"Yapılandırıldı; Game bağlı değil veya imzalayıcı eşleşmiyor", serviceUnavailable:"Hizmet kullanılamıyor", gameNotLinked:"Game sözleşmesi bağlı değil", signerMatched:"Zincirdeki imzalayıcıyla eşleşiyor", signerMismatch:"Zincirdeki imzalayıcıyla eşleşmiyor",
     networkAdminTitle:"Tek seferlik Network100 Game bağlantısı", networkAdminDesc:"Yalnızca Founder işlemi. Game sözleşmesi önce BNB Smart Chain Testnet'te dağıtılmış olmalıdır.", linkGameContract:"Game sözleşmesini bağla", founderOnly:"Game sözleşmesini yalnızca yapılandırılmış Network100 Founder bağlayabilir.", adminTitle:"Yetkili sonuç imzalayıcısı yönetimi", signerPlaceholder:"Yeni imzalayıcı EOA adresi",
     rotate:"İmzalayıcıyı değiştir", transaction:"İşlem gönderildi…", success:"İşlem onaylandı.",
     noClaim:"Şu anda alınabilecek ödül yok.", gameModePending:"Lig maç entegrasyonu beklemede",
@@ -175,7 +175,7 @@ const TEXT = {
     payout:"Распределение приза", openGame:"Открыть игру",
     portalNote:"Лига запускается только после набора нужного состава и старта активным владельцем Network100 в разрешённое контрактом время. Актив и сумма приза берутся из контракта; тестовый токен не является настоящим USDT.",
     explorer:"Открыть в BscScan", readOnly:"Только чтение", account:"Аккаунт игрока",
-    resultAuthority:"Подписант результата", keyAuthority:"Полномочие ротации ключа", serviceStatus:"Сервис Cloudflare", serviceSigner:"Адрес подписанта Cloudflare", signerMatch:"Проверка подписанта", serviceReady:"Готов к подписи и отправке результата", servicePending:"Настроен; Game не подключён или подписант не синхронизирован", serviceUnavailable:"Сервис недоступен", gameNotLinked:"Контракт Game не подключён", signerMatched:"Совпадает с подписантом в сети", signerMismatch:"Не совпадает с подписантом в сети",
+    resultAuthority:"Подписант результата", keyAuthority:"Полномочие ротации ключа", serviceStatus:"Сервис Cloudflare", serviceSigner:"Адрес подписанта Cloudflare", signerMatch:"Проверка подписанта", cloudflareSignerUnavailable:"Адрес подписанта Cloudflare недоступен. Проверьте Worker.", mustMatchCloudflareSigner:"Новый подписант в сети должен совпадать с настроенным EOA Cloudflare.", serviceReady:"Готов к подписи и отправке результата", servicePending:"Настроен; Game не подключён или подписант не синхронизирован", serviceUnavailable:"Сервис недоступен", gameNotLinked:"Контракт Game не подключён", signerMatched:"Совпадает с подписантом в сети", signerMismatch:"Не совпадает с подписантом в сети",
     networkAdminTitle:"Однократная привязка Game к Network100", networkAdminDesc:"Только для Founder. Контракт Game должен быть заранее развёрнут в BNB Smart Chain Testnet.", linkGameContract:"Привязать контракт Game", founderOnly:"Привязать Game может только указанный Founder Network100.", adminTitle:"Управление подписантом результата (только уполномоченному)", signerPlaceholder:"Адрес нового EOA-подписанта",
     rotate:"Сменить подписанта", transaction:"Транзакция отправлена…", success:"Транзакция подтверждена.",
     noClaim:"Сейчас нет доступного приза.", gameModePending:"Интеграция лиги ожидает подключения",
@@ -209,7 +209,7 @@ const TEXT = {
     payout:"奖励分配", openGame:"打开游戏",
     portalNote:"只有在达到所需人数且活跃的 Network100 所有者在合约时间窗口内启动后，联赛才会进行。奖励资产和金额读取自已部署合约；测试网代币不是真实 USDT。",
     explorer:"在 BscScan 中查看", readOnly:"只读连接", account:"玩家账户",
-    resultAuthority:"结果签名者", keyAuthority:"密钥轮换权限", serviceStatus:"Cloudflare 服务", serviceSigner:"Cloudflare 签名者地址", signerMatch:"签名者验证", serviceReady:"已准备好签名并提交结果", servicePending:"已配置；Game 合约尚未连接或签名者未同步", serviceUnavailable:"服务暂不可用", gameNotLinked:"Game 合约未连接", signerMatched:"与链上签名者匹配", signerMismatch:"与链上签名者不匹配",
+    resultAuthority:"结果签名者", keyAuthority:"密钥轮换权限", serviceStatus:"Cloudflare 服务", serviceSigner:"Cloudflare 签名者地址", signerMatch:"签名者验证", cloudflareSignerUnavailable:"无法获取 Cloudflare 签名者地址，请检查 Worker 健康状态。", mustMatchCloudflareSigner:"新的链上签名者必须与 Cloudflare 当前配置的 EOA 地址一致。", serviceReady:"已准备好签名并提交结果", servicePending:"已配置；Game 合约尚未连接或签名者未同步", serviceUnavailable:"服务暂不可用", gameNotLinked:"Game 合约未连接", signerMatched:"与链上签名者匹配", signerMismatch:"与链上签名者不匹配",
     networkAdminTitle:"一次性连接 Network100 与 Game 合约", networkAdminDesc:"仅限 Founder 操作；必须先在 BNB Smart Chain 测试网上部署 Game 合约。", linkGameContract:"连接 Game 合约", founderOnly:"只有配置的 Network100 Founder 可以连接 Game 合约。", adminTitle:"结果签名者管理（仅授权账户）", signerPlaceholder:"新签名者 EOA 地址",
     rotate:"轮换签名者", transaction:"交易已发送…", success:"交易已确认。",
     noClaim:"目前没有可领取的奖励。", gameModePending:"联赛比赛集成待完成",
@@ -243,7 +243,7 @@ const TEXT = {
     payout:"Reparto del premio", openGame:"Abrir juego",
     portalNote:"La liga solo se ejecuta al alcanzar el cupo requerido y cuando un Owner activo de Network100 la inicia dentro de la ventana del contrato. El activo y el importe se leen del contrato; un token de prueba no es USDT real.",
     explorer:"Abrir en BscScan", readOnly:"Conexión de solo lectura", account:"Cuenta del jugador",
-    resultAuthority:"Firmante del resultado", keyAuthority:"Autoridad de rotación de claves", serviceStatus:"Servicio Cloudflare", serviceSigner:"Firmante EOA de Cloudflare", signerMatch:"Verificación del firmante", serviceReady:"Listo para firmar y enviar resultados", servicePending:"Configurado; Game no está vinculado o el firmante no coincide", serviceUnavailable:"Servicio no disponible", gameNotLinked:"Contrato Game no vinculado", signerMatched:"Coincide con el firmante on-chain", signerMismatch:"No coincide con el firmante on-chain",
+    resultAuthority:"Firmante del resultado", keyAuthority:"Autoridad de rotación de claves", serviceStatus:"Servicio Cloudflare", serviceSigner:"Firmante EOA de Cloudflare", signerMatch:"Verificación del firmante", cloudflareSignerUnavailable:"La dirección del firmante de Cloudflare no está disponible. Comprueba el Worker.", mustMatchCloudflareSigner:"El nuevo firmante on-chain debe coincidir con el EOA configurado en Cloudflare.", serviceReady:"Listo para firmar y enviar resultados", servicePending:"Configurado; Game no está vinculado o el firmante no coincide", serviceUnavailable:"Servicio no disponible", gameNotLinked:"Contrato Game no vinculado", signerMatched:"Coincide con el firmante on-chain", signerMismatch:"No coincide con el firmante on-chain",
     networkAdminTitle:"Vinculación única de Game con Network100", networkAdminDesc:"Solo para el Founder. El contrato Game debe estar desplegado previamente en BNB Smart Chain Testnet.", linkGameContract:"Vincular contrato Game", founderOnly:"Solo el Founder configurado de Network100 puede vincular el contrato Game.", adminTitle:"Gestión del firmante de resultados (solo autorizado)", signerPlaceholder:"Dirección EOA del nuevo firmante",
     rotate:"Rotar firmante", transaction:"Transacción enviada…", success:"Transacción confirmada.",
     noClaim:"No hay ningún premio disponible para reclamar.", gameModePending:"Integración de partidas de liga pendiente",
@@ -277,7 +277,7 @@ const TEXT = {
     payout:"Divisão do prémio", openGame:"Abrir jogo",
     portalNote:"A liga só decorre quando a capacidade exigida é atingida e um Owner ativo da Network100 a inicia dentro da janela do contrato. O ativo e o montante são lidos do contrato; um token de teste não é USDT real.",
     explorer:"Abrir no BscScan", readOnly:"Ligação somente leitura", account:"Conta do jogador",
-    resultAuthority:"Assinante do resultado", keyAuthority:"Autoridade de rotação de chave", serviceStatus:"Serviço Cloudflare", serviceSigner:"Assinante EOA da Cloudflare", signerMatch:"Verificação do assinante", serviceReady:"Pronto para assinar e enviar resultados", servicePending:"Configurado; Game não está ligado ou o assinante não coincide", serviceUnavailable:"Serviço indisponível", gameNotLinked:"Contrato Game não ligado", signerMatched:"Corresponde ao assinante on-chain", signerMismatch:"Não corresponde ao assinante on-chain",
+    resultAuthority:"Assinante do resultado", keyAuthority:"Autoridade de rotação de chave", serviceStatus:"Serviço Cloudflare", serviceSigner:"Assinante EOA da Cloudflare", signerMatch:"Verificação do assinante", cloudflareSignerUnavailable:"O endereço do assinante Cloudflare não está disponível. Verifique o Worker.", mustMatchCloudflareSigner:"O novo assinante on-chain deve corresponder ao EOA configurado na Cloudflare.", serviceReady:"Pronto para assinar e enviar resultados", servicePending:"Configurado; Game não está ligado ou o assinante não coincide", serviceUnavailable:"Serviço indisponível", gameNotLinked:"Contrato Game não ligado", signerMatched:"Corresponde ao assinante on-chain", signerMismatch:"Não corresponde ao assinante on-chain",
     networkAdminTitle:"Ligação única do Game à Network100", networkAdminDesc:"Operação exclusiva do Founder. O contrato Game deve estar previamente implantado na BNB Smart Chain Testnet.", linkGameContract:"Ligar contrato Game", founderOnly:"Apenas o Founder configurado da Network100 pode ligar o contrato Game.", adminTitle:"Gestão do assinante do resultado (apenas autorizado)", signerPlaceholder:"Endereço EOA do novo assinante",
     rotate:"Rodar assinante", transaction:"Transação enviada…", success:"Transação confirmada.",
     noClaim:"Não há prémio disponível para reclamar.", gameModePending:"Integração de partidas da liga pendente",
@@ -291,7 +291,8 @@ const state = {
   readProvider: null, walletProvider: null, web3Provider: null, signer: null,
   wallet: null, network100: null, game: null, token: null, gameAddress: null,
   tokenDecimals: 18, tokenSymbol: "FITD", latestBlockTime: 0, connected: false,
-  currentInfo: null, account: null, currentLeague: null, currentGameConfig: null, _claimable: null
+  currentInfo: null, account: null, currentLeague: null, currentGameConfig: null, _claimable: null,
+  cloudflareSignerAddress: null
 };
 let lang = "en";
 function t(key) { return (TEXT[lang] || TEXT.en)[key] ?? TEXT.en[key] ?? key; }
@@ -337,12 +338,14 @@ async function refreshCloudflareHealth() {
     const response = await fetch(RESULT_API_URL + "/api/health", { cache: "no-store" });
     if (!response.ok) throw new Error("Cloudflare health endpoint returned " + response.status);
     const data = await response.json();
+    state.cloudflareSignerAddress = data.configuredSignerAddress || null;
     setText("cloudflareSignerAddress", data.configuredSignerAddress ? shortenAddress(data.configuredSignerAddress) : "—");
     setText("cloudflareSignerMatch", data.signerMatches ? t("signerMatched") : t("signerMismatch"));
     if (!data.gameContractLinked) setText("cloudflareServiceStatus", t("gameNotLinked"));
     else if (data.signingReady) setText("cloudflareServiceStatus", t("serviceReady"));
     else setText("cloudflareServiceStatus", t("servicePending"));
   } catch {
+    state.cloudflareSignerAddress = null;
     setText("cloudflareServiceStatus", t("serviceUnavailable"));
     setText("cloudflareSignerAddress", "—");
     setText("cloudflareSignerMatch", "—");
@@ -755,6 +758,14 @@ async function rotateSigner() {
   }
   const code = await state.readProvider.getCode(newSigner);
   if (code !== "0x") { setStatus("The new result signer must be an EOA, not a contract.", "error"); return; }
+  if (!state.cloudflareSignerAddress) {
+    setStatus(t("cloudflareSignerUnavailable"), "error");
+    return;
+  }
+  if (newSigner.toLowerCase() !== state.cloudflareSignerAddress.toLowerCase()) {
+    setStatus(t("mustMatchCloudflareSigner"), "error");
+    return;
+  }
   const current = await state.game.Result_Signer();
   if (current.toLowerCase() === newSigner.toLowerCase()) { setStatus("This address is already the result signer.", "warning"); return; }
   await sendTransaction(t("rotate"), () => writeGame().Set_Result_Signer(newSigner));
