@@ -912,6 +912,7 @@ function drawTable() {
   const balls = visualBalls || gameState?.balls || [];
   const cue = balls.find(ball => ball.number === 0 && !ball.potted);
   if (cue && gameState?.status === "active" && !gameState.ballInHand && !animating) {
+    ctx.save();
     const guides = traceAimPaths({ balls }, aimAngle);
     drawGuideSegments(guides.primary, "rgba(255,255,235,.72)", 2.2);
     drawGuideSegments(guides.objectBall, "rgba(255,211,125,.9)", 2.2);
