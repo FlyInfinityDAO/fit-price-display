@@ -397,6 +397,17 @@ async function discoverGame(provider) {
   if (!code || code === "0x") throw new Error("Network100 points to a Game address without deployed bytecode.");
   state.gameAddress = window.ethers.utils.getAddress(address);
   state.game = new window.ethers.Contract(state.gameAddress, window.FI_DAILY_LEAGUE_ABI.game, provider);
+  const [linkedNetwork, gameStablecoin, networkStablecoin] = await Promise.all([
+    state.game.Developers100(),
+    state.game.FITD(),
+    state.network100.Add_Approve_USDT()
+  ]);
+  if (linkedNetwork.toLowerCase() !== NETWORK100_ADDRESS.toLowerCase()) {
+    throw new Error("The linked Game contract references a different Network100 address.");
+  }
+  if (gameStablecoin.toLowerCase() !== networkStablecoin.toLowerCase()) {
+    throw new Error("The linked Game contract and Network100 use different FITD tokens.");
+  }
   return true;
 }
 async function connectWallet() {
@@ -712,6 +723,20 @@ async function linkGameContract() {
     const code = await state.readProvider.getCode(address);
     if (!code || code === "0x") {
       setStatus("The supplied address has no deployed contract bytecode.", "error");
+      return;
+    }
+    const candidateGame = new window.ethers.Contract(address, window.FI_DAILY_LEAGUE_ABI.game, state.readProvider);
+    const [linkedNetwork, gameStablecoin, networkStablecoin] = await Promise.all([
+      candidateGame.Developers100(),
+      candidateGame.FITD(),
+      state.network100.Add_Approve_USDT()
+    ]);
+    if (linkedNetwork.toLowerCase() !== NETWORK100_ADDRESS.toLowerCase()) {
+      setStatus("The candidate Game contract is linked to a different Network100 address.", "error");
+      return;
+    }
+    if (gameStablecoin.toLowerCase() !== networkStablecoin.toLowerCase()) {
+      setStatus("The candidate Game contract uses a different FITD token.", "error");
       return;
     }
   } catch (error) {
