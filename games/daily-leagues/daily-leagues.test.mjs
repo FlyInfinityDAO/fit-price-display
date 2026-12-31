@@ -49,6 +49,16 @@ test("Ludo advances through four opening tables and game links stay unique", () 
   assert.equal(new Set(GAME_CONFIGS.map((game) => game.slug)).size, 7);
 });
 
+
+test("requested Persian Daily Leagues copy is present on the hub and portal", async () => {
+  const hub = await readFile(new URL("./hub-card.js", import.meta.url), "utf8");
+  const portal = await readFile(new URL("./daily-leagues.js", import.meta.url), "utf8");
+  const exactCopy = "هر روز دو برنده قطعی با پاداش تتر تا سقف 300$";
+  assert.ok(hub.includes("لیگ‌های روزانه"));
+  assert.ok(hub.includes(exactCopy));
+  assert.ok(portal.includes(exactCopy));
+});
+
 test("address shortening rejects malformed wallet values", () => {
   assert.equal(shortenAddress("not-an-address"), "—");
   assert.equal(shortenAddress("0x1234567890123456789012345678901234567890"), "0x1234…7890");
