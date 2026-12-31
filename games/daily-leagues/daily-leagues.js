@@ -1,5 +1,5 @@
 import {
-  CHAIN_ID, CHAIN_ID_HEX, CHAIN_NAME, NETWORK100_ADDRESS, RPC_URLS,
+  CHAIN_ID, CHAIN_ID_HEX, CHAIN_NAME, NETWORK100_ADDRESS, NETWORK100_FOUNDER, RPC_URLS,
   EXPLORER_URL, RESULT_API_URL, GAME_CONFIGS, gameById, shortenAddress
 } from "./config.mjs";
 
@@ -533,6 +533,7 @@ async function refreshPortal() {
     const hasGame = await discoverGame(provider);
     setText("networkLabel", CHAIN_NAME + " · " + CHAIN_ID);
     setText("network100Address", shortenAddress(NETWORK100_ADDRESS));
+    showNetworkAdmin();
     $("network100Explorer").href = EXPLORER_URL + "/address/" + NETWORK100_ADDRESS;
     $("network100Explorer").textContent = t("explorer");
     if (!hasGame) {
@@ -542,10 +543,12 @@ async function refreshPortal() {
       $("actionSection").hidden = true;
       $("dailyLeagueStats").hidden = true;
       $("adminSection").hidden = true;
+      showNetworkAdmin();
       renderGames(gameForCurrentDay());
       setStatus(t("noContract"), "warning");
       return;
     }
+    $("networkAdminSection").hidden = true;
     $("contractExplorer").hidden = false;
     $("contractExplorer").href = EXPLORER_URL + "/address/" + state.gameAddress;
     $("contractExplorer").textContent = t("explorer");
@@ -686,6 +689,40 @@ async function callAction(name) {
   if (name === "sync") return sendTransaction(t("sync"), () => contract.Sync_Funding());
   if (name === "claim") return sendTransaction(t("claim"), () => contract.Claim_Prize());
 }
+function showNetworkAdmin() {
+  const isFounder = state.connected && state.wallet &&
+    state.wallet.toLowerCase() === NETWORK100_FOUNDER.toLowerCase();
+  $("networkAdminSection").hidden = !isFounder || !!state.gameAddress;
+}
+async function linkGameContract() {
+  if (!state.connected || !state.signer || !state.network100) {
+    setStatus(t("noWallet"), "warning");
+    return;
+  }
+  if (state.wallet.toLowerCase() !== NETWORK100_FOUNDER.toLowerCase()) {
+    setStatus(t("founderOnly"), "error");
+    return;
+  }
+  const address = $("newGameContractAddress").value.trim();
+  if (!window.ethers.utils.isAddress(address) || address === window.ethers.constants.AddressZero) {
+    setStatus("Enter a valid non-zero Game contract address.", "error");
+    return;
+  }
+  try {
+    const code = await state.readProvider.getCode(address);
+    if (!code || code === "0x") {
+      setStatus("The supplied address has no deployed contract bytecode.", "error");
+      return;
+    }
+  } catch (error) {
+    setStatus(error?.message || String(error), "error");
+    return;
+  }
+  await sendTransaction(t("linkGameContract"), () =>
+    state.network100.connect(state.signer).Set_Game_Contract(address)
+  );
+}
+
 async function rotateSigner() {
   const newSigner = $("newSignerAddress").value.trim();
   if (!window.ethers.utils.isAddress(newSigner) || newSigner === window.ethers.constants.AddressZero) {
@@ -706,6 +743,7 @@ function addListeners() {
   $("syncFundingBtn").addEventListener("click", () => callAction("sync"));
   $("claimPrizeBtn").addEventListener("click", () => callAction("claim"));
   $("rotateSignerBtn").addEventListener("click", rotateSigner);
+  $("linkGameContractBtn").addEventListener("click", linkGameContract);
   document.addEventListener("fi-language-updated", () => {
     currentLanguage(); updateStaticLanguage(); refreshPortal();
   });
