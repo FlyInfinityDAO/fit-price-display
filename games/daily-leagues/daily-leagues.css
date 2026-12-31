@@ -1,0 +1,80 @@
+body.fi-daily-leagues{color:#f0f6ff}
+.daily-leagues-app{width:min(100%,1180px);max-width:1180px}
+.daily-leagues-topbar{min-height:64px}
+.daily-leagues-topbar .brand-name small{display:block;color:#00D9FF;font-size:9px;letter-spacing:.18em}
+.daily-leagues-hero{margin:0 0 20px;text-align:center;padding:clamp(28px,4vw,48px) 22px}
+.daily-leagues-hero h1{font-size:clamp(34px,5vw,54px);margin:10px 0 12px;background:linear-gradient(100deg,#00D9FF,#456CFF,#8B5CF6);background-clip:text;-webkit-background-clip:text;color:transparent}
+.daily-leagues-subtitle{max-width:760px;margin:0 auto;color:#d4e0f6;font-size:clamp(15px,1.8vw,19px);line-height:1.75}
+.daily-league-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.daily-league-chips span{padding:7px 11px;border:1px solid rgba(0,217,255,.32);border-radius:999px;background:rgba(17,28,53,.42);color:#c6d9f4;font-size:11px;font-weight:800}
+.league-contract-panel,.league-actions-panel,.league-live-panel,.player-account-panel,.signer-read-panel,.admin-panel{padding:22px;border:1px solid rgba(190,225,255,.2);border-radius:22px;background:linear-gradient(135deg,rgba(17,28,53,.58),rgba(69,108,255,.13) 58%,rgba(139,92,246,.10));box-shadow:0 12px 30px rgba(3,8,25,.2),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(20px)}
+.league-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.league-section-heading h2{margin:5px 0 0;color:#f0f6ff;font-size:clamp(19px,2.4vw,26px)}
+.league-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.contract-address-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.contract-address-grid>div,.account-grid>div{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px;border:1px solid rgba(190,225,255,.16);border-radius:14px;background:rgba(7,15,34,.3)}
+.contract-address-grid small,.account-grid small{color:#9eb3d6;font-size:11px;font-weight:800}
+.contract-address-grid strong{overflow-wrap:anywhere;color:#f0f6ff;font-size:13px}
+.league-text-link{color:#00D9FF;font-size:12px;font-weight:800;text-decoration:none}
+.league-status-message{margin:16px 0 0;padding:12px 14px;border:1px solid rgba(0,217,255,.2);border-radius:12px;background:rgba(0,217,255,.06);color:#d8e8ff;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.league-status-message[data-kind="success"]{border-color:rgba(36,211,142,.36);color:#b4f4d8}
+.league-status-message[data-kind="warning"]{border-color:rgba(255,191,71,.34);color:#ffe0a6}
+.league-status-message[data-kind="error"]{border-color:rgba(255,103,103,.42);color:#ffc5c5}
+.league-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+.league-overview-grid>.panel{min-width:0;padding:20px;border:1px solid rgba(190,225,255,.18);border-radius:20px;background:linear-gradient(145deg,rgba(17,28,53,.55),rgba(69,108,255,.12));backdrop-filter:blur(18px)}
+.today-game-day{margin-top:14px;color:#00D9FF;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.today-game-panel h2{margin:8px 0;color:#f0f6ff;font-size:clamp(23px,3vw,31px)}
+.today-game-panel p{margin:0;color:#b8c9e6;font-size:13px;line-height:1.6}
+.today-game-capacity{display:flex;align-items:center;gap:9px;margin-top:20px;color:#b8c9e6;font-size:12px}
+.today-game-capacity strong{color:#fff;font-size:20px}
+.timing-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(190,225,255,.12);font-size:12px}
+.timing-row:last-child{border-bottom:0}
+.timing-row>span{color:#aabedc}
+.timing-row>strong{color:#eaf3ff;text-align:end;overflow-wrap:anywhere}
+.timing-panel,.prize-panel{display:flex;flex-direction:column;justify-content:flex-start}
+.timing-phase{margin-top:10px;color:#00D9FF;font-size:12px;font-weight:850}
+.prize-number{display:block;margin:10px 0 13px;color:#e8c66a;font-size:clamp(22px,3vw,30px);overflow-wrap:anywhere}
+.league-actions-panel{margin-bottom:16px}
+.eligibility-note{color:#b5c8e9;font-size:12px;text-align:end}
+.league-action-grid{display:flex;flex-wrap:wrap;gap:10px}
+.league-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid rgba(0,217,255,.42);border-radius:12px;color:#eff8ff;background:rgba(20,40,78,.75);font:inherit;font-size:12px;font-weight:850;cursor:pointer;transition:filter .15s ease,transform .15s ease}
+.league-btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
+.league-btn-primary{border-color:rgba(0,217,255,.58);background:linear-gradient(110deg,rgba(0,217,255,.72),rgba(69,108,255,.72),rgba(139,92,246,.48))}
+.league-btn-gold{border-color:rgba(212,175,55,.52);background:linear-gradient(110deg,rgba(212,175,55,.46),rgba(145,103,28,.32))}
+.league-btn-secondary{background:rgba(17,28,53,.55)}
+.league-explainer{margin:12px 0 0;color:#8fa8ce;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.league-caution{margin:12px 0 0;padding:12px 14px;border-left:3px solid #d4af37;border-radius:8px;background:rgba(212,175,55,.08);color:#e7dcb9;font-size:12px;line-height:1.7}
+.league-live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.league-live-grid>.panel{min-width:0;padding:20px;border:1px solid rgba(190,225,255,.18);border-radius:20px;background:linear-gradient(145deg,rgba(17,28,53,.55),rgba(69,108,255,.12));backdrop-filter:blur(18px)}
+.league-live-panel h2{margin:6px 0;font-size:22px}
+.league-id-label{display:flex;flex-direction:column;gap:4px;text-align:end}
+.league-id-label small{color:#9eb3d6;font-size:11px}
+.league-id-label strong{color:#e8c66a;font-size:20px}
+.candidate-list{display:grid;gap:8px;margin-top:12px}
+.candidate-row{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border:1px solid rgba(190,225,255,.12);border-radius:10px;background:rgba(4,13,32,.24);color:#eaf2ff;font-size:12px}
+.candidate-row span:last-child{color:#9eb3d6}
+.account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.account-grid strong{color:#f0f6ff;font-size:16px;overflow-wrap:anywhere}
+.signer-read-panel h2{margin:6px 0 14px}
+.admin-signer-row{display:flex;gap:10px}
+.admin-signer-row input{min-width:0;flex:1;padding:11px 13px;border:1px solid rgba(0,217,255,.26);border-radius:10px;background:rgba(4,13,32,.45);color:#fff}
+.schedule-section{margin:28px 0 20px}
+.schedule-section>.league-section-heading{margin:0 4px 14px}
+.schedule-section h2{margin:5px 0;color:#f0f6ff}
+.daily-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.league-game-card{display:flex;min-width:0;flex-direction:column;gap:8px;padding:18px;border:1px solid rgba(190,225,255,.2);border-radius:18px;background:linear-gradient(135deg,rgba(17,28,53,.48),rgba(69,108,255,.13));box-shadow:0 10px 25px rgba(3,8,25,.16)}
+.league-game-card.is-today{border-color:rgba(0,217,255,.64);box-shadow:0 0 20px rgba(0,217,255,.12),0 10px 25px rgba(3,8,25,.16)}
+.league-game-day{color:#00D9FF;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.league-game-card h3{margin:0;color:#f1f7ff;font-size:20px}
+.league-game-card p{margin:0;color:#c1cde5;font-size:12px;line-height:1.6}
+.league-game-card small{color:#8fa8ce;font-size:11px;line-height:1.5}
+.league-open-game{margin-top:auto;padding-top:7px;color:#00D9FF;font-size:12px;font-weight:900;text-decoration:none}
+.league-disclaimer{display:flex;align-items:flex-start;gap:12px;margin:22px 0;padding:15px 18px;border:1px solid rgba(212,175,55,.3);border-radius:14px;background:rgba(212,175,55,.07);color:#d8d5c7;font-size:12px;line-height:1.7}
+.league-disclaimer strong{color:#f3d37a;white-space:nowrap}
+.daily-leagues-footer{margin:25px 0 10px;padding:20px 10px;border-top:1px solid rgba(190,225,255,.14);text-align:center;color:#91a5c7;font-size:12px;line-height:1.7}
+.daily-leagues-footer strong{color:#e9f2ff;letter-spacing:.08em}
+.daily-leagues-footer a{color:#00D9FF;text-decoration:none}
+[hidden]{display:none!important}
+@media(hover:hover){.league-btn:not(:disabled):hover{filter:brightness(1.13);transform:translateY(-1px)}.league-open-game:hover,.league-text-link:hover{text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:900px){.daily-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.league-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prize-panel{grid-column:span 2}}
+@media(max-width:650px){body.fi-daily-leagues{padding:10px}.daily-leagues-topbar{padding:9px;gap:8px}.daily-leagues-topbar .topbar-actions{gap:7px}.daily-leagues-topbar .dashboard-link{display:none}.daily-leagues-hero{padding:25px 14px}.league-contract-panel,.league-actions-panel,.league-live-grid>.panel,.player-account-panel,.signer-read-panel,.admin-panel{padding:16px}.league-section-heading{align-items:flex-start;flex-direction:column}.league-heading-actions{justify-content:flex-start}.contract-address-grid{grid-template-columns:1fr}.league-overview-grid{grid-template-columns:1fr}.prize-panel{grid-column:auto}.league-live-grid{grid-template-columns:1fr}.daily-game-grid{grid-template-columns:1fr}.account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.league-action-grid{display:grid;grid-template-columns:1fr}.league-btn{width:100%}.admin-signer-row{flex-direction:column}.eligibility-note{text-align:start}}
