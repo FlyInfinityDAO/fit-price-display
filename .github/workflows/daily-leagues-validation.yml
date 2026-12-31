@@ -1,0 +1,93 @@
+name: Fly Infinity Daily Leagues Validation
+
+on:
+  pull_request:
+    paths:
+      - "games/daily-leagues/**"
+      - "games/shared-daily-league-link.js"
+      - "games/shared-daily-league-link.css"
+      - "games/index.html"
+      - "walletconnect-bridge.js"
+      - "sw.js"
+      - "games/chess-arena/build-pages.sh"
+      - ".github/workflows/daily-leagues-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "games/daily-leagues/**"
+      - "games/shared-daily-league-link.js"
+      - "games/shared-daily-league-link.css"
+      - "games/index.html"
+      - "walletconnect-bridge.js"
+      - "sw.js"
+      - "games/chess-arena/build-pages.sh"
+      - ".github/workflows/daily-leagues-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-leagues-validation-\${{ github.workflow }}-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portal:
+    name: Validate portal, seven game links and integrated Pages build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser source syntax
+        run: |
+          set -euo pipefail
+          node --check games/daily-leagues/daily-leagues.js
+          node --check games/daily-leagues/hub-card.js
+          node --check games/shared-daily-league-link.js
+          node --check games/daily-leagues/config.mjs
+          node --check games/daily-leagues/contract-abi.js
+      - name: Test contract schedule and browser action surface
+        run: node --test games/daily-leagues/daily-leagues.test.mjs
+      - name: Verify all seven game pages point to their own league ID
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq "shared-daily-league-link.js?gameId=1" games/chess-arena/index.html
+          grep -Fq "shared-daily-league-link.js?gameId=2" games/backgammon/index.html
+          grep -Fq "shared-daily-league-link.js?gameId=3" games/hokm/index.html
+          grep -Fq "shared-daily-league-link.js?gameId=4" games/ludo/index.html
+          grep -Fq "shared-daily-league-link.js?gameId=5" games/snakes-and-ladders/index.html
+          grep -Fq "shared-daily-league-link.js?gameId=6" games/eight-ball/index.html
+          grep -Fq "shared-daily-league-link.js?gameId=7" games/snooker/index.html
+          grep -Fq "daily-leagues/hub-card.js" games/index.html
+          grep -Fq "daily-leagues/hub-card.css" games/index.html
+      - name: Build complete integrated Cloudflare Pages site
+        run: |
+          bash games/chess-arena/build-pages.sh
+          test -s dist/games/daily-leagues/index.html
+          test -s dist/games/daily-leagues/daily-leagues.js
+          test -s dist/games/shared-daily-league-link.js
+          test -s dist/games/shared-daily-league-link.css
+
+  signer-worker:
+    name: Validate Cloudflare result-signing Worker
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: games/daily-leagues/worker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Worker dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check Worker source
+        run: npm run check
+      - name: Run result signing and authorization tests
+        run: npm test
