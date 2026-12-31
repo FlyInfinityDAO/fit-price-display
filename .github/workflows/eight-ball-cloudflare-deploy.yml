@@ -137,6 +137,7 @@ jobs:
           node --input-type=module <<'NODE'
           const base = "https://fly-eight-ball-api.flyinfinityplatform.workers.dev";
           const origin = "https://flyinfinityverse.github.io";
+          const pagesOrigin = "https://fly-hokm-preview.pages.dev";
           const address = "0x1111111111111111111111111111111111111111";
           const response = await fetch(base + "/api/auth/challenge", {
             method: "POST",
@@ -162,5 +163,19 @@ jobs:
             console.error("Invalid signature was not safely rejected:", rejected);
             process.exit(1);
           }
-          console.log("Wallet challenge saved in D1; malformed signature rejected; CORS verified.");
+          const pagesPreflight = await fetch(base + "/api/auth/challenge", {
+            method: "OPTIONS",
+            headers: {
+              "Origin": pagesOrigin,
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type"
+            },
+            cache: "no-store"
+          });
+          if (pagesPreflight.status !== 204 ||
+              pagesPreflight.headers.get("access-control-allow-origin") !== pagesOrigin) {
+            console.error("Eight Ball Cloudflare Pages CORS preflight failed:", pagesPreflight.status);
+            process.exit(1);
+          }
+          console.log("Wallet challenge saved in D1; malformed signature rejected; GitHub and Cloudflare Pages CORS verified.");
           NODE
