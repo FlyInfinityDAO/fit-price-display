@@ -63,4 +63,6 @@ The Cloudflare Worker:
 
 The signing and relay Worker does **not** execute or prove the game rules. The result request must come from a trusted server-side game engine after it has validated the full official tournament bracket/replay. Existing private rooms, CPU matches and local practice are not automatically league matches. Each game Worker still needs its league-specific roster/bracket integration. Snooker is currently local practice only and needs an authoritative online Worker before it can produce official league outcomes.
 
+The existing online room APIs for Chess, Backgammon, Hokm, Ludo, Snakes & Ladders and Eight Ball currently enforce their regular BNB Smart Chain Mainnet wallet-access flow (chain ID 56). That room mode is distinct from this contract testnet portal on chain ID 97. Before official league matches are enabled, each game Worker must be adapted to the target chain and must create/authorize matches from the on-chain selected roster, then validate the full tournament progression before calling the private result-signing flow.
+
 No private key or internal engine token is stored in this site repository or sent to browser code.
