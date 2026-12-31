@@ -62,5 +62,7 @@ test("browser ABI exposes the public player actions but not client-side result s
     "Get_Today_UTC_Info", "Get_Game_Config", "Get_Daily_Candidates",
     "Get_League_Players", "Get_Prize_Accounting", "Player_Account", "Claimable_Prize"
   ]) assert.ok(abi.includes(fn), "missing " + fn);
+  assert.ok(abi.includes("tuple(address wallet,uint64 ownerId)[] page"), "candidate page ABI must use Ethers tuple syntax");
+  assert.ok(!abi.includes("returns ((address wallet,uint64 ownerId)[] page)"), "invalid tuple ABI syntax must not return");
   assert.ok(!abi.includes("function Submit_League_Result"), "result settlement must remain server-signed");
 });
