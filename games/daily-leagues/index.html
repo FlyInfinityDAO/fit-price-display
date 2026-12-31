@@ -48,11 +48,11 @@
 
   <section class="hero daily-leagues-hero">
     <div class="eyebrow">FLY INFINITY · SEVEN GAMES · ONE DAILY LEAGUE</div>
-    <h1 id="page-title">Daily Leagues</h1>
-    <p class="daily-leagues-subtitle">Two daily prize recipients, with awards up to $300 — governed by the Fly Infinity Game contract.</p>
+    <h1 id="page-title" data-t="pageTitle">Daily Leagues</h1>
+    <p class="daily-leagues-subtitle" data-t="pageSubtitle">Every day, two confirmed winners with USDT prizes up to $300.</p>
     <div class="daily-league-chips">
-      <span>BNB Smart Chain Testnet · chain ID 97</span>
-      <span>UTC schedule · on-chain registration</span>
+      <span data-t="testnetChip">BNB Smart Chain Testnet · chain ID 97</span>
+      <span data-t="utcChip">UTC schedule · on-chain registration</span>
     </div>
   </section>
 
@@ -102,7 +102,7 @@
 
   <section id="actionSection" class="panel league-actions-panel" hidden>
     <div class="league-section-heading">
-      <div><div class="eyebrow">ON-CHAIN PLAYER ACTIONS</div><h2>League participation</h2></div>
+      <div><div class="eyebrow" data-t="actionsEyebrow">ON-CHAIN PLAYER ACTIONS</div><h2 data-t="actionsHeading">League participation</h2></div>
       <span id="eligibilityNote" class="eligibility-note">Connect a wallet to check Network100 ownership.</span>
     </div>
     <div class="league-action-grid" id="playerActions" hidden>
@@ -143,17 +143,17 @@
     <div class="league-section-heading"><div><div class="eyebrow" data-t="account">Player account</div><h2 id="connectedWallet">Wallet not connected</h2></div></div>
     <div class="account-grid">
       <div><small data-t="claimable">Your claimable prize</small><strong id="claimablePrize">—</strong></div>
-      <div><small>Earned</small><strong id="accountEarned">—</strong></div>
-      <div><small>Claimed</small><strong id="accountClaimed">—</strong></div>
-      <div><small>Leagues joined</small><strong id="accountLeagues">—</strong></div>
-      <div><small>First places</small><strong id="accountFirstPlaces">—</strong></div>
-      <div><small>Second places</small><strong id="accountSecondPlaces">—</strong></div>
+      <div><small data-t="earnedLabel">Earned prizes</small><strong id="accountEarned">—</strong></div>
+      <div><small data-t="claimedLabel">Claimed prizes</small><strong id="accountClaimed">—</strong></div>
+      <div><small data-t="leaguesJoinedLabel">Leagues joined</small><strong id="accountLeagues">—</strong></div>
+      <div><small data-t="firstPlacesLabel">First places</small><strong id="accountFirstPlaces">—</strong></div>
+      <div><small data-t="secondPlacesLabel">Second places</small><strong id="accountSecondPlaces">—</strong></div>
     </div>
   </section>
 
   <section class="panel signer-read-panel">
     <div class="eyebrow">TRUST AND VERIFICATION</div>
-    <h2>Official result authority</h2>
+    <h2 data-t="resultHeading">Official result authority</h2>
     <div class="timing-row"><span data-t="resultAuthority">Result signer</span><strong id="resultSigner">—</strong></div>
     <div class="timing-row"><span data-t="keyAuthority">Key-rotation authority</span><strong id="keyAuthority">—</strong></div>
     <div class="timing-row"><span data-t="serviceStatus">Cloudflare service</span><strong id="cloudflareServiceStatus">Checking…</strong></div>
@@ -180,18 +180,18 @@
   </section>
 
   <section class="schedule-section">
-    <div class="league-section-heading"><div><div class="eyebrow" data-t="schedule">Weekly schedule</div><h2>Seven games. One contract.</h2></div></div>
+    <div class="league-section-heading"><div><div class="eyebrow" data-t="schedule">Weekly schedule</div><h2 data-t="scheduleHeading">Seven games. One contract.</h2></div></div>
     <div id="dailyGameGrid" class="daily-game-grid"></div>
   </section>
 
   <aside class="league-disclaimer">
-    <strong>Important</strong>
+    <strong data-t="importantHeading">Important</strong>
     <span data-t="portalNote">The league runs only after the required roster size is reached and an eligible Network100 Owner starts it during the contract window. The displayed prize asset and amount come from the deployed contract; a testnet token is not USDT.</span>
   </aside>
 
   <footer class="daily-leagues-footer">
     <strong>FLY INFINITY DAILY LEAGUES</strong>
-    <p>Daily schedule and player actions are read from the Fly Infinity Game contract. Official game outcomes require server-side validation.</p>
+    <p data-t="footerCopy">Daily schedule and player actions are read from the Fly Infinity Game contract. Official outcomes require server-side validation.</p>
     <a href="../index.html">Back to Games</a>
   </footer>
 </main>
