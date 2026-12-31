@@ -44,7 +44,7 @@ jobs:
           node --check sw.js
       - name: Test rules, physics, groups and 8-ball finish conditions
         run: node --test games/eight-ball/js/eight-ball-engine.test.mjs games/eight-ball/js/eight-ball-aim.test.mjs
-      - name: Verify the six-game hub and offline cache
+      - name: Verify the seven-game hub and offline cache
         shell: bash
         run: |
           set -euo pipefail
@@ -54,22 +54,29 @@ jobs:
           const sw = fs.readFileSync("sw.js", "utf8");
           const eightBallCss = fs.readFileSync("games/eight-ball/css/eight-ball.css", "utf8");
           const cards = [...hub.matchAll(/<article class="game-card">/g)].length;
-          if (cards !== 6) throw new Error("Expected six game cards, found " + cards);
+          if (cards !== 7) throw new Error("Expected seven game cards, found " + cards);
           for (const language of ["en", "fa", "ar", "tr", "ru", "zh", "es", "pt"]) {
             if (!hub.includes("eightBallTitle:")) throw new Error("Eight Ball localization dictionary missing.");
           }
           if (!hub.includes('href="./eight-ball/"')) throw new Error("Eight Ball hub link missing.");
+          if (!hub.includes('href="./snooker/"')) throw new Error("Snooker hub link missing.");
           for (const asset of [
             "./games/eight-ball/index.html",
             "./games/eight-ball/css/eight-ball.css",
             "./games/eight-ball/js/eight-ball-engine.js",
             "./games/eight-ball/js/eight-ball.js",
             "./games/eight-ball/js/eight-ball-view.js",
-            "./games/eight-ball/js/eight-ball-aim.js"
+            "./games/eight-ball/js/eight-ball-aim.js",
+            "./games/snooker/index.html",
+            "./games/snooker/css/snooker.css",
+            "./games/snooker/js/snooker-engine.js",
+            "./games/snooker/js/snooker-view.js",
+            "./games/snooker/js/snooker-aim.js",
+            "./games/snooker/js/snooker.js"
           ]) {
             if (!sw.includes(asset)) throw new Error("Eight Ball PWA precache missing " + asset);
           }
-          if (!/CACHE_VERSION = "v24"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
+          if (!/CACHE_VERSION = "v25"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
           const tableShellRule = eightBallCss.match(/\.pool-table-shell\{([^}]*)\}/)?.[1] || "";
           if (!/position:relative/.test(tableShellRule) || !/z-index:1/.test(tableShellRule) ||
               !/isolation:isolate/.test(tableShellRule)) {
@@ -79,7 +86,10 @@ jobs:
           if (!manifest.shortcuts?.some(item => item.url === "/games/eight-ball/")) {
             throw new Error("Eight Ball PWA shortcut is missing.");
           }
-          console.log("Six-game hub, Eight Ball offline cache and PWA shortcut validated.");
+          if (!manifest.shortcuts?.some(item => item.url === "/games/snooker/")) {
+            throw new Error("Snooker PWA shortcut is missing.");
+          }
+          console.log("Seven-game hub, Eight Ball and Snooker offline cache and PWA shortcuts validated.");
           NODE
 
   validate-worker:

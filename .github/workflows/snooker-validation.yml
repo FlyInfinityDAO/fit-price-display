@@ -1,0 +1,130 @@
+name: Fly Infinity Snooker Validation
+
+on:
+  pull_request:
+    paths:
+      - "games/snooker/**"
+      - "games/index.html"
+      - "games/chess-arena/build-pages.sh"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - ".github/workflows/snooker-validation.yml"
+      - ".github/workflows/hokm-github-pages-publish.yml"
+      - ".github/workflows/fly-games-cloudflare-pages-deploy.yml"
+  push:
+    branches: [main, "feature/**"]
+    paths:
+      - "games/snooker/**"
+      - "games/index.html"
+      - "games/chess-arena/build-pages.sh"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - ".github/workflows/snooker-validation.yml"
+      - ".github/workflows/hokm-github-pages-publish.yml"
+      - ".github/workflows/fly-games-cloudflare-pages-deploy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-snooker:
+    name: Validate Snooker frame engine, frontend and release assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript and release configuration syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module --check < games/snooker/js/snooker-engine.js
+          node --input-type=module --check < games/snooker/js/snooker-view.js
+          node --input-type=module --check < games/snooker/js/snooker-aim.js
+          node --input-type=module --check < games/snooker/js/snooker.js
+          node --check sw.js
+          bash -n games/chess-arena/build-pages.sh
+          node -e "JSON.parse(require('node:fs').readFileSync('manifest.webmanifest', 'utf8'))"
+      - name: Test frame scoring, fouls, colour respotting, physics and aiming
+        run: node --test games/snooker/js/snooker-engine.test.mjs
+      - name: Verify the seven-game hub and both production release paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+
+          const hub = fs.readFileSync("games/index.html", "utf8");
+          const sw = fs.readFileSync("sw.js", "utf8");
+          const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+          const html = fs.readFileSync("games/snooker/index.html", "utf8");
+          const css = fs.readFileSync("games/snooker/css/snooker.css", "utf8");
+          const build = fs.readFileSync("games/chess-arena/build-pages.sh", "utf8");
+          const pages = fs.readFileSync(".github/workflows/hokm-github-pages-publish.yml", "utf8");
+          const cloud = fs.readFileSync(".github/workflows/fly-games-cloudflare-pages-deploy.yml", "utf8");
+
+          const cards = [...hub.matchAll(/<article class="game-card">/g)].length;
+          if (cards !== 7) throw new Error("Expected seven game cards, found " + cards);
+          if (!hub.includes('href="./snooker/"')) throw new Error("Snooker hub link is missing.");
+          if (!html.includes("Game ID 7") || !html.includes("Practice page only")) {
+            throw new Error("Snooker page must identify the local-practice scope and Game ID 7.");
+          }
+          if ((hub.match(/snookerTitle:/g) || []).length !== 8) {
+            throw new Error("Snooker title localization must exist in all eight languages.");
+          }
+          if ((hub.match(/snookerIcon:/g) || []).length !== 8) {
+            throw new Error("Snooker icon localization must exist in all eight languages.");
+          }
+
+          for (const asset of [
+            "./games/snooker/index.html",
+            "./games/snooker/css/snooker.css",
+            "./games/snooker/js/snooker-engine.js",
+            "./games/snooker/js/snooker-view.js",
+            "./games/snooker/js/snooker-aim.js",
+            "./games/snooker/js/snooker.js"
+          ]) {
+            if (!sw.includes(asset)) throw new Error("Snooker PWA precache missing " + asset);
+          }
+          if (!/CACHE_VERSION = "v25"/.test(sw)) {
+            throw new Error("PWA cache version must be v25.");
+          }
+          if (!manifest.shortcuts?.some(item => item.url === "/games/snooker/")) {
+            throw new Error("Snooker PWA shortcut is missing.");
+          }
+
+          const tableRule = css.match(/\.snooker-table-shell\{([^}]*)\}/)?.[1] || "";
+          if (!/position:relative/.test(tableRule) || !/z-index:1/.test(tableRule) ||
+              !/isolation:isolate/.test(tableRule)) {
+            throw new Error("Snooker table must be isolated above the ambient animation.");
+          }
+
+          for (const asset of [
+            "games/snooker/index.html",
+            "games/snooker/css/snooker.css",
+            "games/snooker/js/snooker.js",
+            "games/snooker/js/snooker-engine.js",
+            "games/snooker/js/snooker-view.js",
+            "games/snooker/js/snooker-aim.js"
+          ]) {
+            if (!build.includes(asset)) throw new Error("Cloudflare Pages build omits " + asset);
+          }
+          if (!/eight-ball snooker; do/.test(pages)) {
+            throw new Error("GitHub Pages validation does not include Snooker.");
+          }
+          for (const asset of [
+            "site/games/snooker/css/snooker.css",
+            "site/games/snooker/js/snooker.js",
+            "site/games/snooker/js/snooker-engine.js"
+          ]) {
+            if (!pages.includes(asset)) throw new Error("GitHub Pages validation omits " + asset);
+          }
+          if (!cloud.includes("/games/snooker/") ||
+              !cloud.includes("snooker-engine.js")) {
+            throw new Error("Cloudflare Pages deployment does not verify Snooker.");
+          }
+          console.log("Seven-game hub, Snooker localization, PWA cache and both Pages deployment paths validated.");
+          NODE

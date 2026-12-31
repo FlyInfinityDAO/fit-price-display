@@ -70,6 +70,12 @@ jobs:
           test -s dist/games/chess-arena/index.html
           test -s dist/games/backgammon/index.html
           test -s dist/games/ludo/index.html
+          test -s dist/games/snooker/index.html
+          test -s dist/games/snooker/css/snooker.css
+          test -s dist/games/snooker/js/snooker.js
+          test -s dist/games/snooker/js/snooker-engine.js
+          test -s dist/games/snooker/js/snooker-view.js
+          test -s dist/games/snooker/js/snooker-aim.js
 
       - name: Verify the dedicated Cloudflare Pages project exists
         shell: bash
@@ -115,4 +121,10 @@ jobs:
             echo "::error::The Hokm API does not yet allow the Cloudflare Pages production origin."
             exit 1
           }
-          echo "Cloudflare Pages assets and Hokm API CORS origin verified."
+          curl --silent --show-error --fail --retry 12 --retry-delay 5 \
+            "$CF_PAGES_ORIGIN/games/snooker/" -o /tmp/snooker-cloudflare.html
+          grep -Fq 'Fly Infinity Snooker' /tmp/snooker-cloudflare.html
+          curl --silent --show-error --fail \
+            "$CF_PAGES_ORIGIN/games/snooker/js/snooker-engine.js" -o /tmp/snooker-cloudflare-engine.js
+          grep -Fq 'createFrameState' /tmp/snooker-cloudflare-engine.js
+          echo "Cloudflare Pages Snooker assets, other game assets and Hokm API CORS origin verified."

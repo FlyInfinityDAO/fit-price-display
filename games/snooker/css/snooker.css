@@ -1,0 +1,97 @@
+:root{--sn-night:#07170f;--sn-forest:#0c2418;--sn-green:#0d4c32;--sn-lime:#b9e5a5;--sn-gold:#d6b66b;--sn-muted:#a8c0b1;--sn-line:rgba(167,213,183,.2)}
+body.fi-snooker{margin:0;padding:16px;min-height:100vh;color:#eff8f0;background:radial-gradient(ellipse at 50% 0%,rgba(28,110,69,.36),transparent 42%),radial-gradient(ellipse at 100% 80%,rgba(15,76,48,.23),transparent 40%),#07130d;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.fi-snooker *{box-sizing:border-box}.fi-snooker button,.fi-snooker input,.fi-snooker select{font:inherit}
+.snooker-app{width:min(1180px,100%);margin:0 auto}
+.snooker-topbar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;border:1px solid rgba(183,225,194,.22);border-radius:18px;background:rgba(6,23,14,.82);box-shadow:0 12px 34px rgba(0,0,0,.2)}
+.snooker-brand{display:flex;align-items:center;gap:10px;min-width:0;color:#e5f7e8;text-decoration:none;font-size:14px;font-weight:900;letter-spacing:.07em}
+.snooker-brand img{width:36px;height:36px;object-fit:contain;border:1px solid rgba(185,229,165,.65);border-radius:50%}
+.snooker-brand small{display:block;margin-top:3px;color:#a8d7a1;font-size:9px;letter-spacing:.25em}
+.snooker-top-actions{display:flex;align-items:center;gap:10px}
+.snooker-dashboard{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 11px;border:1px solid rgba(132,194,146,.3);border-radius:10px;background:rgba(18,55,34,.5);color:#bfdfc4;text-decoration:none;font-size:10px;font-weight:800;white-space:nowrap}
+.snooker-eyebrow{color:#a7d8a8;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.snooker-hero{padding:42px 18px 30px;text-align:center}
+.snooker-hero h1{margin:8px 0 10px;color:#f4fff5;font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.04em;text-shadow:0 8px 30px rgba(44,150,79,.24)}
+.snooker-hero p{max-width:720px;margin:0 auto;color:#b8cdbb;font-size:clamp(14px,2vw,17px);line-height:1.75}
+.snooker-hero-meta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:#c4dbbf;font-size:12px;font-weight:750}
+.snooker-hero-meta span:first-child{font-size:18px}
+.panel{border:1px solid var(--sn-line);border-radius:19px;background:linear-gradient(140deg,rgba(13,42,26,.94),rgba(7,24,15,.96));box-shadow:0 18px 48px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)}
+.snooker-game-panel{margin-top:4px;padding:18px;background:#07180f!important}
+.snooker-game-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.snooker-game-heading h2{margin:7px 0 5px;color:#f0fff2;font-size:21px}
+.snooker-mode-note{margin:0;color:#9eb8a2;font-size:11px;line-height:1.6}
+.snooker-game-actions{display:flex;gap:8px;flex-wrap:wrap}
+.snooker-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 15px;border:1px solid transparent;border-radius:11px;cursor:pointer;font-size:12px;font-weight:850;letter-spacing:.01em;text-decoration:none;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.snooker-btn:hover:not(:disabled){filter:brightness(1.09);transform:translateY(-1px)}.snooker-btn:disabled{opacity:.42;cursor:not-allowed}
+.snooker-btn-primary{color:#04160b;background:linear-gradient(135deg,#9bd98c,#d5eaa8);box-shadow:0 7px 20px rgba(100,190,103,.18)}
+.snooker-btn-secondary{color:#dff4e3;background:linear-gradient(135deg,rgba(28,91,53,.86),rgba(14,62,38,.9));border-color:rgba(153,219,160,.28)}
+.snooker-btn-ghost{color:#bdd3c0;background:rgba(255,255,255,.045);border-color:rgba(189,224,193,.16)}
+.snooker-scoreboard{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;gap:10px;margin-bottom:13px}
+.snooker-player{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:11px 13px;border:1px solid rgba(171,209,175,.12);border-radius:12px;background:#0b2115;color:#b4c9b5}
+.snooker-player.active{border-color:rgba(168,222,145,.65);background:#123521;box-shadow:inset 0 0 20px rgba(80,156,83,.06)}
+.snooker-player-main{display:flex;align-items:center;gap:10px;min-width:0}
+.snooker-player-marker{display:grid;place-items:center;width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:#193c27;color:#d4ebc7;font-size:9px;font-weight:900}
+.snooker-player-marker.player-two{background:#18344b;color:#c9e6f4}
+.snooker-player small{display:block;color:#b7cdb8;font-size:11px;font-weight:850}
+.snooker-player strong{display:block;margin-top:3px;color:#f0f9e9;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.snooker-player-tag{color:#84a88a;font-size:8px;font-weight:900;letter-spacing:.13em;white-space:nowrap}
+.snooker-vs{text-align:center;color:#648a6a;font-size:10px;font-weight:900;letter-spacing:.18em}
+.snooker-table-shell{position:relative;z-index:1;isolation:isolate;overflow:hidden;padding:12px;border:1px solid rgba(171,132,79,.45);border-radius:15px;background:linear-gradient(145deg,#392719,#130e09 45%,#4a321d);box-shadow:inset 0 1px 0 rgba(255,229,180,.2),0 16px 34px rgba(0,0,0,.38)}
+.snooker-table-label{display:flex;justify-content:space-between;gap:12px;padding:2px 6px 9px;color:#cfb783;font-size:9px;font-weight:900;letter-spacing:.19em}
+.snooker-table-label span:last-child{color:#b6d59f}
+#snookerTable{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:7px;background:#0b492f;touch-action:manipulation;cursor:crosshair}
+.snooker-table-caption{display:flex;justify-content:space-between;gap:10px;padding:9px 6px 0;color:#a7c3a9;font-size:10px}
+.snooker-controls{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(210px,1.3fr) minmax(140px,.7fr);align-items:center;gap:15px;margin-top:14px}
+.snooker-turn-card{display:flex;align-items:center;gap:11px;min-height:76px;padding:11px 13px;border:1px solid rgba(160,207,166,.18);border-radius:12px;background:#0b2115}
+.snooker-turn-dot{width:11px;height:11px;flex:0 0 auto;border-radius:50%;background:#a7e39a;box-shadow:0 0 11px rgba(167,227,154,.6)}
+.snooker-turn-card small{display:block;color:#89a78e;font-size:9px;font-weight:900;letter-spacing:.17em}
+.snooker-turn-card strong{display:block;margin-top:4px;color:#e2f1e2;font-size:13px}
+.snooker-ball-on{display:flex;gap:6px;align-items:center;margin-top:5px;color:#86a88b;font-size:9px;font-weight:850;letter-spacing:.1em}
+.snooker-ball-on b{color:#d5eaa8;font-size:11px;letter-spacing:0}
+.snooker-shot-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.snooker-power-label,.snooker-colour-label{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#96b39a;font-size:9px;font-weight:900;letter-spacing:.12em}
+.snooker-power-label strong{color:#d5eaa8;font-size:11px}
+.snooker-shot-controls input[type=range]{grid-column:1/-1;width:100%;accent-color:#a6d78e}
+.snooker-colour-label{grid-column:1/-1;margin-top:2px}
+.snooker-shot-controls select{grid-column:1/-1;width:100%;min-height:35px;padding:6px 9px;border:1px solid rgba(162,211,170,.25);border-radius:10px;background:#081c11;color:#eff9ef;font-size:11px;outline:none}
+.snooker-action-controls{display:flex;flex-direction:column;gap:8px}
+.snooker-action-controls .snooker-btn{width:100%;min-height:44px}
+.snooker-game-message{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:12px 14px;border:1px solid rgba(157,212,162,.15);border-radius:11px;background:#0b2115;color:#cfe2ce;font-size:12px;line-height:1.6}
+.message-mark{flex:0 0 auto;color:#b7db9d;font-size:13px}
+.snooker-rules-note{margin:9px 0 0;color:#829c86;font-size:10px;line-height:1.7;text-align:center}
+.snooker-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.snooker-info-card{padding:18px;border:1px solid rgba(167,213,183,.16);border-radius:16px;background:#091b12}
+.snooker-info-card h3{margin:7px 0 13px;color:#e7f3e7;font-size:16px}
+.snooker-ball-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.snooker-ball-values span{display:flex;align-items:center;gap:5px;min-width:0;padding:8px 7px;border:1px solid rgba(155,217,140,.1);border-radius:8px;background:#0d2417;color:#b5cbb7;font-size:10px}
+.snooker-ball-values b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+.snooker-ball-values strong{margin-left:auto;color:#e5f3d9;font-size:11px}
+.ball-dot{width:10px;height:10px;flex:0 0 auto;border-radius:50%;box-shadow:inset -2px -2px 3px rgba(0,0,0,.4)}
+.ball-dot.red{background:#b5232e}.ball-dot.yellow{background:#f4d43b}.ball-dot.green{background:#187c4a}.ball-dot.brown{background:#8b4e2e}.ball-dot.blue{background:#2f70c7}.ball-dot.pink{background:#e98aac}.ball-dot.black{background:#161616}
+.snooker-steps{display:grid;gap:8px;padding-left:19px;margin:0;color:#a9c1ad;font-size:11px;line-height:1.65}
+.snooker-footer{display:flex;flex-direction:column;align-items:center;gap:7px;padding:24px 12px 12px;color:#8eaa91;text-align:center;font-size:11px}
+.snooker-footer strong{color:#cfe5cc;letter-spacing:.12em}
+.snooker-footer-meta{color:#627c67;font-size:9px;line-height:1.6}
+.fi-snooker .fi-game-language-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.fi-snooker #languageMenu:not(.open){display:none!important}
+.fi-snooker #languageMenu.open{position:fixed!important;z-index:10000!important;display:grid!important;max-height:calc(100dvh - 24px);overflow:auto}
+.fi-snooker a:focus-visible,.fi-snooker button:focus-visible,.fi-snooker input:focus-visible,.fi-snooker select:focus-visible{outline:2px solid #bce7a8;outline-offset:3px}
+@media(max-width:850px){.snooker-game-heading{align-items:flex-start;flex-direction:column}.snooker-game-actions{width:100%}.snooker-game-actions .snooker-btn{flex:1}.snooker-controls{grid-template-columns:1fr 1fr}.snooker-turn-card{grid-column:1/-1}}
+@media(max-width:700px){.snooker-ball-values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ body.fi-snooker{padding:9px}.snooker-topbar{padding:8px 9px;gap:5px;min-height:53px}
+ .snooker-brand{gap:7px;font-size:11px}.snooker-brand img{width:29px;height:29px}
+ .snooker-dashboard{min-height:34px;padding:6px 8px;font-size:10px}.snooker-top-actions{gap:5px}
+ .snooker-hero{padding:30px 8px 22px}.snooker-hero h1{font-size:38px}
+ .snooker-game-panel{padding:12px}.snooker-player{padding:8px 7px;gap:5px}
+ .snooker-player-main{gap:6px}.snooker-player-marker{width:24px;height:24px}
+ .snooker-player small{font-size:9px}.snooker-player strong{font-size:20px}
+ .snooker-player-tag{font-size:7px;letter-spacing:.06em}
+ .snooker-scoreboard{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:5px}
+ .snooker-table-shell{padding:7px}#snookerTable{aspect-ratio:1/2}
+ .snooker-table-label{font-size:8px;letter-spacing:.11em}.snooker-table-caption{font-size:8px}
+ .snooker-controls{grid-template-columns:1fr}.snooker-turn-card{grid-column:auto}
+ .snooker-shot-controls{grid-template-columns:1fr 1fr}
+ .snooker-action-controls{display:grid;grid-template-columns:1fr 1fr}
+ .snooker-info-grid{grid-template-columns:1fr}.snooker-info-card{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.fi-snooker *, .fi-snooker *::before,.fi-snooker *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
