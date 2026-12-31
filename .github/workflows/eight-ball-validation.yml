@@ -95,7 +95,7 @@ jobs:
           ]) {
             if (!sw.includes(asset)) throw new Error("Eight Ball PWA precache missing " + asset);
           }
-          if (!/CACHE_VERSION = "v26"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
+          if (!/CACHE_VERSION = "v27"/.test(sw)) throw new Error("PWA cache version was not refreshed.");
           if (!sw.includes("./games/shared-cue-ball-audio.js")) throw new Error("Shared billiards audio module is missing from the offline cache.");
           if (!eightBallHtml.includes('class="fi-snakes-ui fi-eight-ball"') ||
               !eightBallHtml.includes('<main class="arena pool-app">') ||
