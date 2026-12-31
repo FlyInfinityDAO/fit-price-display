@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "fly-ai-image-db"
-database_id = "REPLACE_WITH_FLY_AI_IMAGE_D1_ID"
+database_id = "e7df897e-4a2e-4ce1-a31d-eb3498f0dff4"
 
 [vars]
 APP_ORIGIN = "https://flyinfinityverse.github.io"

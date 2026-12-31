@@ -11,7 +11,7 @@ BSC_RPC_URL = "https://bsc-dataseed.binance.org/"
 [[d1_databases]]
 binding = "DB"
 database_name = "fly-snakes-and-ladders-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "9a96e80d-cd4a-4f8f-af0e-310e1a49a869"
 migrations_dir = "migrations"
 
 [[durable_objects.bindings]]
