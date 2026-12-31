@@ -34,6 +34,19 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "Fly Infinity Snooker",
+      "short_name": "Snooker",
+      "description": "Play classic snooker with reds, colours and frame scoring.",
+      "url": "/games/snooker/",
+      "icons": [
+        {
+          "src": "logo.png",
+          "sizes": "240x240",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
