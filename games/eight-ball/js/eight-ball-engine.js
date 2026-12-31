@@ -128,7 +128,7 @@ function stopBall(ball) {
   ball.vy = 0;
 }
 
-function collide(a, b) {
+function collide(a, b, onImpact = null) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const minDistance = BALL_RADIUS * 2;
@@ -144,6 +144,7 @@ function collide(a, b) {
   b.y += ny * overlap * 0.5;
   const relative = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
   if (relative < 0) {
+    if (typeof onImpact === "function") onImpact(-relative);
     const impulse = -(1 + BALL_RESTITUTION) * relative * 0.5;
     a.vx -= impulse * nx;
     a.vy -= impulse * ny;
@@ -185,6 +186,7 @@ export function simulateShot(sourceState, action, options = {}) {
   let ticks = 0;
   const potted = [];
   const frames = options.captureFrames ? [snapshotBalls(state.balls)] : null;
+  const events = options.captureFrames ? [] : null;
 
   for (let step = 0; step < MAX_STEPS; step += 1) {
     let moving = false;
@@ -197,6 +199,7 @@ export function simulateShot(sourceState, action, options = {}) {
 
       const pocket = nearestPocket(ball.x, ball.y);
       if (pocket) {
+        if (events) events.push({ step, type: "pocket", strength: Math.min(1, Math.hypot(ball.vx, ball.vy) / MAX_POWER_SPEED) });
         ball.potted = true;
         stopBall(ball);
         if (ball.number === 0) cueScratch = true;
@@ -205,6 +208,7 @@ export function simulateShot(sourceState, action, options = {}) {
       }
 
       let railHit = false;
+      const railSpeed = Math.hypot(ball.vx, ball.vy);
       if (ball.x < TABLE.minX + BALL_RADIUS) {
         ball.x = TABLE.minX + BALL_RADIUS;
         ball.vx = Math.abs(ball.vx) * RAIL_RESTITUTION;
@@ -223,6 +227,7 @@ export function simulateShot(sourceState, action, options = {}) {
         ball.vy = -Math.abs(ball.vy) * RAIL_RESTITUTION;
         railHit = true;
       }
+      if (railHit && events) events.push({ step, type: "rail", strength: Math.min(1, railSpeed / MAX_POWER_SPEED) });
       if (railHit && firstContact !== null) {
         railAfterContact = true;
         if (ball.number !== 0) railHits.add(ball.number);
@@ -240,7 +245,9 @@ export function simulateShot(sourceState, action, options = {}) {
       for (let j = i + 1; j < state.balls.length; j += 1) {
         const b = state.balls[j];
         if (b.potted) continue;
-        if (collide(a, b)) {
+        if (collide(a, b, impact => {
+          if (events) events.push({ step, type: "ball", strength: Math.min(1, impact / MAX_POWER_SPEED) });
+        })) {
           if (firstContact === null && (a.number === 0 || b.number === 0)) {
             firstContact = a.number === 0 ? b.number : a.number;
           }
@@ -277,7 +284,8 @@ export function simulateShot(sourceState, action, options = {}) {
     potted,
     railHits: [...railHits],
     ticks,
-    frames
+    frames,
+    events: events || []
   };
 }
 
