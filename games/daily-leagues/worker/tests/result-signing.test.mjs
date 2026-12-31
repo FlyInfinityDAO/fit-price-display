@@ -52,5 +52,8 @@ test("empty or short internal tokens never authorize a request", () => {
   const request = new Request("https://worker.test/api/results/sign", { headers: { authorization: "Bearer " } });
   assert.equal(authorized(request, {}), false);
   assert.equal(authorized(request, { LEAGUE_ENGINE_TOKEN: "a".repeat(32) }), false);
+  const secret = "b".repeat(64);
+  const validRequest = new Request("https://worker.test/api/results/sign", { headers: { authorization: "Bearer " + secret } });
+  assert.equal(authorized(validRequest, { LEAGUE_ENGINE_TOKEN: secret }), true);
   assert.equal(constantTimeSecretMatch("a".repeat(32), "b".repeat(32)), false);
 });
