@@ -1,0 +1,9 @@
+.daily-leagues-hub-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(170px,220px);align-items:center;gap:18px;margin:0 0 22px;padding:20px 24px;border:1px solid rgba(212,175,55,.52);border-radius:22px;background:linear-gradient(112deg,rgba(17,28,53,.74),rgba(92,67,22,.24) 52%,rgba(69,108,255,.17));box-shadow:0 12px 30px rgba(3,8,25,.2),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(20px)}
+.daily-leagues-hub-icon{width:58px;height:58px;display:grid;place-items:center;border:1px solid rgba(212,175,55,.48);border-radius:17px;background:rgba(212,175,55,.1);font-size:30px}
+.daily-leagues-hub-copy{min-width:0}
+.daily-leagues-hub-title{margin:0 0 5px;color:#f3d37a;font-size:clamp(20px,2.4vw,25px);font-weight:900}
+.daily-leagues-hub-description{margin:0;color:#e4e9f4;font-size:14px;line-height:1.75}
+.daily-leagues-hub-action{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 14px;border:1px solid rgba(212,175,55,.68);border-radius:12px;background:linear-gradient(110deg,rgba(212,175,55,.48),rgba(145,103,28,.32));color:#fff3c9;text-decoration:none;text-align:center;font-size:12px;font-weight:900}
+.daily-leagues-hub-action span:last-child{font-size:18px}
+@media(hover:hover){.daily-leagues-hub-action:hover{filter:brightness(1.13);transform:translateY(-1px)}}
+@media(max-width:650px){.daily-leagues-hub-card{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px}.daily-leagues-hub-icon{width:48px;height:48px;font-size:25px}.daily-leagues-hub-action{grid-column:1/-1;width:100%;box-sizing:border-box}}
