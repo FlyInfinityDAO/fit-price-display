@@ -15,7 +15,7 @@ const colorHex={
 };
 const messages={
   en:{
-    dashboard:"Games",eyebrow:"FLY INFINITY GAME 07 · SUNDAY",title:"Snooker",
+    dashboard:"Dashboard",eyebrow:"FLY INFINITY GAME 07 · SUNDAY",title:"Snooker",
     subtitle:"A classic frame on rich green baize. Build your break, alternate reds and colours, then clear the table.",
     format:"15 reds · 6 colours · 2 players · Frame scoring",localMode:"LOCAL PRACTICE",frameOne:"Frame 1",
     modeNote:"Pass & play on one device. Each player takes turns at the same table.",
@@ -39,7 +39,7 @@ const messages={
     gameOver:"FRAME COMPLETE",colorChoiceNeeded:"Choose the colour you intend to play first."
   },
   fa:{
-    dashboard:"بازی‌ها",eyebrow:"بازی شماره ۷ فلای اینفینیتی · یکشنبه",title:"اسنوکر",
+    dashboard:"داشبورد",eyebrow:"بازی شماره ۷ فلای اینفینیتی · یکشنبه",title:"اسنوکر",
     subtitle:"یک فریم کلاسیک روی پارچهٔ سبز مخملی؛ توپ‌های قرمز و رنگی را به نوبت وارد پاکت کن و در پایان میز را پاک‌سازی کن.",
     format:"۱۵ توپ قرمز · ۶ توپ رنگی · دو بازیکن · امتیازدهی فریم",localMode:"تمرین دونفره محلی",frameOne:"فریم ۱",
     modeNote:"دو بازیکن روی یک دستگاه نوبتی بازی می‌کنند.",newFrame:"فریم جدید",backToGames:"فهرست بازی‌ها",
@@ -65,7 +65,7 @@ const messages={
     gameOver:"پایان فریم",colorChoiceNeeded:"رنگی را که قصد داری ابتدا به آن ضربه بزنی انتخاب کن."
   },
   ar:{
-    dashboard:"الألعاب",eyebrow:"لعبة فلاي إنفينيتي 07 · الأحد",title:"السنوكر",
+    dashboard:"لوحة التحكم",eyebrow:"لعبة فلاي إنفينيتي 07 · الأحد",title:"السنوكر",
     subtitle:"إطار كلاسيكي على قماش أخضر. أدخل الكرات الحمراء والألوان بالتناوب ثم نظّف الطاولة.",
     format:"15 حمراء · 6 ألوان · لاعبان · نقاط الإطار",localMode:"تدريب محلي",frameOne:"الإطار 1",
     modeNote:"لاعبان يتناوبان اللعب على الجهاز نفسه.",newFrame:"إطار جديد",backToGames:"قائمة الألعاب",
@@ -89,7 +89,7 @@ const messages={
     gameOver:"انتهى الإطار",colorChoiceNeeded:"اختر اللون الذي تريد لعبه أولاً."
   },
   tr:{
-    dashboard:"Oyunlar",eyebrow:"FLY INFINITY OYUN 07 · PAZAR",title:"Snooker",
+    dashboard:"Kontrol Paneli",eyebrow:"FLY INFINITY OYUN 07 · PAZAR",title:"Snooker",
     subtitle:"Yeşil çuha üzerinde klasik bir frame. Kırmızı ve renkli topları sırayla sok, sonra masayı temizle.",
     format:"15 kırmızı · 6 renkli · 2 oyuncu · Frame puanı",localMode:"YEREL ANTRENMAN",frameOne:"Frame 1",
     modeNote:"İki oyuncu aynı cihazda sırayla oynar.",newFrame:"Yeni frame",backToGames:"Oyun merkezi",
@@ -113,7 +113,7 @@ const messages={
     gameOver:"FRAME TAMAMLANDI",colorChoiceNeeded:"Önce oynamak istediğin rengi seç."
   },
   ru:{
-    dashboard:"Игры",eyebrow:"ИГРА FLY INFINITY 07 · ВОСКРЕСЕНЬЕ",title:"Снукер",
+    dashboard:"Панель управления",eyebrow:"ИГРА FLY INFINITY 07 · ВОСКРЕСЕНЬЕ",title:"Снукер",
     subtitle:"Классический фрейм на зелёном сукне. Чередуйте красные и цветные шары, затем очистите стол.",
     format:"15 красных · 6 цветных · 2 игрока · Счёт фрейма",localMode:"ЛОКАЛЬНАЯ ТРЕНИРОВКА",frameOne:"Фрейм 1",
     modeNote:"Два игрока по очереди играют на одном устройстве.",newFrame:"Новый фрейм",backToGames:"К играм",
@@ -137,7 +137,7 @@ const messages={
     gameOver:"ФРЕЙМ ЗАВЕРШЁН",colorChoiceNeeded:"Выберите цвет, по которому хотите ударить первым."
   },
   zh:{
-    dashboard:"游戏",eyebrow:"FLY INFINITY 游戏 07 · 星期日",title:"斯诺克",
+    dashboard:"控制面板",eyebrow:"FLY INFINITY 游戏 07 · 星期日",title:"斯诺克",
     subtitle:"在经典绿色台呢球桌上进行一局斯诺克。红球和彩球交替击打，最后按顺序清台。",
     format:"15 个红球 · 6 个彩球 · 双人 · 局分",localMode:"本地练习",frameOne:"第 1 局",
     modeNote:"两名玩家在同一设备上轮流进行。",newFrame:"新的一局",backToGames:"游戏大厅",
@@ -161,7 +161,7 @@ const messages={
     gameOver:"本局结束",colorChoiceNeeded:"请选择你准备先击打的彩球。"
   },
   es:{
-    dashboard:"Juegos",eyebrow:"JUEGO FLY INFINITY 07 · DOMINGO",title:"Snooker",
+    dashboard:"Panel",eyebrow:"JUEGO FLY INFINITY 07 · DOMINGO",title:"Snooker",
     subtitle:"Un frame clásico sobre paño verde. Alterna rojas y colores y termina despejando la mesa.",
     format:"15 rojas · 6 colores · 2 jugadores · Puntuación por frame",localMode:"PRÁCTICA LOCAL",frameOne:"Frame 1",
     modeNote:"Dos jugadores se turnan en el mismo dispositivo.",newFrame:"Nuevo frame",backToGames:"Centro de juegos",
@@ -185,7 +185,7 @@ const messages={
     gameOver:"FRAME TERMINADO",colorChoiceNeeded:"Elige el color que quieres jugar primero."
   },
   pt:{
-    dashboard:"Jogos",eyebrow:"JOGO FLY INFINITY 07 · DOMINGO",title:"Snooker",
+    dashboard:"Painel",eyebrow:"JOGO FLY INFINITY 07 · DOMINGO",title:"Snooker",
     subtitle:"Um frame clássico sobre pano verde. Alterne vermelhas e cores e termine limpando a mesa.",
     format:"15 vermelhas · 6 cores · 2 jogadores · Pontuação por frame",localMode:"TREINO LOCAL",frameOne:"Frame 1",
     modeNote:"Dois jogadores alternam as jogadas no mesmo dispositivo.",newFrame:"Novo frame",backToGames:"Central de jogos",
