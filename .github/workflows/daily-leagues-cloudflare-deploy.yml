@@ -136,6 +136,7 @@ jobs:
             echo "- Network100: \`$(printf '%s' "$HEALTH" | jq -r '.network100Address')\`"
             echo "- Game contract linked: \`$GAME_LINKED\`"
             echo "- Cloudflare result signer EOA: \`$SIGNER_ADDRESS\`"
+            echo "- Action required: fund this EOA with native test BNB for result-relayer transaction gas."
             echo "- On-chain Result_Signer: \`$ONCHAIN_SIGNER\`"
             echo
             echo "When the Game contract is deployed and linked, the authorized Key_Rotation_Authority must set Result_Signer to the Cloudflare signer EOA above. The private key remains in Cloudflare Secrets."
