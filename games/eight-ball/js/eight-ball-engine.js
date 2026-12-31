@@ -16,13 +16,13 @@ const COLORS = Object.freeze({
   9: "#f4d21f", 10: "#2671d8", 11: "#d92732", 12: "#6d3dbb",
   13: "#ed7b22", 14: "#27854d", 15: "#7d2838"
 });
-const MAX_STEPS = 210;
+const MAX_STEPS = 600;
 const STEP = 1 / 60;
 const FRICTION = 0.986;
 const RAIL_RESTITUTION = 0.82;
 const BALL_RESTITUTION = 0.965;
 const STOP_SPEED = 1.5;
-const MAX_POWER_SPEED = 610;
+const MAX_POWER_SPEED = 700;
 
 export function ballColor(number) {
   return COLORS[number] || "#f4f4f4";
