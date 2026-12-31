@@ -336,7 +336,7 @@ function t(key, vars = {}) {
 }
 function applyLanguage() {
   const language = (() => {
-    try { return localStorage.getItem("fi-game-language") || localStorage.getItem("fi-language") || "en"; }
+    try { return localStorage.getItem("fit_lang") || localStorage.getItem("fi-game-language") || localStorage.getItem("fi-language") || "en"; }
     catch { return "en"; }
   })();
   activeLang = Object.prototype.hasOwnProperty.call(messages, language) ? language : "en";
