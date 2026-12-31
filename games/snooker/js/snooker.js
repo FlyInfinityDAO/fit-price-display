@@ -457,36 +457,6 @@ window.addEventListener("resize",syncCanvasOrientation,{passive:true});
 if(typeof portraitQuery.addEventListener==="function")portraitQuery.addEventListener("change",syncCanvasOrientation);
 else portraitQuery.addListener(syncCanvasOrientation);
 
-function getPlayerName(index){return index===0?t("playerOne"):t("playerTwo");}
-function getOnLabel(state=gameState){
-  if(state.nextOn==="red")return t("red");
-  if(state.nextOn==="color")return t("anyColour");
-  return t(state.nextOn);
-}
-function setMessage(message){$("gameMessageText").textContent=message;}
-function refreshGameUI(){
-  if(!gameState)return;
-  $("frameTitle").textContent=t("frameOne").replace(/\d+/,String(gameState.frameNumber));
-  $("score0").textContent=String(gameState.scores[0]);$("score1").textContent=String(gameState.scores[1]);
-  $("playerCard0").classList.toggle("active",gameState.turn===0&&gameState.status==="active");
-  $("playerCard1").classList.toggle("active",gameState.turn===1&&gameState.status==="active");
-  $("playerTag0").textContent=gameState.turn===0&&gameState.status==="active"?t("atTable"):t("waiting");
-  $("playerTag1").textContent=gameState.turn===1&&gameState.status==="active"?t("atTable"):t("waiting");
-  $("turnText").textContent=gameState.status==="finished"?t("gameOver"):getPlayerName(gameState.turn);
-  $("ballOnValue").textContent=getOnLabel();
-  $("colourChoiceLabel").hidden=gameState.nextOn!=="color";$("colourChoice").hidden=gameState.nextOn!=="color";
-  $("shootBtn").disabled=gameState.status!=="active"||gameState.ballInHand||animating;
-  $("shootBtn").hidden=gameState.ballInHand||gameState.status==="finished";
-  $("placeCueBtn").hidden=!gameState.ballInHand;$("placeCueBtn").disabled=!gameState.ballInHand||animating;
-  $("turnDot").style.background=gameState.turn===0?"#f4d21f":"#57a9ef";
-  if(gameState.status==="finished"){
-    const winner=gameState.winner===null?null:getPlayerName(gameState.winner);
-    setMessage(winner?t("frameWon",{player:winner}):t("frameDraw"));$("frameTitle").textContent=t("gameOver");
-  }else if(gameState.ballInHand)setMessage(t("placeCueHint"));
-  else if(gameState.moveNumber===0)setMessage(t("breakShot"));
-  else setMessage(t("playerTurn",{player:getPlayerName(gameState.turn)})+" "+t("nextBall",{ball:getOnLabel()}));
-  drawTable();
-}
 $("powerValue").textContent=$("powerRange").value+"%";
 detectLanguage();
 syncCanvasOrientation();
