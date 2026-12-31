@@ -64,7 +64,7 @@ jobs:
           node -e "JSON.parse(require('node:fs').readFileSync('site/manifest.webmanifest', 'utf8'))"
           test -f site/walletconnect-bridge.js || { echo "::error::The wallet bridge is missing."; exit 1; }
 
-          for game in chess-arena backgammon hokm ludo snakes-and-ladders; do
+          for game in chess-arena backgammon hokm ludo snakes-and-ladders eight-ball; do
             test -f "site/games/$game/index.html" || {
               echo "::error::Missing games/$game/index.html"
               exit 1
@@ -111,7 +111,24 @@ jobs:
             exit 1
           }
 
-          echo "Validated all five integrated game entry points and required assets."
+          test -f site/games/eight-ball/css/eight-ball.css || {
+            echo "::error::Eight Ball stylesheet is missing."
+            exit 1
+          }
+          test -f site/games/eight-ball/js/eight-ball.js || {
+            echo "::error::Eight Ball frontend is missing."
+            exit 1
+          }
+          test -f site/games/eight-ball/js/eight-ball-engine.js || {
+            echo "::error::Eight Ball rules engine is missing."
+            exit 1
+          }
+          test -f site/games/eight-ball/worker/wrangler.toml || {
+            echo "::error::Eight Ball Worker configuration is missing."
+            exit 1
+          }
+
+          echo "Validated all six integrated game entry points and required assets."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6.0.0
