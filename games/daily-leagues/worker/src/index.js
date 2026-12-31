@@ -307,4 +307,4 @@ export default {
   }
 };
 
-export { normalizedResultPayload, recordMatches, constantTimeSecretMatch };
+export { normalizedResultPayload, recordMatches, constantTimeSecretMatch, authorized };
