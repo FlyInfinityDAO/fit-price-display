@@ -94,7 +94,23 @@ test("a colour potted during a foul is re-spotted and the opponent gets seven po
   assert.equal(outcome.state.scores[1],7);
   assert.equal(outcome.state.balls.find(ball=>ball.id==="red-1").potted,true);
   assert.equal(outcome.state.balls.find(ball=>ball.id==="black").potted,false);
-  assert.equal(outcome.state.nextOn,"color");assert.equal(outcome.state.turn,1);
+  assert.equal(outcome.state.nextOn,"red");assert.equal(outcome.state.turn,1);
+});
+
+test("the last red potted during a foul leaves a colour on for the opponent",()=>{
+  const state=createFrameState();
+  for(const ball of state.balls)if(ball.type==="red"&&ball.id!=="red-15")ball.potted=true;
+  const next=potState(state,["red-15"]);
+  const outcome=applyShotOutcome(state,{
+    ok:true,state:next,firstContact:"red-15",cueScratch:false,
+    potted:[{id:"red-15",type:"red",color:"red",value:1}]
+  },0,"blue");
+  assert.equal(outcome.foul,true);
+  assert.equal(outcome.penalty,4);
+  assert.equal(outcome.state.scores[1],4);
+  assert.equal(redsRemaining(outcome.state),0);
+  assert.equal(outcome.state.nextOn,"color");
+  assert.equal(outcome.state.turn,1);
 });
 
 test("a wrong first contact awards the higher object-ball value",()=>{
