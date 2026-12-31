@@ -65,6 +65,7 @@ jobs:
           const sw = fs.readFileSync("sw.js", "utf8");
           const eightBallCss = fs.readFileSync("games/eight-ball/css/eight-ball.css", "utf8");
           const eightBallHtml = fs.readFileSync("games/eight-ball/index.html", "utf8");
+          const eightBallJs = fs.readFileSync("games/eight-ball/js/eight-ball.js", "utf8");
           const snookerHtml = fs.readFileSync("games/snooker/index.html", "utf8");
           const snookerJs = fs.readFileSync("games/snooker/js/snooker.js", "utf8");
           const audioJs = fs.readFileSync("games/shared-cue-ball-audio.js", "utf8");
@@ -99,7 +100,7 @@ jobs:
               !eightBallHtml.includes('<main class="arena pool-app">') ||
               !eightBallHtml.includes('class="topbar pool-topbar"') ||
               !eightBallHtml.includes('id="soundToggle"') ||
-              !eightBallHtml.includes('class="game-panel panel"')) {
+              !eightBallHtml.includes('class="pool-game-panel game-panel panel"')) {
             throw new Error("Eight Ball is missing the shared Fly Infinity page shell or sound control.");
           }
           if (!snookerHtml.includes('class="fi-snooker fi-snakes-ui"') ||
@@ -109,11 +110,14 @@ jobs:
               !snookerHtml.includes('class="snooker-game-panel game-panel panel"')) {
             throw new Error("Snooker is missing the shared Fly Infinity page shell or sound control.");
           }
-          if (!snookerJs.includes('from "../../shared-cue-ball-audio.js"') ||
+          if (!eightBallJs.includes('from "../../shared-cue-ball-audio.js"') ||
+              !eightBallJs.includes("cueBallAudio.playEvents") ||
+              !eightBallJs.includes("cueBallAudio.playCue(power)") ||
+              !snookerJs.includes('from "../../shared-cue-ball-audio.js"') ||
               !snookerJs.includes("cueBallAudio.playEvents") ||
               !snookerJs.includes("cueBallAudio.playCue(power)") ||
               !audioJs.includes("createCueBallAudio")) {
-            throw new Error("Snooker sound integration is incomplete.");
+            throw new Error("Cue, ball, cushion and pocket audio integration is incomplete.");
           }
           for (const asset of [
             "games/eight-ball/index.html",
