@@ -162,6 +162,15 @@
     <p class="league-caution" data-t="modeNote">Only league matches created and recorded by the official tournament service can qualify. CPU, local practice and private rooms do not count.</p>
   </section>
 
+  <section id="networkAdminSection" class="panel admin-panel" hidden>
+    <div class="eyebrow" data-t="networkAdminTitle">One-time Network100 Game link</div>
+    <p class="league-caution" data-t="networkAdminDesc">Founder-only operation. The Game contract must already be deployed to BNB Smart Chain Testnet and contain bytecode.</p>
+    <div class="admin-signer-row">
+      <input id="newGameContractAddress" type="text" inputmode="text" autocomplete="off" placeholder="Deployed Game contract address">
+      <button id="linkGameContractBtn" class="league-btn league-btn-secondary" type="button" data-t="linkGameContract">Link Game contract</button>
+    </div>
+  </section>
+
   <section id="adminSection" class="panel admin-panel" hidden>
     <div class="eyebrow" data-t="adminTitle">Authorized result-signer management</div>
     <div class="admin-signer-row">
