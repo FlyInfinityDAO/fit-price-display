@@ -71,6 +71,7 @@ jobs:
           const audioJs = fs.readFileSync("games/shared-cue-ball-audio.js", "utf8");
           const build = fs.readFileSync("games/chess-arena/build-pages.sh", "utf8");
           const cloud = fs.readFileSync(".github/workflows/fly-games-cloudflare-pages-deploy.yml", "utf8");
+          const workerConfig = fs.readFileSync("games/eight-ball/worker/wrangler.toml", "utf8");
           const cards = [...hub.matchAll(/<article class="game-card">/g)].length;
           if (cards !== 7) throw new Error("Expected seven game cards, found " + cards);
           for (const language of ["en", "fa", "ar", "tr", "ru", "zh", "es", "pt"]) {
@@ -130,6 +131,9 @@ jobs:
             "games/shared-cue-ball-audio.js"
           ]) {
             if (!build.includes(asset)) throw new Error("Cloudflare Pages build omits " + asset);
+          }
+          if (!workerConfig.includes('FRONTEND_ORIGINS = "https://flyinfinityverse.github.io,https://fly-hokm-preview.pages.dev"')) {
+            throw new Error("Eight Ball API CORS allowlist is missing the integrated Cloudflare Pages origin.");
           }
           if (!cloud.includes("/games/eight-ball/") || !cloud.includes("shared-cue-ball-audio.js")) {
             throw new Error("Cloudflare Pages deployment does not verify both billiards games and audio.");
