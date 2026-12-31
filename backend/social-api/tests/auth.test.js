@@ -16,7 +16,7 @@ test('Social sign-in challenge binds origin, wallet, BSC chain and non-transacti
     issuedAt: '2026-11-22T12:00:00.000Z',
     expiresAt: '2026-11-22T12:05:00.000Z'
   });
-  assert.match(message, /Domain: flyinfinitydao\.github\.io/);
+  assert.match(message, /Domain: flyinfinityverse\.github\.io/);
   assert.match(message, /Chain ID: 56/);
   assert.match(message, new RegExp(wallet.address));
   assert.match(message, /single-use-test-nonce/);

@@ -11,7 +11,7 @@ test('audio challenge binds origin, wallet, BSC chain and a non-transaction disc
     expiresAt: '2026-11-21T10:05:00.000Z'
   });
   assert.match(message, /Fly Infinity Audio Studio sign-in/);
-  assert.match(message, /Domain: flyinfinitydao\.github\.io/);
+  assert.match(message, /Domain: flyinfinityverse\.github\.io/);
   assert.match(message, new RegExp(wallet.address));
   assert.match(message, /Chain ID: 56/);
   assert.match(message, /does not authorize transactions or token transfers/);
