@@ -7,6 +7,7 @@ export const RPC_URLS = [
   "https://data-seed-prebsc-1-s1.binance.org:8545/"
 ];
 export const EXPLORER_URL = "https://testnet.bscscan.com";
+export const RESULT_API_URL = "https://fly-daily-leagues-api.flyinfinityplatform.workers.dev";
 
 export const GAME_CONFIGS = Object.freeze([
   { id: 1, slug: "chess-arena", key: "chess", name: "Chess Arena", weekday: 1, capacity: 16, playersPerMatch: 2, payout: "70/30", format: "Individual knockout" },
