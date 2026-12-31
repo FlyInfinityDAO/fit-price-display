@@ -167,15 +167,16 @@ async function getStats(env, wallet) {
   ).bind(Number(totals.wins || 0) * 3).first();
   return { ...totals, rank: rank?.rank || 1 };
 }
+async function pruneExpiredRows(env) {
+  const now = Math.floor(Date.now() / 1000);
+  await Promise.all([
+    env.DB.prepare("DELETE FROM wallet_nonces WHERE expires_at<?").bind(now).run(),
+    env.DB.prepare("DELETE FROM websocket_tickets WHERE expires_at<?").bind(now).run(),
+    env.DB.prepare("DELETE FROM api_rate_limits WHERE expires_at<?").bind(now).run()
+  ]);
+}
+
 export default {
-  async scheduled(_controller, env) {
-    const now = Math.floor(Date.now() / 1000);
-    await Promise.all([
-      env.DB.prepare("DELETE FROM wallet_nonces WHERE expires_at<?").bind(now - 86400).run(),
-      env.DB.prepare("DELETE FROM websocket_tickets WHERE expires_at<?").bind(now - 86400).run(),
-      env.DB.prepare("DELETE FROM api_rate_limits WHERE expires_at<?").bind(now).run()
-    ]);
-  },
   async fetch(request, env) {
     const headers = cors(request, env);
     const origin = request.headers.get("Origin");
@@ -224,7 +225,10 @@ export default {
     }
 
     try {
-      if (request.method === "POST" && path === "/api/auth/challenge") return send(await challenge(request, env));
+      if (request.method === "POST" && path === "/api/auth/challenge") {
+        await pruneExpiredRows(env);
+        return send(await challenge(request, env));
+      }
       if (request.method === "POST" && path === "/api/auth/verify") return send(await verify(request, env));
 
       if (request.method === "POST" && path === "/api/rooms/create") {
