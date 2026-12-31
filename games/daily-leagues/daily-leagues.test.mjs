@@ -2,13 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
-  CHAIN_ID, NETWORK100_ADDRESS, GAME_CONFIGS, gameForDate, gameById,
+  CHAIN_ID, NETWORK100_ADDRESS, NETWORK100_FOUNDER, GAME_CONFIGS, gameForDate, gameById,
   shortenAddress
 } from "./config.mjs";
 
 test("daily league configuration matches the seven-day Game contract schedule", () => {
   assert.equal(CHAIN_ID, 97);
   assert.match(NETWORK100_ADDRESS, /^0x[0-9a-f]{40}$/i);
+  assert.match(NETWORK100_FOUNDER, /^0x[0-9a-f]{40}$/i);
   assert.equal(GAME_CONFIGS.length, 7);
   assert.deepEqual(GAME_CONFIGS.map((game) => game.id), [1,2,3,4,5,6,7]);
   assert.deepEqual(GAME_CONFIGS.map((game) => game.weekday), [1,2,3,4,5,6,7]);
@@ -57,7 +58,7 @@ test("browser ABI exposes the public player actions but not client-side result s
   const abi = await readFile(new URL("./contract-abi.js", import.meta.url), "utf8");
   for (const fn of [
     "Register_For_Today", "Start_League", "Finalize_League_Selection",
-    "Sync_Funding", "Claim_Prize", "Set_Result_Signer",
+    "Sync_Funding", "Claim_Prize", "Set_Result_Signer", "Set_Game_Contract",
     "Get_Today_UTC_Info", "Get_Game_Config", "Get_Daily_Candidates",
     "Get_League_Players", "Get_Prize_Accounting", "Player_Account", "Claimable_Prize"
   ]) assert.ok(abi.includes(fn), "missing " + fn);
