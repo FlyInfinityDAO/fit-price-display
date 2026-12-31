@@ -2,6 +2,7 @@ export const CHAIN_ID = 97;
 export const CHAIN_ID_HEX = "0x61";
 export const CHAIN_NAME = "BNB Smart Chain Testnet";
 export const NETWORK100_ADDRESS = "0x6a4ab1AD9Fd8Da9b870a0C306bFec6D22717FFc5";
+export const NETWORK100_FOUNDER = "0x1D7BC3282787862b17eA3074B27c02fCE214d487";
 export const RPC_URLS = [
   "https://bsc-testnet-rpc.publicnode.com",
   "https://data-seed-prebsc-1-s1.binance.org:8545/"
