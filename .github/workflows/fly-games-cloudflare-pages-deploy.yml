@@ -65,6 +65,18 @@ jobs:
           set -euo pipefail
           bash games/chess-arena/build-pages.sh
           test -s dist/games/index.html
+          test -s dist/games/daily-leagues/index.html
+          test -s dist/games/daily-leagues/daily-leagues.js
+          test -s dist/games/daily-leagues/config.mjs
+          test -s dist/games/daily-leagues/contract-abi.js
+          test -s dist/games/daily-leagues/hub-card.js
+          test -s dist/games/daily-leagues/hub-card.css
+          test -s dist/games/shared-daily-league-link.js
+          test -s dist/games/shared-daily-league-link.css
+          node --check games/daily-leagues/daily-leagues.js
+          node --check games/daily-leagues/hub-card.js
+          node --check games/shared-daily-league-link.js
+          node --test games/daily-leagues/daily-leagues.test.mjs
           test -s dist/games/hokm/index.html
           test -s dist/games/hokm/css/hokm-classic-table.css
           test -s dist/games/chess-arena/index.html
@@ -104,6 +116,16 @@ jobs:
             "$CF_PAGES_ORIGIN/games/hokm/" -o /tmp/hokm-cloudflare.html
           grep -Fq 'Fly Infinity Hokm' /tmp/hokm-cloudflare.html
           grep -Fq 'hokm-desktop-click-targets-20261120-v1' /tmp/hokm-cloudflare.html
+          curl --silent --show-error --fail --retry 12 --retry-delay 5 \
+            "$CF_PAGES_ORIGIN/games/daily-leagues/" -o /tmp/daily-leagues-cloudflare.html
+          grep -Fq "Daily Leagues" /tmp/daily-leagues-cloudflare.html
+          curl --silent --show-error --fail \
+            "$CF_PAGES_ORIGIN/games/daily-leagues/daily-leagues.js" -o /tmp/daily-leagues-cloudflare.js
+          grep -Fq "Get_Today_UTC_Info" /tmp/daily-leagues-cloudflare.js
+          curl --silent --show-error --fail \
+            "$CF_PAGES_ORIGIN/games/shared-daily-league-link.js" -o /tmp/daily-league-link-cloudflare.js
+          grep -Fq "dailyLeague" /tmp/daily-league-link-cloudflare.js
+
           curl --silent --show-error --fail \
             "$CF_PAGES_ORIGIN/games/hokm/css/hokm-classic-table.css" -o /tmp/hokm-cloudflare.css
           grep -Fq 'Desktop-only input hit targets' /tmp/hokm-cloudflare.css
