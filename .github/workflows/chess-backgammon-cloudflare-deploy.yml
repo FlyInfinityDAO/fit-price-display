@@ -1,0 +1,72 @@
+name: Fly Chess and Backgammon Cloudflare Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "games/chess-arena/worker/wrangler.toml"
+      - ".github/workflows/chess-backgammon-cloudflare-deploy.yml"
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Type DEPLOY_CHESS_BACKGAMMON_WORKER to deploy the existing Worker configuration"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fly-chess-backgammon-cloudflare-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy existing Chess Arena and Backgammon Worker configuration
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_deploy == 'DEPLOY_CHESS_BACKGAMMON_WORKER')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: games/chess-arena/worker
+    env:
+      CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: \${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate credentials and existing production configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          grep -q 'name = "fly-chess-arena-api"' wrangler.toml
+          grep -q 'database_name = "fly-chess-arena-db"' wrangler.toml
+          if grep -q 'REPLACE_WITH' wrangler.toml; then
+            echo "::error::Existing production database configuration is incomplete."
+            exit 1
+          fi
+      - name: Install existing Worker dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate current Worker source
+        run: |
+          npm run check
+          npm run test:security
+      - name: Deploy existing Worker without migrations or secret changes
+        run: npx wrangler deploy
+      - name: Verify the Cloudflare Pages production origin is allowed
+        shell: bash
+        run: |
+          set -euo pipefail
+          for origin in https://flyinfinityverse.github.io https://fly-hokm-preview.pages.dev; do
+            headers="$(curl --silent --show-error --dump-header - --output /dev/null --request OPTIONS \
+              --header "Origin: $origin" \
+              --header "Access-Control-Request-Method: POST" \
+              --header "Access-Control-Request-Headers: content-type" \
+              https://fly-chess-arena-api.flyinfinityplatform.workers.dev/api/auth/challenge)"
+            printf '%s' "$headers" | tr -d '\r' | grep -Fxi "access-control-allow-origin: $origin"
+          done
