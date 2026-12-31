@@ -5,6 +5,7 @@ window.FI_DAILY_LEAGUE_ABI = Object.freeze({
   network100: [
     "function Fly_Infinity_Games_Contract() view returns (address)",
     "function gameContract() view returns (address)",
+    "function Set_Game_Contract(address newGameAddress)",
     "function Owner_Exists(address wallet) view returns (bool)",
     "function Add_Approve_USDT() view returns (address)"
   ],
