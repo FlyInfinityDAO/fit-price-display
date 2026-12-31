@@ -15,6 +15,7 @@ This Worker is the private result-signing adapter for the Fly Infinity Game cont
 
 - `GET /api/health`: public readiness, linked contract, on-chain signer match and D1 status. It never returns a private key or engine token.
 - `POST /api/results/sign`: private, engine-authenticated EIP-712 signing request. The JSON body contains `leagueId`, `recipientOne`, `recipientTwo` and a non-zero `resultHash`.
+- `POST /api/results/submit`: private relayer endpoint. It reads the immutable signed D1 record and submits `Submit_League_Result` to the Game contract, then confirms the league reached `Finalized`. The relayer EOA must hold native test BNB for gas.
 
 The signature binds the chain ID, Game contract, league ID, game ID, roster hash, rules hash, recipients, replay hash and current contract nonce.
 
