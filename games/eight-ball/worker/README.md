@@ -43,3 +43,4 @@ Dedicated two-player 8-ball pool game. It is isolated from the existing Chess/Ba
 - Configure the Cloudflare Worker secret SESSION_SECRET (minimum 32 random characters; never commit it).
 - GitHub Actions uses CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 - The eight-ball Cloudflare workflow runs syntax checks and tests, applies remote D1 migrations, deploys the isolated Worker and verifies health, wallet challenge and CORS.
+- Expired wallet challenges, WebSocket tickets and rate-limit rows are pruned on demand during wallet challenge requests; this Worker does not consume an account Cron trigger.
