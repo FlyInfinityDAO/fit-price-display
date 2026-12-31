@@ -28,6 +28,7 @@ test("result payload rejects invalid IDs, addresses, duplicate recipients and ze
   assert.throws(() => normalizedResultPayload({ leagueId: "0", recipientOne: walletOne, recipientTwo: walletTwo, resultHash }));
   assert.throws(() => normalizedResultPayload({ leagueId: "1", recipientOne: "bad", recipientTwo: walletTwo, resultHash }));
   assert.throws(() => normalizedResultPayload({ leagueId: "1", recipientOne: walletOne, recipientTwo: walletOne, resultHash }));
+  assert.throws(() => normalizedResultPayload({ leagueId: "1", recipientOne: "0x0000000000000000000000000000000000000000", recipientTwo: walletTwo, resultHash }));
   assert.throws(() => normalizedResultPayload({ leagueId: "1", recipientOne: walletOne, recipientTwo: walletTwo, resultHash: "0x" + "00".repeat(32) }));
 });
 
