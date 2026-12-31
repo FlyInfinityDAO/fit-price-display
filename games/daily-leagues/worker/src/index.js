@@ -8,7 +8,8 @@ const NETWORK100_ABI = [
 const GAME_ABI = [
   "function Result_Signer() view returns (address)",
   "function Leagues(uint256 leagueId) view returns (uint64 utcDay,uint64 candidateCount,uint64 startedAt,uint64 finalizedAt,uint8 gameId,uint8 capacity,uint8 playersPerMatch,uint8 selectedCount,uint8 status,uint256 prizePool,uint256 resultNonce,bytes32 candidateSetHash,bytes32 rosterHash,bytes32 randomSeed,bytes32 rulesHash,bytes32 resultHash,address recipientOne,address recipientTwo)",
-  "function Get_League_Players(uint256 leagueId) view returns (address[] players)"
+  "function Get_League_Players(uint256 leagueId) view returns (address[] players)",
+  "function Submit_League_Result(uint256 leagueId,address recipientOne,address recipientTwo,bytes32 resultHash,uint256 nonce,bytes signature)"
 ];
 const RESULT_TYPES = {
   LeagueResult: [
@@ -288,6 +289,82 @@ async function signLeagueResult(request, env) {
   }
 }
 
+async function submitLeagueResult(request, env) {
+  if (!authorized(request, env)) return json({ ok: false, error: "Internal league-engine authorization failed." }, 401);
+  if (!env.GAME_RESULT_SIGNER_PRIVATE_KEY) {
+    return json({ ok: false, error: "Cloudflare result signer secret is not configured." }, 503);
+  }
+  let body;
+  try { body = await request.json(); }
+  catch { return json({ ok: false, error: "Request body must be valid JSON." }, 400); }
+  const leagueId = String(body?.leagueId ?? "");
+  if (!/^[1-9][0-9]{0,77}$/.test(leagueId)) {
+    return json({ ok: false, error: "Invalid leagueId." }, 400);
+  }
+
+  try {
+    const provider = getProvider(env);
+    const { gameAddress, game } = await resolveContracts(env, provider);
+    if (!game) return json({ ok: false, error: "Fly Infinity Game is not linked to Network100 yet." }, 503);
+    const relayer = new Wallet(env.GAME_RESULT_SIGNER_PRIVATE_KEY, provider);
+    const onchainSigner = await game.Result_Signer();
+    if (relayer.address.toLowerCase() !== onchainSigner.toLowerCase()) {
+      return json({ ok: false, error: "Cloudflare signer does not match the on-chain Result_Signer." }, 409);
+    }
+
+    const record = await env.DB.prepare(
+      "SELECT league_id,game_id,roster_hash,rules_hash,recipient_one,recipient_two,result_hash,nonce,signer_address,signature,created_at FROM league_result_signatures WHERE league_id = ?1"
+    ).bind(leagueId).first();
+    if (!record) return json({ ok: false, error: "No validated signed result is locked for this league." }, 404);
+
+    const league = await game.Leagues(leagueId);
+    if (Number(league.status) === 3 &&
+        String(league.resultHash).toLowerCase() === String(record.result_hash).toLowerCase()) {
+      return json({
+        ok: true, alreadyFinalized: true, leagueId,
+        gameId: Number(league.gameId), resultHash: league.resultHash,
+        recipientOne: league.recipientOne, recipientTwo: league.recipientTwo
+      });
+    }
+    if (Number(league.status) !== 2) {
+      return json({ ok: false, error: "League is not InProgress; result submission is refused." }, 409);
+    }
+    if (String(league.resultNonce) !== String(record.nonce) ||
+        Number(league.gameId) !== Number(record.game_id) ||
+        String(league.rosterHash).toLowerCase() !== String(record.roster_hash).toLowerCase() ||
+        String(league.rulesHash).toLowerCase() !== String(record.rules_hash).toLowerCase()) {
+      return json({ ok: false, error: "The signed result no longer matches the current league state." }, 409);
+    }
+
+    const tx = await game.connect(relayer).Submit_League_Result(
+      leagueId,
+      record.recipient_one,
+      record.recipient_two,
+      record.result_hash,
+      record.nonce,
+      record.signature
+    );
+    const receipt = await tx.wait(1);
+    const settled = await game.Leagues(leagueId);
+    if (Number(settled.status) !== 3) {
+      return json({ ok: false, error: "The transaction was mined but the league did not reach Finalized status.", txHash: receipt.hash }, 502);
+    }
+    return json({
+      ok: true, alreadyFinalized: false, leagueId,
+      gameId: Number(settled.gameId), resultHash: settled.resultHash,
+      recipientOne: settled.recipientOne, recipientTwo: settled.recipientTwo,
+      txHash: receipt.hash, blockNumber: receipt.blockNumber,
+      signer: relayer.address
+    });
+  } catch (error) {
+    console.error(JSON.stringify({
+      message: "daily league on-chain settlement failed",
+      error: error instanceof Error ? error.message : String(error)
+    }));
+    return json({ ok: false, error: "Could not submit or confirm the signed league result on-chain." }, 503);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -307,6 +384,12 @@ export default {
     }
     if (request.method === "POST" && url.pathname === "/api/results/sign") {
       const response = await signLeagueResult(request, env);
+      const headers = new Headers(response.headers);
+      for (const [key, value] of Object.entries(cors)) headers.set(key, value);
+      return new Response(response.body, { status: response.status, headers });
+    }
+    if (request.method === "POST" && url.pathname === "/api/results/submit") {
+      const response = await submitLeagueResult(request, env);
       const headers = new Headers(response.headers);
       for (const [key, value] of Object.entries(cors)) headers.set(key, value);
       return new Response(response.body, { status: response.status, headers });
