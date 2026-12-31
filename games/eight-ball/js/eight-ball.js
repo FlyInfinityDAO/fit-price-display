@@ -3,6 +3,7 @@ import {
   canPlaceCueBall, ballColor, ballsRemaining, TABLE
 } from "./eight-ball-engine.js";
 import { displayPointToTable, getCanvasDimensions } from "./eight-ball-view.js";
+import { traceAimPaths } from "./eight-ball-aim.js";
 
 const API = "https://fly-eight-ball-api.flyinfinityplatform.workers.dev";
 const BSC_CHAIN_ID = 56;
@@ -810,6 +811,22 @@ function drawBall(ball) {
   }
   ctx.restore();
 }
+function drawGuideSegments(segments, color, width = 2) {
+  if (!Array.isArray(segments) || segments.length === 0) return;
+  ctx.save();
+  ctx.setLineDash([10, 7]);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  for (const segment of segments) {
+    ctx.moveTo(segment.from.x, segment.from.y);
+    ctx.lineTo(segment.to.x, segment.to.y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
 function drawTable() {
   const portrait = canvas.height > canvas.width;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -895,17 +912,11 @@ function drawTable() {
   const balls = visualBalls || gameState?.balls || [];
   const cue = balls.find(ball => ball.number === 0 && !ball.potted);
   if (cue && gameState?.status === "active" && !gameState.ballInHand && !animating) {
-    const x2 = cue.x + Math.cos(aimAngle) * 220;
-    const y2 = cue.y + Math.sin(aimAngle) * 220;
     ctx.save();
-    ctx.setLineDash([6, 8]);
-    ctx.strokeStyle = "rgba(255,255,235,.45)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(cue.x + Math.cos(aimAngle) * 18, cue.y + Math.sin(aimAngle) * 18);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    ctx.setLineDash([]);
+    const guides = traceAimPaths({ balls }, aimAngle);
+    drawGuideSegments(guides.primary, "rgba(255,255,235,.72)", 2.2);
+    drawGuideSegments(guides.objectBall, "rgba(255,211,125,.9)", 2.2);
+    drawGuideSegments(guides.cueBall, "rgba(157,222,230,.86)", 2);
     const stickX = cue.x - Math.cos(aimAngle) * 78;
     const stickY = cue.y - Math.sin(aimAngle) * 78;
     ctx.lineCap = "round";

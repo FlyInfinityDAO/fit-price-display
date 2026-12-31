@@ -4,7 +4,7 @@
 "use strict";
 
 const CACHE_PREFIX = "fly-infinity-pwa-";
-const CACHE_VERSION = "v22";
+const CACHE_VERSION = "v23";
 const SHELL_CACHE = CACHE_PREFIX + CACHE_VERSION;
 const SCOPE_URL = self.registration.scope;
 const PRECACHE_URLS = [
@@ -80,6 +80,7 @@ const PRECACHE_URLS = [
   "./games/eight-ball/js/eight-ball-engine.js",
   "./games/eight-ball/js/eight-ball.js",
   "./games/eight-ball/js/eight-ball-view.js",
+  "./games/eight-ball/js/eight-ball-aim.js",
   "./holders-data.json",
   "./index.html",
   "./lang.js",
