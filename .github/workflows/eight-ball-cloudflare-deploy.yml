@@ -78,6 +78,39 @@ jobs:
       - name: Deploy standalone Eight Ball Worker
         run: npx wrangler deploy
 
+      - name: Ensure runtime session secret exists in Cloudflare
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+          const token = process.env.CLOUDFLARE_API_TOKEN;
+          const endpoint = `https://api.cloudflare.com/client/v4/accounts/${accountId}/workers/scripts/fly-eight-ball-api/secrets`;
+          const headers = { Authorization: `Bearer ${token}` };
+          const current = await fetch(endpoint, { headers });
+          const listed = await current.json();
+          if (!current.ok || listed.success !== true) {
+            throw new Error("Unable to inspect Eight Ball Worker secret bindings.");
+          }
+          const configured = (listed.result || []).some(item => item.name === "SESSION_SECRET");
+          if (configured) {
+            console.log("SESSION_SECRET already exists; keeping the current key.");
+          } else {
+            const random = crypto.getRandomValues(new Uint8Array(48));
+            const secret = Array.from(random, value => value.toString(16).padStart(2, "0")).join("");
+            const response = await fetch(endpoint, {
+              method: "PUT",
+              headers: { ...headers, "content-type": "application/json" },
+              body: JSON.stringify({ name: "SESSION_SECRET", type: "secret_text", text: secret })
+            });
+            const result = await response.json();
+            if (!response.ok || result.success !== true) {
+              throw new Error("Cloudflare did not accept the Eight Ball session secret.");
+            }
+            console.log("Created a 384-bit SESSION_SECRET in Cloudflare. The value was not logged.");
+          }
+          NODE
+
       - name: Verify production Worker, D1 binding and Durable Object
         shell: bash
         run: |
@@ -88,14 +121,12 @@ jobs:
           const data = await response.json();
           if (!response.ok || data.ok !== true ||
               data.service !== "Fly Infinity Eight Ball API" ||
-              data.version !== "1.0.0" || data.database !== "ok") {
+              data.version !== "1.0.0" || data.database !== "ok" ||
+              data.sessionConfigured !== true) {
             console.error("Eight Ball Worker health verification failed:", data);
             process.exit(1);
           }
-          console.log("Eight Ball Worker deployed and D1 migration verified:", JSON.stringify(data));
-          if (data.sessionConfigured !== true) {
-            console.log("SESSION_SECRET must be provisioned once in Cloudflare before online wallet login is enabled.");
-          }
+          console.log("Eight Ball Worker, D1 migration and runtime session signing are ready.");
           NODE
 
       - name: Verify wallet challenge storage and frontend CORS
