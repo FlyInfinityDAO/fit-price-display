@@ -1,0 +1,134 @@
+name: Fly Infinity Eight Ball Cloudflare Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "games/eight-ball/worker/**"
+      - "games/eight-ball/js/eight-ball-engine.js"
+      - ".github/workflows/eight-ball-cloudflare-deploy.yml"
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Type DEPLOY_EIGHT_BALL_WORKER to deploy the isolated Eight Ball Worker"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fly-eight-ball-cloudflare-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy isolated Fly Eight Ball Worker
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_deploy == 'DEPLOY_EIGHT_BALL_WORKER')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: games/eight-ball/worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - name: Checkout production source from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Cloudflare credentials and isolated resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Add repository secret CLOUDFLARE_API_TOKEN."; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Add repository variable CLOUDFLARE_ACCOUNT_ID."; exit 1; }
+          grep -q 'name = "fly-eight-ball-api"' wrangler.toml
+          grep -q 'database_name = "fly-eight-ball-db"' wrangler.toml
+          grep -q 'database_id = "053cd22a-3375-40f9-a719-bb2c06eee032"' wrangler.toml
+          grep -q 'name = "EIGHT_BALL_ROOMS"' wrangler.toml
+          if grep -Eq 'fly-ludo-db|fly-chess-arena-db|fly-hokm-db' wrangler.toml; then
+            echo "::error::Eight Ball must remain on its own D1 database."
+            exit 1
+          fi
+          node --check src/index.js
+          node --check src/eight-ball-room.js
+          node --check src/security.js
+
+      - name: Install standalone Eight Ball Worker dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate Worker and shared physics engine
+        run: npm run check
+
+      - name: Run Eight Ball physics, rules and Worker tests
+        run: npm test
+
+      - name: Apply isolated Eight Ball D1 migrations
+        run: printf 'y\n' | npx wrangler d1 migrations apply fly-eight-ball-db --remote
+
+      - name: Deploy standalone Eight Ball Worker
+        run: npx wrangler deploy
+
+      - name: Verify production Worker, D1 binding and Durable Object
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          const base = "https://fly-eight-ball-api.flyinfinityplatform.workers.dev";
+          const response = await fetch(base + "/api/health", { cache: "no-store" });
+          const data = await response.json();
+          if (!response.ok || data.ok !== true ||
+              data.service !== "Fly Infinity Eight Ball API" ||
+              data.version !== "1.0.0" || data.database !== "ok") {
+            console.error("Eight Ball Worker health verification failed:", data);
+            process.exit(1);
+          }
+          console.log("Eight Ball Worker deployed and D1 migration verified:", JSON.stringify(data));
+          if (data.sessionConfigured !== true) {
+            console.log("SESSION_SECRET must be provisioned once in Cloudflare before online wallet login is enabled.");
+          }
+          NODE
+
+      - name: Verify wallet challenge storage and frontend CORS
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          const base = "https://fly-eight-ball-api.flyinfinityplatform.workers.dev";
+          const origin = "https://flyinfinityverse.github.io";
+          const address = "0x1111111111111111111111111111111111111111";
+          const response = await fetch(base + "/api/auth/challenge", {
+            method: "POST",
+            headers: { "content-type": "application/json", "Origin": origin },
+            body: JSON.stringify({ address }),
+            cache: "no-store"
+          });
+          const challenge = await response.json();
+          if (!response.ok || challenge.ok !== true || !challenge.nonce ||
+              !challenge.message?.includes("Fly Infinity Eight Ball") ||
+              response.headers.get("access-control-allow-origin") !== origin) {
+            console.error("Eight Ball challenge/D1/CORS verification failed:", challenge);
+            process.exit(1);
+          }
+          const rejectedResponse = await fetch(base + "/api/auth/verify", {
+            method: "POST",
+            headers: { "content-type": "application/json", "Origin": origin },
+            body: JSON.stringify({ address, nonce: challenge.nonce, signature: "0x1234" }),
+            cache: "no-store"
+          });
+          const rejected = await rejectedResponse.json();
+          if (rejectedResponse.status !== 401 || !/signature/i.test(rejected.error || "")) {
+            console.error("Invalid signature was not safely rejected:", rejected);
+            process.exit(1);
+          }
+          console.log("Wallet challenge saved in D1; malformed signature rejected; CORS verified.");
+          NODE
