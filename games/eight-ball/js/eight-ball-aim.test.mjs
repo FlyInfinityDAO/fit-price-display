@@ -48,6 +48,19 @@ test("the guide continues after a cushion reflection", () => {
   assert.equal(guide.firstContact, null);
 });
 
+test("a ball contact after a cushion bounce uses the reflected direction", () => {
+  const state = stateWith([
+    ball(0, 500, 200),
+    ball(1, 500, 300)
+  ]);
+  const guide = traceAimPaths(state, -Math.PI / 2);
+
+  assert.equal(guide.firstContact?.ballNumber, 1);
+  assert.ok(guide.primary.length >= 2);
+  assert.ok(guide.objectBall.length > 0);
+  assert.ok(guide.objectBall[0].to.y > guide.objectBall[0].from.y);
+});
+
 test("a potted or missing cue ball produces no aim path", () => {
   assert.deepEqual(traceAimPaths(stateWith([ball(0, 200, 250, true)]), 0), {
     primary: [], objectBall: [], cueBall: [], firstContact: null
