@@ -62,7 +62,9 @@ function constantTimeSecretMatch(provided, expected) {
 function authorized(request, env) {
   const header = request.headers.get("Authorization") || "";
   const provided = header.startsWith("Bearer ") ? header.slice(7) : "";
-  return constantTimeSecretMatch(provided, env.LEAGUE_ENGINE_TOKEN || "");
+  const expected = env.LEAGUE_ENGINE_TOKEN || "";
+  if (provided.length < 32 || expected.length < 32) return false;
+  return constantTimeSecretMatch(provided, expected);
 }
 
 function getProvider(env) {
@@ -304,3 +306,5 @@ export default {
     return json({ ok: false, error: "Not found." }, 404, cors);
   }
 };
+
+export { normalizedResultPayload, recordMatches, constantTimeSecretMatch };
