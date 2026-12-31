@@ -88,8 +88,12 @@ export function canPlaceCueBall(state, x, y) {
   if (x < TABLE.minX + BALL_RADIUS || x > TABLE.maxX - BALL_RADIUS ||
       y < TABLE.minY + BALL_RADIUS || y > TABLE.maxY - BALL_RADIUS) return false;
   const clearance = BALL_RADIUS * 2.04;
-  return state.balls.every(ball => ball.number === 0 || ball.potted ||
+  const ballClear = state.balls.every(ball => ball.number === 0 || ball.potted ||
     Math.hypot(ball.x - x, ball.y - y) >= clearance);
+  const pocketClear = POCKETS.every(pocket =>
+    Math.hypot(pocket.x - x, pocket.y - y) >= POCKET_RADIUS + BALL_RADIUS
+  );
+  return ballClear && pocketClear;
 }
 
 export function placeCueBall(state, x, y) {
@@ -176,6 +180,7 @@ export function simulateShot(sourceState, action, options = {}) {
 
   let firstContact = null;
   let railAfterContact = false;
+  const railHits = new Set();
   let cueScratch = false;
   let ticks = 0;
   const potted = [];
@@ -218,7 +223,10 @@ export function simulateShot(sourceState, action, options = {}) {
         ball.vy = -Math.abs(ball.vy) * RAIL_RESTITUTION;
         railHit = true;
       }
-      if (railHit && firstContact !== null && ball.number !== 0) railAfterContact = true;
+      if (railHit && firstContact !== null && ball.number !== 0) {
+        railAfterContact = true;
+        railHits.add(ball.number);
+      }
 
       ball.vx *= FRICTION;
       ball.vy *= FRICTION;
@@ -267,6 +275,7 @@ export function simulateShot(sourceState, action, options = {}) {
     railAfterContact,
     cueScratch,
     potted,
+    railHits: [...railHits],
     ticks,
     frames
   };
@@ -301,24 +310,35 @@ export function applyShotOutcome(sourceState, shot, shooterIndex, calledPocket =
     pottedNumbers.length === 0 && !shot.railAfterContact;
   const foul = !!shot.cueScratch || wrongFirstContact || (noRailOrPocket && !sourceState.breakPending);
 
-  if (eight && sourceState.breakPending) {
-    const respotted = state.balls.find(ball => ball.number === 8);
-    if (respotted) {
-      respotted.potted = false;
-      respotted.x = 500 + BALL_RADIUS * 1.83 * 2;
-      respotted.y = 250;
-      stopBall(respotted);
+  if (sourceState.breakPending) {
+    if (eight) {
+      const respotted = state.balls.find(ball => ball.number === 8);
+      if (respotted) {
+        respotted.potted = false;
+        respotted.x = 500 + BALL_RADIUS * 1.83 * 2;
+        respotted.y = 250;
+        stopBall(respotted);
+      }
     }
+    const nonEightPots = (shot.potted || []).filter(item => item.number !== 8);
+    const breakFoul = !!shot.cueScratch || shot.firstContact === null ||
+      (nonEightPots.length === 0 && (shot.railHits || []).length < 4);
     state.breakPending = false;
-    state.ballInHand = !!shot.cueScratch;
-    state.turn = shot.cueScratch ? opponentIndex :
-      ((shot.potted || []).some(item => item.number !== 8) ? shooterIndex : opponentIndex);
-    state.lastShot = { potted: (shot.potted || []).filter(item => item.number !== 8).map(item => item.number), firstContact: shot.firstContact };
+    state.ballInHand = breakFoul;
+    state.turn = breakFoul ? opponentIndex :
+      (nonEightPots.length > 0 ? shooterIndex : opponentIndex);
+    state.lastShot = {
+      potted: nonEightPots.map(item => item.number),
+      firstContact: shot.firstContact,
+      foul: breakFoul
+    };
     return {
       state,
-      foul: !!shot.cueScratch,
-      continueTurn: !shot.cueScratch && (shot.potted || []).some(item => item.number !== 8),
-      message: "The 8-ball is re-spotted after the break."
+      foul: breakFoul,
+      continueTurn: !breakFoul && nonEightPots.length > 0,
+      message: breakFoul ? "Illegal break. Your opponent has ball in hand." :
+        eight ? "The 8-ball is re-spotted after the break." :
+        nonEightPots.length ? "A ball was pocketed on the break. Continue." : "Break complete."
     };
   }
 
@@ -337,21 +357,6 @@ export function applyShotOutcome(sourceState, shot, shooterIndex, calledPocket =
       continueTurn: false,
       message: legalEight ? "Eight ball pocketed in the called pocket." :
         "The 8-ball was pocketed before a legal finish."
-    };
-  }
-
-  if (sourceState.breakPending) {
-    state.breakPending = false;
-    state.ballInHand = !!shot.cueScratch;
-    state.turn = shot.cueScratch ? opponentIndex :
-      (pottedNumbers.length > 0 ? shooterIndex : opponentIndex);
-    state.lastShot = { potted: pottedNumbers, firstContact: shot.firstContact };
-    return {
-      state,
-      foul: !!shot.cueScratch,
-      continueTurn: !shot.cueScratch && pottedNumbers.length > 0,
-      message: shot.cueScratch ? "Scratch on the break. Ball in hand." :
-        pottedNumbers.length ? "A ball was pocketed on the break. Continue." : "Break complete."
     };
   }
 
