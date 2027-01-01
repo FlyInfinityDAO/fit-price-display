@@ -1,16 +1,16 @@
 {
-  "lastUpdated": "2026-12-31T23:20:51.817Z",
+  "lastUpdated": "2027-01-01T06:14:48.873Z",
   "totalVolume": 58944.83,
-  "dailyVolume": 155.53,
+  "dailyVolume": 155.12,
   "scanInfo": {
     "method": "AUTOMATIC_DELTA_FORMULA_ONLY_INCREASE",
-    "daysSinceStart": 379,
+    "daysSinceStart": 380,
     "totalOwners": 81605,
     "newOwners": 708,
     "reserve": 63331.15,
     "deltaNewOwners": 0,
-    "deltaReserve": -7.2,
-    "deltaVolume": -7.2,
+    "deltaReserve": 0,
+    "deltaVolume": 0,
     "volumeIncrease": 0,
     "perOwnerIncoming": 22
   },
